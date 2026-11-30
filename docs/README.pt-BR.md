@@ -186,3 +186,7 @@ O SPECTION é um projeto independente, inspirado em práticas consolidadas de en
 [Voltar ao início](#spection) · [English](../README.md) · [Site oficial](https://alexsandsouza.github.io/spection/)
 
 </div>
+
+## Execução adaptativa
+
+Use [as regras adaptativas](../AGENTS.md): Inspecionar → Especificar → Implementar → Verificar → Entregar. Escolha Lite, Standard, Advanced ou Critical conforme o risco. Para iniciar apenas com os três arquivos essenciais, execute `python kit/spection.py init meu-app --lite` na raiz do repositório. O modo completo permanece disponível para fins acadêmicos e projetos existentes.
