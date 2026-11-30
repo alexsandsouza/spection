@@ -47,6 +47,10 @@ Code generation alone does not validate a product idea, clarify ambiguous requir
 
 **Inspect → Specify → Implement → Verify → Deliver.** Start with the smallest sufficient specification (MSS): objective, scope, impact, acceptance criteria and done conditions. Select Lite, Standard, Advanced or Critical according to risk and complexity. Reuse existing documents; generate additional artifacts only when justified. See [agent rules](AGENTS.md) for levels, context selection and stop rules. The seven-stage model below remains available for academic and full-lifecycle work. This methodology update does not itself change the CLI or dashboard version.
 
+### Risk-proportional delivery
+
+Reuse valid evidence, classify blockers versus deferred improvements, and stop when agreed acceptance criteria pass. Standard is the normal production-feature level; Advanced and Critical are escalation levels for higher-risk changes. GO, PILOT and NO-GO decisions are scoped to actual risk and required approvals. Backup, rollback and privacy safeguards remain mandatory where applicable. See [the operational policy](AGENTS.md#proportional-execution-and-release) and [framework guide](docs/framework-guide.md).
+
 ## The seven-stage workflow
 
 ```mermaid
