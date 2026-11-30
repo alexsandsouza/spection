@@ -16,7 +16,7 @@ Prepare release notes, migration and rollback plans, test evidence, monitoring a
 ## Workflow
 1. Read `AGENTS.md` and applicable documentation.
 2. Identify missing facts, risks and unresolved dependencies.
-3. Draft or review `docs/roadmap.md`, preserving stable requirement IDs.
+3. Reuse existing evidence and record applicable backup, recovery, rollback and approval checks. Classify blockers and deferred work under AGENTS.md; do not require formal disaster drills for every release.
 4. Connect deliverables to acceptance criteria and verification methods.
 5. State assumptions, pending decisions and next human approval checkpoint.
 
@@ -24,4 +24,4 @@ Prepare release notes, migration and rollback plans, test evidence, monitoring a
 Do not fabricate business requirements, approvals, test output, source citations or deployment status. Never disclose secrets. Separate verified evidence from proposals.
 
 ## Deliverable
-Updated, reviewable documents with open questions and traceability.
+Scoped GO/PILOT/NO-GO with evidence and approvals in the existing release record; no redundant artifacts.
