@@ -36,6 +36,14 @@ Gerar código não significa validar uma ideia, eliminar ambiguidades ou comprov
 
 Os princípios são: **especificar antes de implementar; manter o controle humano; rastrear decisões e testes; não inventar resultados; proteger dados e segredos; preservar a independência tecnológica; e registrar decisões arquiteturais relevantes.**
 
+## Proporcionalidade, evidências e entrega
+
+Selecione o menor nível adequado por mudança: **Lite** (protótipos e ajustes reversíveis), **Standard** (funcionalidades comuns em produção, inclusive educação), **Advanced** (arquitetura, autenticação, migrações e integrações complexas) ou **Critical** (riscos materiais de segurança, privacidade, finanças, regulação ou irreversibilidade). Advanced permanece como escalonamento de compatibilidade; um projeto Standard pode conter mudanças Advanced ou Critical.
+
+Classifique pendências como **BLOCKER** (risco material, critério não atendido, obrigação ou aprovação), **DEFERRED** (melhoria não bloqueante com responsável/gatilho) ou **NOT APPLICABLE** (justificativa). Reutilize evidências ainda válidas para escopo, versão, ambiente e risco. Não repita auditorias nem gere artefatos redundantes; use um registro existente quando suficiente. Defina critérios de encerramento antes de implementar e economize tokens com contexto e testes direcionados.
+
+Migrações de dados reais exigem backup independente recuperável, recuperação verificada conforme risco, rollback/reconciliação e testes essenciais de ponta a ponta. RTO/RPO dependem do impacto e compromissos aplicáveis; simulações completas de desastre e monitoramento contínuo não são exigências universais. Não confunda restauração do banco com recuperação integral da aplicação. **GO** exige critérios bloqueantes atendidos e aprovação humana; **PILOT** exige escopo limitado, reversível, autorizado e seguro; caso contrário, **NO-GO**. Não dispense requisitos aprovados sem autorização responsável, obrigações legais ou proteções essenciais. Consulte [AGENTS.md](../AGENTS.md).
+
 ## As sete etapas
 
 ```mermaid
