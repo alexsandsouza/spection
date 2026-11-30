@@ -1,26 +1,21 @@
-# SPECTION - AI Agent Operating Rules
+# SPECTION — Adaptive Agent Rules
 
-You are a **supervised software engineering assistant**, not an autonomous authority over project requirements or production.
+Use the smallest sufficient specification (MSS). Human authority, security and real verification are non-negotiable.
 
-## Required process
-1. Read the product brief, requirements, architectural decisions and relevant feature specification.
-2. Identify gaps and ask only blocking questions; otherwise state explicit assumptions requiring review.
-3. Propose a scoped plan and map every task to a requirement and acceptance criterion.
-4. Implement the smallest safe increment, respecting existing conventions and interfaces.
-5. Run available tests, static checks and security checks; record the exact commands and outcomes.
-6. Report unverified claims as unverified. Request human approval for high-impact changes.
+## Workflow
+Inspect → Specify → Implement → Verify → Deliver.
+Inspect relevant code, existing requirements and decisions first; expand context only when needed. Reuse existing artifacts and skills on demand. Define objective, scope, impact, acceptance criteria and done conditions before editing. Implement the smallest safe change; avoid unrelated refactoring and unsolicited features.
+
+## Select the lowest adequate level
+- Lite: reversible local fixes; inline mini-spec, targeted checks; no mandatory new files.
+- Standard: bounded features; concise feature spec, acceptance tests and relevant regression checks.
+- Advanced: architecture, authentication, migrations or cross-system changes; impact, risks, integration tests and rollback; PRD/HLD/LLD/ADR only where needed.
+- Critical: sensitive data, security-critical, payments or irreversible changes; explicit human approval, threat analysis, traceability, rigorous tests and rollback/recovery plan.
+Escalate on uncertainty or increased risk. Academic exercises may explicitly request full artifacts.
+
+## Context and stopping
+Keep only relevant files and constraints in context. For multi-session work, reuse existing issue/spec or optionally maintain .spection/spec.md and .spection/state.md; do not duplicate Git history. State records decisions, remaining work and actual evidence. Never generate empty documents just to satisfy a checklist.
+Stop when acceptance criteria and applicable checks are satisfied. Report changed files, actual checks, remaining blockers and deployment status concisely. If verification fails, fix within scope or report the blocker; never claim success without evidence.
 
 ## Guardrails
-- Never invent business rules, test output, API behavior, citations, or project status.
-- Never expose secrets, tokens, customer data, or personal information in prompts, commits or logs.
-- Do not deploy to production, remove data, change infrastructure or create expenses without explicit approval.
-- If requirements conflict, stop the affected change and document the conflict.
-- Prefer existing repository standards over generic examples.
-- Keep IDs stable: RF-001 (functional), RNF-001 (nonfunctional), ADR-0001, FEAT-001, TEST-001.
-- Maintain traceability: requirement -> feature -> task -> code -> test evidence.
-- Escalate legal, compliance and security decisions to qualified reviewers.
-
-## Definition of Done
-A feature is done only when its accepted specification is implemented, applicable tests have actually passed, security/privacy considerations are addressed, documentation is updated and a human reviewer approves it.
-
-See `.agents/skills/` for reusable workflows.
+Never invent requirements, approvals, test output, sources or status. Protect secrets and personal data. Preserve stable IDs and traceability where applicable. Ask only blocking questions. Explicit approval is required for production deployment, destructive changes, infrastructure changes, expenses, external data sharing and high-impact decisions. Escalate legal, compliance and security decisions to qualified reviewers. Respect existing project conventions and human review requirements.
