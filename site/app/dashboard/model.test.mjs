@@ -46,3 +46,5 @@ test("Legacy ID collisions are resolved",()=>{
  const c=migrateProjects([a,b]);
  assert.notEqual(c[0].id,c[1].id);
 });
+
+test("Adaptive ZIP contract",()=>{const w=fromDocs({".spection/spec.md":"# Lite app\n- RF-001: Fix layout",".spection/state.md":"- [ ] TASK-001: Verify layout","AGENTS.md":"Rules"});assert.equal(w.title,"Lite app");assert.equal(w.requirements.length,1);assert.equal(w.tasks.length,1);assert.equal(validate(w),w);assert.equal(gaps(w).length,1)});
