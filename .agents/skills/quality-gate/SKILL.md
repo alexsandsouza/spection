@@ -16,7 +16,7 @@ Examine the feature against acceptance criteria and quality attributes. Run avai
 ## Workflow
 1. Read `AGENTS.md` and applicable documentation.
 2. Identify missing facts, risks and unresolved dependencies.
-3. Draft or review `docs/traceability.md`, preserving stable requirement IDs.
+3. Reuse valid evidence; update the existing spec/issue or `docs/traceability.md` only as needed, preserving stable requirement IDs. Classify BLOCKER, DEFERRED or NOT APPLICABLE under AGENTS.md.
 4. Connect deliverables to acceptance criteria and verification methods.
 5. State assumptions, pending decisions and next human approval checkpoint.
 
@@ -24,4 +24,4 @@ Examine the feature against acceptance criteria and quality attributes. Run avai
 Do not fabricate business requirements, approvals, test output, source citations or deployment status. Never disclose secrets. Separate verified evidence from proposals.
 
 ## Deliverable
-Updated, reviewable documents with open questions and traceability.
+Concise evidence and scoped decision in an existing record; create a separate document only when justified.
