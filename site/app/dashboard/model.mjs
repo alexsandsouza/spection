@@ -1,10 +1,11 @@
-export const paths=["README.md","AGENTS.md","docs/product-brief.md","docs/prd.md","docs/hld.md","docs/lld.md","docs/adr/0001-candidate-architecture.md","docs/security-review.md","specs/001-feature/feature-spec.md","specs/001-feature/plan.md","specs/001-feature/tasks.md","docs/traceability.md"];
+export const paths=[".spection/spec.md",".spection/state.md","README.md","AGENTS.md","docs/product-brief.md","docs/prd.md","docs/hld.md","docs/lld.md","docs/adr/0001-candidate-architecture.md","docs/security-review.md","specs/001-feature/feature-spec.md","specs/001-feature/plan.md","specs/001-feature/tasks.md","docs/traceability.md"];
 export function fromDocs(docs){
- if(!docs["docs/prd.md"])throw Error("Missing docs/prd.md");
- const req=[...docs["docs/prd.md"].matchAll(/^- (RF|RNF)-(\d+): (.+)$/gm)].map(m=>({id:m[1]+"-"+m[2],text:m[3],reviewed:false}));
- const tasks=[...(docs["specs/001-feature/tasks.md"]||"").matchAll(/^- \[[ xX]\] (TASK-\d+): (.+)$/gm)].map(m=>({id:m[1],text:m[2],status:"todo",requirement:""}));
+ const source=docs["docs/prd.md"]||docs[".spection/spec.md"];
+ if(!source)throw Error("Missing PRD or adaptive specification");
+ const req=[...source.matchAll(/^- (RF|RNF)-(\d+): (.+)$/gm)].map(m=>({id:m[1]+"-"+m[2],text:m[3],reviewed:false}));
+ const tasks=[...(docs["specs/001-feature/tasks.md"]||docs[".spection/state.md"]||"").matchAll(/^- \[[ xX]\] (TASK-\d+): (.+)$/gm)].map(m=>({id:m[1],text:m[2],status:"todo",requirement:""}));
  if(new Set(req.map(x=>x.id)).size!==req.length||new Set(tasks.map(x=>x.id)).size!==tasks.length)throw Error("Duplicate IDs");
- return {title:(docs["README.md"]||"").split("\n")[0].replace(/^# /,"")||"Project",docs,requirements:req,tasks,evidence:[]};
+ return {title:(docs["README.md"]||docs[".spection/spec.md"]||"").split("\n")[0].replace(/^# /,"")||"Project",docs,requirements:req,tasks,evidence:[]};
 }
 export function validate(w){
  const str=(v,n=4000)=>typeof v==="string"&&v.length<=n;
