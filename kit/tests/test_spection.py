@@ -28,6 +28,16 @@ class KitTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 spection.init(Path(tmp), "example-app")
 
+    def test_lite_profile(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = spection.init(Path(tmp), "lite-app", lite=True)
+            self.assertEqual({str(p.relative_to(project)) for p in project.rglob("*") if p.is_file()}, set(spection.LITE_DOCUMENTS))
+            self.assertEqual(spection.check(project), 0)
+            target = spection.feature(project, "small-fix")
+            self.assertEqual({p.name for p in target.iterdir()}, {"feature-spec.md"})
+            (project / ".spection" / "state.md").unlink()
+            self.assertEqual(spection.doctor(project), 1)
+
     def test_reject_unsafe_names(self):
         for name in ("../bad", "/absolute", "bad/path", "Bad", "bad..name", "-bad"):
             with self.subTest(name=name), self.assertRaises(ValueError):
