@@ -57,3 +57,7 @@ In production-facing workflows, human review is mandatory.
 ## Scope
 
 Version 0.2 foundation is an offline CLI and templates. It is **not** a web application, an AI model, a guaranteed compliance audit or a substitute for secure software review.
+
+## Lightweight mode
+
+Run `python kit/spection.py init my-app --lite` from the repository root to generate only AGENTS.md, .spection/spec.md and .spection/state.md. The doctor/check commands support both profiles. The feature command creates a single feature spec in Lite projects. The existing full scaffold remains the default for compatibility. Structural checks are not functional tests.
