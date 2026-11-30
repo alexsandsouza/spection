@@ -21,15 +21,7 @@ REQUIRED = (
     "specs/_template/tasks.md",
 )
 DOCUMENTS = {
-    "AGENTS.md": """# AI Agent Operating Rules
-
-Read the approved brief, requirements, architecture and feature spec before writing code.
-Do not invent approvals, business rules, successful tests or citations.
-Protect secrets and personal data. Ask before deployments, destructive actions,
-payments, external communications or sharing data with third parties.
-Keep requirement -> task -> test -> evidence traceability.
-A human reviewer must approve decisions and release.
-""",
+    "AGENTS.md": "# SPECTION — Adaptive Agent Rules\n\nUse the smallest sufficient specification (MSS). Human authority, security and real verification are non-negotiable.\n\n## Workflow\nInspect → Specify → Implement → Verify → Deliver.\nInspect relevant code, existing requirements and decisions first; expand context only when needed. Reuse existing artifacts and skills on demand. Define objective, scope, impact, acceptance criteria and done conditions before editing. Implement the smallest safe change; avoid unrelated refactoring and unsolicited features.\n\n## Select the lowest adequate level\n- Lite: reversible local fixes; inline mini-spec, targeted checks; no mandatory new files.\n- Standard: bounded features; concise feature spec, acceptance tests and relevant regression checks.\n- Advanced: architecture, authentication, migrations or cross-system changes; impact, risks, integration tests and rollback; PRD/HLD/LLD/ADR only where needed.\n- Critical: sensitive data, security-critical, payments or irreversible changes; explicit human approval, threat analysis, traceability, rigorous tests and rollback/recovery plan.\nEscalate on uncertainty or increased risk. Academic exercises may explicitly request full artifacts.\n\n## Context and stopping\nKeep only relevant files and constraints in context. For multi-session work, reuse existing issue/spec or optionally maintain .spection/spec.md and .spection/state.md; do not duplicate Git history. State records decisions, remaining work and actual evidence. Never generate empty documents just to satisfy a checklist.\nStop when acceptance criteria and applicable checks are satisfied. Report changed files, actual checks, remaining blockers and deployment status concisely. If verification fails, fix within scope or report the blocker; never claim success without evidence.\n\n## Guardrails\nNever invent requirements, approvals, test output, sources or status. Protect secrets and personal data. Preserve stable IDs and traceability where applicable. Ask only blocking questions. Explicit approval is required for production deployment, destructive changes, infrastructure changes, expenses, external data sharing and high-impact decisions. Escalate legal, compliance and security decisions to qualified reviewers. Respect existing project conventions and human review requirements.\n",
     "docs/product-brief.md": """# Product Brief
 
 **Project:** {project}
@@ -221,22 +213,35 @@ def write_new(path: Path, content: str) -> None:
     with path.open("x", encoding="utf-8") as stream:
         stream.write(content)
 
-def init(parent: Path, name: str) -> Path:
+LITE_DOCUMENTS = {
+    "AGENTS.md": DOCUMENTS["AGENTS.md"],
+    ".spection/spec.md": "# Active specification\n\nObjective, scope, impact, acceptance criteria and done conditions.\n",
+    ".spection/state.md": "# Project state\n\nRecord only relevant decisions, pending work and actual verification evidence.\n",
+}
+
+
+def required_files(project: Path) -> tuple[str, ...]:
+    if (project / ".spection").is_dir() and not (project / "docs").exists():
+        return tuple(LITE_DOCUMENTS)
+    return REQUIRED
+
+
+def init(parent: Path, name: str, lite: bool = False) -> Path:
     target = ensure_target(parent, name)
     if target.exists():
         raise FileExistsError("Target already exists; SPECTION never overwrites a project.")
     target.mkdir(parents=True)
-    for rel, content in DOCUMENTS.items():
+    for rel, content in (LITE_DOCUMENTS if lite else DOCUMENTS).items():
         write_new(target / rel, content.replace("{project}", name))
     print("Created:", target)
-    print("Next: fill docs/product-brief.md and request stakeholder approval.")
+    print("Next: define the active spec." if lite else "Next: fill docs/product-brief.md and request stakeholder approval.")
     return target
 
 def doctor(project: Path) -> int:
     if not project.is_dir():
         print("Project directory not found:", project, file=sys.stderr)
         return 1
-    missing = [rel for rel in REQUIRED if not (project / rel).is_file()]
+    missing = [rel for rel in required_files(project) if not (project / rel).is_file()]
     if missing:
         for rel in missing:
             print("MISSING:", rel)
@@ -248,7 +253,7 @@ def check(project: Path) -> int:
     if doctor(project):
         return 1
     issues = []
-    for rel in REQUIRED:
+    for rel in required_files(project):
         if not (project / rel).read_text(encoding="utf-8").strip():
             issues.append(rel + " is empty")
     for issue in issues:
@@ -266,7 +271,8 @@ def feature(project: Path, slug: str) -> Path:
     if target.exists():
         raise FileExistsError("Feature already exists; nothing overwritten.")
     target.mkdir(parents=True)
-    for filename, content in FEATURE_DOCS.items():
+    documents = {"feature-spec.md": FEATURE_DOCS["feature-spec.md"]} if required_files(project) == tuple(LITE_DOCUMENTS) else FEATURE_DOCS
+    for filename, content in documents.items():
         write_new(target / filename, content.replace("{feature}", slug))
     print("Created feature:", target)
     print("Next: map RF/RNF IDs, define acceptance criteria and request review.")
@@ -277,6 +283,7 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     p_init = commands.add_parser("init", help="Create a new project in the current directory")
     p_init.add_argument("name")
+    p_init.add_argument("--lite", action="store_true", help="Create only the adaptive minimum")
     p_feature = commands.add_parser("feature", help="Create a feature spec in a project")
     p_feature.add_argument("project", type=Path)
     p_feature.add_argument("slug")
@@ -286,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
-            init(Path.cwd(), args.name)
+            init(Path.cwd(), args.name, lite=args.lite)
             return 0
         if args.command == "feature":
             feature(args.project, args.slug)
