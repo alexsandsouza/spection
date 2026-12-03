@@ -44,6 +44,16 @@ Classifique pendências como **BLOCKER** (risco material, critério não atendid
 
 Migrações de dados reais exigem backup independente recuperável, recuperação verificada conforme risco, rollback/reconciliação e testes essenciais de ponta a ponta. RTO/RPO dependem do impacto e compromissos aplicáveis; simulações completas de desastre e monitoramento contínuo não são exigências universais. Não confunda restauração do banco com recuperação integral da aplicação. **GO** exige critérios bloqueantes atendidos e aprovação humana; **PILOT** exige escopo limitado, reversível, autorizado e seguro; caso contrário, **NO-GO**. Não dispense requisitos aprovados sem autorização responsável, obrigações legais ou proteções essenciais. Consulte [AGENTS.md](../AGENTS.md).
 
+### Publicação incremental e isolamento de funcionalidades
+
+**Entregue valor verificável sem bloquear a publicação inteira por funcionalidades independentes ainda não homologadas.** Avalie dependências e obtenha aprovação humana explícita para o escopo reduzido. Classifique a funcionalidade excluída como DEFERRED apenas para essa entrega, preservando critérios pendentes, responsável e gatilho de reativação. Um bloqueio que afeta o escopo mantido continua sendo BLOCKER.
+
+Isole funcionalidades adiadas com feature flags desativadas por padrão em produção (falha segura) ou separação equivalente, incluindo servidor, API, rotas, tarefas, integrações e permissões aplicáveis. Ocultar um botão não basta. Preserve dados, direitos de acesso e funcionalidades anteriores; não use pagamentos fictícios, registros simulados ou certificados não oficiais em produção. Se não houver isolamento seguro comprovado, mantenha NO-GO para o escopo afetado.
+
+Valide a configuração real com recursos desligados, dependências, testes de acesso negativo e fluxos essenciais de ponta a ponta. Reutilize evidências válidas e teste apenas o necessário. Preserve backup, migrações compatíveis, rollback, monitoramento e aprovações aplicáveis. Registre o escopo entregue, recursos desativados, evidências e condições de reativação no registro existente, sem novos artefatos obrigatórios. Reative somente após critérios pendentes, testes e aprovação aplicável.
+
+Exemplo: publicar um portal acadêmico estável e adiar checkout e novos certificados oficiais, preservando assinaturas, certificados anteriores e acesso acadêmico com dados reais. Uma falha compartilhada de autenticação ou migração continua bloqueando a entrega afetada. Consulte [a política operacional](../AGENTS.md).
+
 ## As sete etapas
 
 ```mermaid

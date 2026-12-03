@@ -51,6 +51,8 @@ Code generation alone does not validate a product idea, clarify ambiguous requir
 
 Reuse valid evidence, classify blockers versus deferred improvements, and stop when agreed acceptance criteria pass. Standard is the normal production-feature level; Advanced and Critical are escalation levels for higher-risk changes. GO, PILOT and NO-GO decisions are scoped to actual risk and required approvals. Backup, rollback and privacy safeguards remain mandatory where applicable. See [the operational policy](AGENTS.md#proportional-execution-and-release) and [framework guide](docs/framework-guide.md).
 
+**Incremental release:** do not block an entire delivery solely because an independent feature is unfinished. With explicit approval, release the verified scope and safely isolate deferred features using production-disabled flags or equivalent controls. Shared blockers, real-data integrity, security, rollback and applicable obligations still gate delivery. See [incremental release and feature isolation](docs/framework-guide.md#incremental-release-and-feature-isolation).
+
 ## The seven-stage workflow
 
 ```mermaid
