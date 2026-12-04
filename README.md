@@ -28,7 +28,7 @@ SPECTION connects **Spec-Driven Development (SDD)**, **Harness Engineering**, re
 | Explore | Learn | Build | Trust |
 |:--|:--|:--|:--|
 | [Official portal](https://alexsandsouza.github.io/spection/) | [Framework concepts](docs/framework-guide.md) | [SPECTION Kit](kit/README.md) | [Responsible AI](docs/ethical-use.md) |
-| [Roadmap](docs/roadmap.md) | [Developer manual](docs/developer-guide.md) | [Practical examples](examples/README.md) | [Security & privacy](kit/docs/security-ethics.md) |
+| [Roadmap](docs/roadmap.md) | [Developer manual](docs/developer-guide.md) | [Practical examples](examples/README.md) | [DevSecOps profile](kit/workflows/devsecops.md) |
 | [Português](docs/README.pt-BR.md) | [Glossary](GLOSSARY.md) | [Agent Skills](.agents/skills/) | [License & attribution](COPYRIGHT.md) |
 
 ## Why SPECTION?
@@ -93,6 +93,8 @@ python kit/spection.py check my-app
 ```
 
 The CLI creates and checks **local files only**. It does **not** call AI APIs, execute your project's functional tests, or deploy software. Its checks are structural and do not replace specialist security reviews.
+
+For GitHub projects, `python kit/spection.py devsecops my-app` generates an optional workflow for Gitleaks and npm audit. [SPECTION DevSecOps](kit/workflows/devsecops.md)
 
 ### Guided implementation with AI
 

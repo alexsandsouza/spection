@@ -1,5 +1,9 @@
 # SPECTION Kit Changelog
 
+## Unreleased
+
+- Added `devsecops PROJECT` to scaffold GitHub Actions checks with Gitleaks and optional npm workspace audits.
+
 ## Unreleased - v0.2 foundation
 
 - Added offline Python standard-library CLI: `init`, `feature`, `doctor`, `check`.
