@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
 
 NAME = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
+WORKSPACE = re.compile(r"^(?:\.|[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(?:/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*)$")
+DEVSECOPS_TEMPLATES = Path(__file__).resolve().parent / "templates" / "devsecops"
 REQUIRED = (
     "AGENTS.md",
     "docs/product-brief.md",
@@ -278,6 +281,33 @@ def feature(project: Path, slug: str) -> Path:
     print("Next: map RF/RNF IDs, define acceptance criteria and request review.")
     return target
 
+
+def devsecops(project: Path, npm_dirs: list[str] | None = None) -> Path:
+    project = project.resolve()
+    if not project.is_dir():
+        raise ValueError("Project directory not found.")
+    output = project / ".github" / "workflows" / "devsecops.yml"
+    if not output.parent.resolve().is_relative_to(project):
+        raise ValueError("The workflow directory must stay inside the project.")
+
+    dirs = list(dict.fromkeys(npm_dirs or (["."] if (project / "package-lock.json").is_file() else [])))
+    for directory in dirs:
+        if not WORKSPACE.fullmatch(directory):
+            raise ValueError("Use a project-relative npm directory, such as . or apps/web.")
+        lockfile = (project / directory / "package-lock.json").resolve()
+        if not lockfile.is_relative_to(project) or not lockfile.is_file():
+            raise ValueError(f"An npm lockfile inside the project is required for {directory}.")
+
+    workflow = (DEVSECOPS_TEMPLATES / "workflow.yml").read_text(encoding="utf-8")
+    if dirs:
+        npm_job = (DEVSECOPS_TEMPLATES / "npm-job.yml").read_text(encoding="utf-8")
+        workflow += "\n" + npm_job.replace("__SPECTION_NPM_DIRS__", json.dumps(dirs))
+    write_new(output, workflow)
+    print("Created workflow:", output)
+    print("Review and commit the workflow to enable the checks on GitHub.")
+    return output
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="SPECTION Kit: safe offline SDD scaffolding")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -287,6 +317,9 @@ def main(argv: list[str] | None = None) -> int:
     p_feature = commands.add_parser("feature", help="Create a feature spec in a project")
     p_feature.add_argument("project", type=Path)
     p_feature.add_argument("slug")
+    p_devsecops = commands.add_parser("devsecops", help="Generate the optional GitHub security workflow")
+    p_devsecops.add_argument("project", type=Path)
+    p_devsecops.add_argument("--npm-dir", action="append", help="Audit a directory with a package-lock.json; repeat for multiple directories")
     for command in ("doctor", "check"):
         p = commands.add_parser(command, help="Inspect project documentation")
         p.add_argument("project", type=Path)
@@ -297,6 +330,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "feature":
             feature(args.project, args.slug)
+            return 0
+        if args.command == "devsecops":
+            devsecops(args.project, args.npm_dir)
             return 0
         if args.command == "doctor":
             return doctor(args.project)

@@ -31,7 +31,7 @@ class KitTests(unittest.TestCase):
     def test_lite_profile(self):
         with tempfile.TemporaryDirectory() as tmp:
             project = spection.init(Path(tmp), "lite-app", lite=True)
-            self.assertEqual({str(p.relative_to(project)) for p in project.rglob("*") if p.is_file()}, set(spection.LITE_DOCUMENTS))
+            self.assertEqual({p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file()}, set(spection.LITE_DOCUMENTS))
             self.assertEqual(spection.check(project), 0)
             target = spection.feature(project, "small-fix")
             self.assertEqual({p.name for p in target.iterdir()}, {"feature-spec.md"})
@@ -49,6 +49,38 @@ class KitTests(unittest.TestCase):
             (project / "docs" / "prd.md").unlink()
             self.assertEqual(spection.doctor(project), 1)
             self.assertEqual(spection.check(project), 1)
+
+    def test_devsecops_gitleaks_only_and_no_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            target = spection.devsecops(project)
+            self.assertEqual(target, project.resolve() / ".github" / "workflows" / "devsecops.yml")
+            self.assertIn("--redact=100", target.read_text(encoding="utf-8"))
+            self.assertNotIn("npm audit", target.read_text(encoding="utf-8"))
+            with self.assertRaises(FileExistsError):
+                spection.devsecops(project)
+
+    def test_devsecops_audits_root_and_selected_workspaces(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            (project / "package-lock.json").write_text("{}", encoding="utf-8")
+            (project / "apps" / "web").mkdir(parents=True)
+            (project / "apps" / "web" / "package-lock.json").write_text("{}", encoding="utf-8")
+            self.assertEqual(spection.main(["devsecops", str(project), "--npm-dir", ".", "--npm-dir", "apps/web"]), 0)
+            workflow = (project / ".github" / "workflows" / "devsecops.yml").read_text(encoding="utf-8")
+            self.assertIn('workspace: [".", "apps/web"]', workflow)
+            self.assertIn("npm audit --package-lock-only --omit=dev --audit-level=high", workflow)
+
+    def test_devsecops_detects_root_lockfile_and_rejects_invalid_directories(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            for invalid in ("../outside", ".github/../app", "${{ github.actor }}", "missing"):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    spection.devsecops(project, [invalid])
+            self.assertFalse((project / ".github").exists())
+            (project / "package-lock.json").write_text("{}", encoding="utf-8")
+            workflow = spection.devsecops(project).read_text(encoding="utf-8")
+            self.assertIn('workspace: ["."]', workflow)
 
 
 if __name__ == "__main__":

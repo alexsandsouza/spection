@@ -9,6 +9,7 @@ SPECTION Kit is the practical, executable companion to the SPECTION framework. I
 - A minimal Python standard-library CLI (`kit/spection.py`)
 - Reusable product, architecture and feature templates
 - Guided workflow descriptions for new projects, features, fixes and releases
+- Optional [DevSecOps profile](workflows/devsecops.md) with Gitleaks and npm audit
 - Policy templates for security, ethical review and AI evaluation
 - Repository checks and local unit tests
 - Documentation in English and Portuguese
@@ -27,6 +28,8 @@ python kit/spection.py check my-project
 ```
 
 Commands create files locally; no AI API is called and nothing is deployed. The CLI refuses to overwrite existing files and rejects unsafe path names. Review generated templates before giving them to an AI agent.
+
+Run `python kit/spection.py devsecops my-project` to generate the GitHub security workflow. Review it before committing. See the [DevSecOps profile](workflows/devsecops.md) for npm workspaces and additional checks.
 
 ## Workflow
 

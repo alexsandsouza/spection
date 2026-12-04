@@ -9,5 +9,6 @@ Independent, composable workflows. Choose the entry point based on the real task
 | [Bug fix](bug-fix.md) | Reproducible incident | Reproduction, root cause, minimal fix | Regression test and review |
 | [AI integration](ai-integration.md) | Justified need for AI capability | Model and data options, evals, threat model | Safe pilot and go/no-go |
 | [Release](release.md) | Reviewed implementation | Evidence, change log, rollback | Explicit release approval |
+| [DevSecOps](devsecops.md) | Repository needs repeatable security checks | GitHub Actions workflow and review guidance | Findings triaged before release |
 
 Human approval cannot be bypassed by an agent result.

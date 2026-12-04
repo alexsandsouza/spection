@@ -95,6 +95,8 @@ python kit/spection.py check minha-app
 
 O Kit gera e verifica **arquivos locais**. Ele **não** chama APIs de IA, não publica automaticamente o sistema e não substitui testes funcionais ou auditorias de segurança.
 
+Use `python kit/spection.py devsecops meu-projeto` para gerar um workflow GitHub Actions com Gitleaks e auditoria opcional de dependências npm. O comando preserva workflows existentes. [Perfil SPECTION DevSecOps](../kit/workflows/devsecops.md)
+
 ### Da especificação ao código
 
 1. Preencha o [Product Brief](product-brief.md) e o [PRD](prd.md).
