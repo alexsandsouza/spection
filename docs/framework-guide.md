@@ -4,6 +4,10 @@
 
 SPECTION helps developers, architects, students and teams build software that solves validated user problems. It combines specification-driven development, agent harnesses and evidence-based engineering. It supports both conventional applications and products integrating AI; an LLM is not a mandatory application dependency.
 
+## Automation First
+
+Use existing deterministic automation for tests, builds, inventories and routine status updates. Load skills and files on demand, reuse one issue/spec and valid evidence, and persist only decisions and remaining work when needed. Measure tokens, duration, cost and rework when telemetry exists; do not require extra reports. The detailed lifecycle below is a reference, not a mandatory artifact checklist. See [agent rules](../AGENTS.md).
+
 ## How the framework works
 
 | Stage | Input | Deliverable | Gate |
