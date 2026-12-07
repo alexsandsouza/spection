@@ -214,3 +214,7 @@ Use [as regras adaptativas](../AGENTS.md): Inspecionar → Especificar → Imple
 ## SBOM e cadeia de suprimentos
 
 Na verificação e entrega, gere automaticamente o inventário de componentes das releases de produção com dependências externas. Consulte a [diretriz SBOM](sbom.md) e o [exemplo de CI](../kit/workflows/sbom.md).
+
+## Automation First
+
+Automatize tarefas previsíveis com scripts e CI existentes; use IA para raciocínio e implementação. Carregue contexto e skills sob demanda, reutilize evidências e estado do projeto, e encerre ao atender os critérios de aceitação. Não crie relatórios ou dependências sem necessidade. Consulte [AGENTS.md](../AGENTS.md).
