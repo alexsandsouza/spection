@@ -46,3 +46,7 @@ The product owner validates value and scope; the developer owns implementation a
 ## Start
 
 Use [SPECTION Kit](../kit/README.md), the [developer workflow](developer-guide.md), and the [reference architecture](../kit/docs/architecture.md). See [responsible development](responsible-development.md) for safeguards.
+
+## SBOM and software supply chain
+
+Apply the [SBOM policy](sbom.md) during Verify and Deliver. Generate machine-readable release inventories, review vulnerability and license findings, and retain evidence proportional to risk.
