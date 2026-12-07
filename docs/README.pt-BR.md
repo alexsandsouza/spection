@@ -210,3 +210,7 @@ O SPECTION é um projeto independente, inspirado em práticas consolidadas de en
 ## Execução adaptativa
 
 Use [as regras adaptativas](../AGENTS.md): Inspecionar → Especificar → Implementar → Verificar → Entregar. Escolha Lite, Standard, Advanced ou Critical conforme o risco. Para iniciar apenas com os três arquivos essenciais, execute `python kit/spection.py init meu-app --lite` na raiz do repositório. O modo completo permanece disponível para fins acadêmicos e projetos existentes.
+
+## SBOM e cadeia de suprimentos
+
+Na verificação e entrega, gere automaticamente o inventário de componentes das releases de produção com dependências externas. Consulte a [diretriz SBOM](sbom.md) e o [exemplo de CI](../kit/workflows/sbom.md).
