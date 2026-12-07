@@ -223,3 +223,7 @@ Follow the [Academic Lab](https://github.com/alexsandsouza/spection-academic-lab
 ## Engineering Dashboard 2.2
 
 [Open the dashboard](https://alexsandsouza.github.io/spection/dashboard/) to import a Builder ZIP, manage multiple projects with stable IDs, review requirements, move Kanban tasks, inspect centered and zoomable architecture diagrams, record manual evidence, and export named JSON snapshots. [SDD specification](specs/portal/engineering-dashboard.md). Session-only by default; optional browser storage with revocation. Export JSON before leaving. Version 2.2 improves the Mermaid fit/expand experience and replaces stale project warnings with localized dismissible notices.
+
+## Software supply chain (SBOM)
+
+SPECTION 3.0 requires automated SBOM evidence for production releases with external dependencies, proportional to risk. See [SBOM policy](docs/sbom.md) and [CI example](kit/workflows/sbom.md).
