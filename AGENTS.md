@@ -31,3 +31,7 @@ Stop when acceptance criteria and applicable checks are satisfied. Report change
 
 ## Guardrails
 Never invent requirements, approvals, test output, sources or status. Protect secrets and personal data. Preserve stable IDs and traceability where applicable. Ask only blocking questions. Explicit approval is required for production deployment, destructive changes, infrastructure changes, expenses, external data sharing and high-impact decisions. Escalate legal, compliance and security decisions to qualified reviewers. Respect existing project conventions and human review requirements.
+
+## SBOM and supply-chain evidence
+
+During Verify/Deliver, apply [SBOM policy](docs/sbom.md). Use deterministic generators, not model-generated inventories. Reuse valid evidence only for unchanged scope; record actual scan results and escalate unacceptable risks. Do not claim automation ran without evidence.
