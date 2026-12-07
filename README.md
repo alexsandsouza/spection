@@ -43,7 +43,9 @@ Code generation alone does not validate a product idea, clarify ambiguous requir
 - **Vendor neutrality:** use compatible agents, languages, IDEs and deployment environments.
 - **Reviewable changes:** record meaningful design trade-offs in ADRs.
 
-## Adaptive execution (SPECTION 3.0 methodology)
+## Adaptive execution (SPECTION 3.0 — Automation First)
+
+Automate predictable work with existing scripts and CI; use AI for reasoning and implementation. Load only relevant skills and context, reuse project state and evidence, and stop at accepted delivery criteria. Measure efficiency using available telemetry, not mandatory reports.
 
 **Inspect → Specify → Implement → Verify → Deliver.** Start with the smallest sufficient specification (MSS): objective, scope, impact, acceptance criteria and done conditions. Select Lite, Standard, Advanced or Critical according to risk and complexity. Reuse existing documents; generate additional artifacts only when justified. See [agent rules](AGENTS.md) for levels, context selection and stop rules. The seven-stage model below remains available for academic and full-lifecycle work. This methodology update does not itself change the CLI or dashboard version.
 
