@@ -18,6 +18,14 @@ class KitTests(unittest.TestCase):
             self.assertEqual(spection.check(project), 0)
             self.assertTrue((project / "docs" / "prd.md").exists())
 
+    def test_agent_template_consistency(self):
+        template = MODULE.parent / "templates" / "AGENTS.md"
+        for lite in (False, True):
+            with tempfile.TemporaryDirectory() as tmp:
+                project = spection.init(Path(tmp), "example-app", lite=lite)
+                self.assertEqual((project / "AGENTS.md").read_text(encoding="utf-8"),
+                                 template.read_text(encoding="utf-8"))
+
     def test_feature_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as tmp:
             project = spection.init(Path(tmp), "example-app")
