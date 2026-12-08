@@ -55,6 +55,10 @@ Reuse valid evidence, classify blockers versus deferred improvements, and stop w
 
 **Incremental release:** do not block an entire delivery solely because an independent feature is unfinished. With explicit approval, release the verified scope and safely isolate deferred features using production-disabled flags or equivalent controls. Shared blockers, real-data integrity, security, rollback and applicable obligations still gate delivery. See [incremental release and feature isolation](docs/framework-guide.md#incremental-release-and-feature-isolation).
 
+## Commercial readiness (3.1 candidate)
+
+Optional [SaaS controls](kit/workflows/saas.md) and [cross-agent handoff](kit/workflows/handoff.md) extend Automation First without extra dependencies. The CLI uses the canonical project agent template. Commercial pilot and cross-agent efficiency measurements remain pending; this is not a security certification.
+
 ## The seven-stage workflow
 
 ```mermaid
