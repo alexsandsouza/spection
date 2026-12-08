@@ -14,7 +14,7 @@ Inspect relevant code, existing requirements and decisions first; expand context
 Escalate on uncertainty or increased risk. Academic exercises may explicitly request full artifacts.
 
 ## Context and stopping
-Keep only relevant files and constraints in context. For multi-session work, reuse existing issue/spec or optionally maintain .spection/spec.md and .spection/state.md; do not duplicate Git history. State records decisions, remaining work and actual evidence. Never generate empty documents just to satisfy a checklist.
+Keep only relevant files and constraints in context. For multi-session work, reuse existing issue/spec or optionally maintain .spection/spec.md and .spection/state.md; do not duplicate Git history. State records the active task/spec, branch and HEAD, changed paths, decisions, actual checks, blockers and next action. Before resuming, reconcile Git status and read only referenced files. For SaaS changes, apply relevant tenant isolation, server-side entitlements, billing idempotency and recovery checks. Never generate empty documents just to satisfy a checklist.
 Stop when acceptance criteria and applicable checks are satisfied. Report changed files, actual checks, remaining blockers and deployment status concisely. If verification fails, fix within scope or report the blocker; never claim success without evidence.
 
 ## Proportional execution and release
