@@ -57,7 +57,7 @@ Reuse valid evidence, classify blockers versus deferred improvements, and stop w
 
 ## Commercial readiness (3.1 candidate)
 
-Optional [SaaS controls](kit/workflows/saas.md) and [cross-agent handoff](kit/workflows/handoff.md) extend Automation First without extra dependencies. The CLI uses the canonical project agent template. Commercial pilot and cross-agent efficiency measurements remain pending; this is not a security certification.
+Websites, apps and SaaS products follow the [product-web-saas guideline](.agents/skills/product-web-saas/SKILL.md) ([profile](kit/workflows/web-saas.md), generated with `python kit/spection.py init my-app --profile web-saas`): design system first, plain-language UX, correct money and dates, front-end/back-end contracts, session security and verification. Optional [SaaS controls](kit/workflows/saas.md) and [cross-agent handoff](kit/workflows/handoff.md) extend Automation First without extra dependencies. The CLI uses the canonical project agent template. Commercial pilot and cross-agent efficiency measurements remain pending; this is not a security certification.
 
 ## The seven-stage workflow
 
