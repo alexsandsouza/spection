@@ -5,6 +5,7 @@ Automate predictable work; use AI for reasoning and implementation; reserve cons
 ## Execution
 Inspect → Specify → Implement → Verify → Deliver.
 - Inspect only relevant files, constraints and existing evidence. Load skills on demand; expand context only when justified.
+- For websites, web systems, apps and SaaS user interfaces, apply the [product experience profile](kit/templates/docs/product-experience.md) via the `product-experience` skill.
 - Define objective, scope, impact, acceptance and stop conditions in one existing issue/spec when sufficient.
 - Prefer existing scripts, templates, CLI and CI for repeatable tasks: tests, lint, builds, SBOM, scans and status updates. Do not add dependencies or agents without a demonstrated need.
 - Implement the smallest safe change. Avoid unrelated refactoring, duplicate documents and speculative features.

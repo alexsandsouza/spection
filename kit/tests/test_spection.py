@@ -17,6 +17,7 @@ class KitTests(unittest.TestCase):
             self.assertEqual(spection.doctor(project), 0)
             self.assertEqual(spection.check(project), 0)
             self.assertTrue((project / "docs" / "prd.md").exists())
+            self.assertTrue((project / "docs" / "product-experience.md").exists())
 
     def test_agent_template_consistency(self):
         template = MODULE.parent / "templates" / "AGENTS.md"
