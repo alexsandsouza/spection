@@ -40,6 +40,9 @@ Provide the assistant with the local `AGENTS.md`, the approved project context a
 
 Never paste credentials, personal data or regulated information into a model unless an approved data-processing agreement, access controls and policy permit it.
 
+## Websites, apps and SaaS
+For a site, web system, app or SaaS run `python kit/spection.py init my-app --profile web-saas`. Besides the usual files it creates `.agents/skills/product-web-saas/SKILL.md`, `docs/web-saas-checklist.md` and a minimal `CLAUDE.md`. Paste the checklist into each feature spec and link the evidence. Without the flag, `AGENTS.md` still carries the short section. See the [profile](../workflows/web-saas.md).
+
 ## Checks
 
 ```bash

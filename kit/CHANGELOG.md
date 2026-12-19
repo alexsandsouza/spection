@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `init --profile web-saas`: copies the `product-web-saas` skill and checklist and creates a minimal `CLAUDE.md`; the generated `AGENTS.md` now carries a short section for websites, apps and SaaS.
+
 - Added `devsecops PROJECT` to scaffold GitHub Actions checks with Gitleaks and optional npm workspace audits.
 
 ## Unreleased - v0.2 foundation

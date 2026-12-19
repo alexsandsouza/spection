@@ -29,5 +29,15 @@ Stop when acceptance criteria and applicable checks are satisfied. Report change
 - Isolate deferred features using production-disabled, fail-closed feature flags or equivalent separation; enforce on server/API, routes, jobs, integrations and permissions where applicable, not only in the UI. Preserve existing entitlements, data and previously delivered capabilities; do not introduce mock payments, simulated records or unofficial certificates in production. If safe isolation is not proven, retain NO-GO for the affected scope.
 - Verify the actual production configuration with disabled features, dependency compatibility, negative access tests and essential end-to-end flows; reuse valid evidence and run only affected complementary checks. Preserve applicable backup, migration, rollback, monitoring and approval safeguards. Record released scope, disabled features, evidence and reactivation conditions in the existing release record. Re-enable only after the deferred criteria, verification and required approval pass; stop after delivery criteria are met.
 
+## Web, app and SaaS products
+For any website, web system, app or SaaS, load the `product-web-saas` skill (`.agents/skills/product-web-saas/SKILL.md`) at project start and when specifying or reviewing a user-facing feature. Key rules, each with required evidence in the skill:
+- Design tokens before screens; light and dark values of their own; AA contrast checked with axe; color never alone; one shared shell.
+- Plain language with one name per thing; first use never blocks (starter data created with the account); confirm only high-impact actions, otherwise offer Undo.
+- Money in integer cents with a tested locale parser; opening dates respected in historical series; edit with versioning, restorable delete, reversal and append-only audit.
+- One contract file with a status per endpoint; the front end never depends on a back end that is not live, so new features ship disabled by configuration; fictitious data always labeled.
+- Access token in memory only, refresh token in an httpOnly cookie with CSRF protection; no secrets or backups versioned.
+- Feature test script, unit and end-to-end tests, visual regression (light and dark, 1366/1920/375 px) and a documented performance protocol before delivery.
+Record applicable rules in the feature spec using the checklist (`docs/web-saas-checklist.md` when generated with `--profile web-saas`).
+
 ## Guardrails
 Never invent requirements, approvals, test output, sources or status. Protect secrets and personal data. Preserve stable IDs and traceability where applicable. Ask only blocking questions. Explicit approval is required for production deployment, destructive changes, infrastructure changes, expenses, external data sharing and high-impact decisions. Escalate legal, compliance and security decisions to qualified reviewers. Respect existing project conventions and human review requirements.

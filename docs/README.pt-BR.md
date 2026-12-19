@@ -106,6 +106,8 @@ Use `python kit/spection.py devsecops meu-projeto` para gerar um workflow GitHub
 5. Solicite um plano antes do código; implemente mudanças pequenas e revisáveis.
 6. Execute testes reais, registre evidências e obtenha aprovação humana antes da publicação.
 
+Sites, aplicativos e SaaS seguem a [diretriz product-web-saas](../.agents/skills/product-web-saas/SKILL.md) (em inglês, como as demais skills): design system primeiro, linguagem simples, dinheiro em centavos, contrato entre front-end e back-end, sessão segura e verificação. Gere com `python kit/spection.py init meu-app --profile web-saas`. [Perfil](../kit/workflows/web-saas.md)
+
 [Guia do Kit](../kit/docs/user-guide.md) · [Workflows](../kit/workflows/README.md) · [Arquitetura de referência](../kit/docs/architecture.md)
 
 ## Ecossistema SPECTION

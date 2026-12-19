@@ -39,6 +39,9 @@ This is iterative, not a mandatory waterfall. Revisit specifications when eviden
 
 Example: release a verified learning portal while withholding unapproved checkout and official certificate issuance. Disable their real execution paths, preserve existing subscriptions and certificates, and verify academic access against real services. A blocker in a shared authentication or data migration path still prevents the affected release. No new mandatory artifact is required.
 
+## Websites, apps and SaaS products
+Projects that deliver a website, web system, app or SaaS load the [product-web-saas skill](../.agents/skills/product-web-saas/SKILL.md) from the first day. It groups verifiable rules by area (design system, user experience, data, contract between front end and back end, session and security, verification, agent workflow), each with the evidence that proves it. Record applicable rules in the feature spec with the short checklist; classify the rest as NOT APPLICABLE or DEFERRED. The [profile](../kit/workflows/web-saas.md) describes the stages; the CLI option `init --profile web-saas` copies the skill and checklist into a new project. Legal, security and accessibility decisions still go to qualified reviewers.
+
 ## Harness engineering
 
 The harness is the context and control system around the AI model: AGENTS.md, approved specs, skills, tools, permission boundaries and feedback from tests. Feedforward guidance informs the agent before implementation; feedback checks detect issues afterward. Neither automatically proves correctness. Tool permissions must be enforced outside the model, not just requested in prompts.

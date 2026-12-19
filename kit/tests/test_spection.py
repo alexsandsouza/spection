@@ -26,6 +26,32 @@ class KitTests(unittest.TestCase):
                 self.assertEqual((project / "AGENTS.md").read_text(encoding="utf-8"),
                                  template.read_text(encoding="utf-8"))
 
+    def test_web_saas_profile(self):
+        root = MODULE.parents[1]
+        canonical = (root / ".agents" / "skills" / "product-web-saas" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertEqual(canonical, (MODULE.parent / "templates" / "web-saas" / "SKILL.md").read_text(encoding="utf-8"))
+        for lite in (False, True):
+            with tempfile.TemporaryDirectory() as tmp:
+                project = spection.init(Path(tmp), "shop-app", lite=lite, profile="web-saas")
+                self.assertEqual((project / ".agents" / "skills" / "product-web-saas" / "SKILL.md").read_text(encoding="utf-8"), canonical)
+                self.assertIn("LCP < 2.5 s", (project / "docs" / "web-saas-checklist.md").read_text(encoding="utf-8"))
+                self.assertIn("AGENTS.md", (project / "CLAUDE.md").read_text(encoding="utf-8"))
+                self.assertIn("product-web-saas", (project / "AGENTS.md").read_text(encoding="utf-8"))
+                self.assertEqual(spection.check(project), 0)
+
+    def test_generic_profile_has_no_web_files_but_keeps_short_section(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = spection.init(Path(tmp), "plain-app")
+            self.assertFalse((project / "CLAUDE.md").exists())
+            self.assertFalse((project / ".agents").exists())
+            self.assertIn("product-web-saas", (project / "AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_unknown_profile_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                spection.init(Path(tmp), "x-app", profile="other")
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
     def test_feature_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as tmp:
             project = spection.init(Path(tmp), "example-app")
