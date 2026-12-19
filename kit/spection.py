@@ -223,18 +223,32 @@ LITE_DOCUMENTS = {
 }
 
 
+WEB_SAAS_TEMPLATES = Path(__file__).resolve().parent / "templates" / "web-saas"
+PROFILES = ("generic", "web-saas")
+WEB_SAAS_DOCUMENTS = {
+    ".agents/skills/product-web-saas/SKILL.md": (WEB_SAAS_TEMPLATES / "SKILL.md").read_text(encoding="utf-8"),
+    "docs/web-saas-checklist.md": (WEB_SAAS_TEMPLATES / "checklist.md").read_text(encoding="utf-8"),
+    "CLAUDE.md": "# {project}\n\nRead `AGENTS.md` first, then `.agents/skills/product-web-saas/SKILL.md` for any user-facing work. Record applicable rules in the feature spec with `docs/web-saas-checklist.md`.\n",
+}
+
+
 def required_files(project: Path) -> tuple[str, ...]:
-    if (project / ".spection").is_dir() and not (project / "docs").exists():
+    if (project / ".spection").is_dir() and not (project / "docs" / "prd.md").exists():
         return tuple(LITE_DOCUMENTS)
     return REQUIRED
 
 
-def init(parent: Path, name: str, lite: bool = False) -> Path:
+def init(parent: Path, name: str, lite: bool = False, profile: str = "generic") -> Path:
+    if profile not in PROFILES:
+        raise ValueError("Unknown profile; use generic or web-saas.")
     target = ensure_target(parent, name)
     if target.exists():
         raise FileExistsError("Target already exists; SPECTION never overwrites a project.")
     target.mkdir(parents=True)
-    for rel, content in (LITE_DOCUMENTS if lite else DOCUMENTS).items():
+    documents = dict(LITE_DOCUMENTS if lite else DOCUMENTS)
+    if profile == "web-saas":
+        documents.update(WEB_SAAS_DOCUMENTS)
+    for rel, content in documents.items():
         write_new(target / rel, content.replace("{project}", name))
     print("Created:", target)
     print("Next: define the active spec." if lite else "Next: fill docs/product-brief.md and request stakeholder approval.")
@@ -314,6 +328,7 @@ def main(argv: list[str] | None = None) -> int:
     p_init = commands.add_parser("init", help="Create a new project in the current directory")
     p_init.add_argument("name")
     p_init.add_argument("--lite", action="store_true", help="Create only the adaptive minimum")
+    p_init.add_argument("--profile", choices=PROFILES, default="generic", help="web-saas adds the website/app/SaaS skill, checklist and CLAUDE.md")
     p_feature = commands.add_parser("feature", help="Create a feature spec in a project")
     p_feature.add_argument("project", type=Path)
     p_feature.add_argument("slug")
@@ -326,7 +341,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
-            init(Path.cwd(), args.name, lite=args.lite)
+            init(Path.cwd(), args.name, lite=args.lite, profile=args.profile)
             return 0
         if args.command == "feature":
             feature(args.project, args.slug)

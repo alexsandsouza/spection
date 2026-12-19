@@ -11,6 +11,7 @@ Independent, composable workflows. Choose the entry point based on the real task
 | [Release](release.md) | Reviewed implementation | Evidence, change log, rollback | Explicit release approval |
 | [DevSecOps](devsecops.md) | Repository needs repeatable security checks | GitHub Actions workflow and review guidance | Findings triaged before release |
 | [SaaS readiness](saas.md) | Commercial application | Applicable acceptance evidence | Scoped gates pass |
+| [Web, app and SaaS product](web-saas.md) | Site, web system, app or SaaS | Rules checklist with evidence | Applicable rules pass or are classified |
 | [Cross-agent handoff](handoff.md) | Multi-session work | Existing state checkpoint | Next agent reconciles state |
 
 Human approval cannot be bypassed by an agent result.
