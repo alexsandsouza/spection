@@ -19,7 +19,9 @@ Apply this profile to every change that touches a user interface, a user-facing 
 | Page structure is always: standard header → action bar (selectors and filters left, primary action right) → indicator strip when relevant → content in an equal-column grid. | Screenshots of each screen against the guide |
 | Displayed data versus editable field: displayed data has a 12 px uppercase label above a 16 px value; editable fields use the shared field component (label on the border, height 52). Never mix both styles in one card. | Review of each form and profile screen |
 | Section menus: 20 px icon, 15 px text, 46 px item height, and only the current item highlighted. | Screenshot of hover and current state |
-| Fill the screen sensibly: short sections side by side in two columns; no wide, nearly empty card. Content keeps a maximum width (reference 1240 px). | Screenshots at 1366 and 1920 px |
+| Fill the screen sensibly: on dashboards and lists, short blocks may sit side by side; no wide, nearly empty card. Content keeps a maximum width (reference 1240 px) and forms a reading width (reference 720 px). | Screenshots at 1366 and 1920 px |
+| Settings screens (My account, preferences, organization): one section at a time. Section menu on the left and only the chosen section on the right, each with its own address (e.g. /my-account/security), so the browser Back button and links work. Never all sections stacked on one page, nor a new window or tab per feature. On mobile, the first screen is the section list and each section opens full screen with "← Back". | Navigation test between sections, browser Back, screenshots at 375 and 1366 px |
+| Sensitive actions (change password, export data, delete account, end sessions) open in their own dialog; the page shows only the status and the button. Confirmation fields never sit loose on the page, where the browser autofills them. | Dialog test and screenshot showing empty fields on open |
 
 ## 2. User experience
 | Rule | Minimum evidence |

@@ -19,7 +19,9 @@ Aplique este perfil a toda mudança que toque uma interface, um fluxo usado pela
 | A estrutura da página é sempre: cabeçalho padrão → barra de ações (seletores e filtros à esquerda, ação principal à direita) → faixa de indicadores quando fizer sentido → conteúdo em grade de colunas iguais. | Capturas de cada tela comparadas ao guia |
 | Dado exibido versus campo editável: o dado exibido tem rótulo de 12 px em maiúsculas acima e valor de 16 px abaixo; campos editáveis usam o componente de campo compartilhado (rótulo na borda, altura 52). Nunca misture os dois estilos no mesmo cartão. | Revisão de cada formulário e tela de perfil |
 | Menus de seção: ícone de 20 px, texto de 15 px, item com 46 px de altura, e só o item atual destacado. | Captura dos estados de foco e atual |
-| Ocupe a tela com bom senso: seções curtas lado a lado em duas colunas; nada de cartão largo e quase vazio. O conteúdo tem largura máxima (referência 1240 px). | Capturas em 1366 e 1920 px |
+| Ocupe a tela com bom senso: em painéis e listas, blocos curtos podem ficar lado a lado; nada de cartão largo e quase vazio. O conteúdo tem largura máxima (referência 1240 px) e formulários têm largura de leitura (referência 720 px). | Capturas em 1366 e 1920 px |
+| Telas de configuração (Minha conta, preferências, organização): uma seção por vez. Menu de seções à esquerda e só a seção escolhida à direita, cada uma com endereço próprio (ex.: /minha-conta/seguranca), para o Voltar do navegador e os links funcionarem. Nunca todas as seções empilhadas numa página só, nem uma janela ou aba nova para cada recurso. No celular, a primeira tela é a lista de seções e cada seção abre em tela cheia com "← Voltar". | Teste de navegação entre seções, Voltar do navegador e capturas em 375 e 1366 px |
+| Ações sensíveis (trocar senha, exportar dados, excluir conta, encerrar acessos) abrem em diálogo próprio; a página mostra só a situação e o botão. Campos de confirmação não ficam soltos na página, onde o navegador os preenche sozinho. | Teste do diálogo e captura mostrando os campos vazios ao abrir |
 
 ## 2. Experiência do usuário
 | Regra | Evidência mínima |
