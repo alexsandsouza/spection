@@ -2,6 +2,7 @@
 
 ## Próxima versão
 
+- Perfil de experiência do produto: telas de configuração mostram uma seção por vez, com endereço próprio e lista de seções no celular; ações sensíveis em diálogo próprio; largura de leitura para formulários. Substitui a regra de seções lado a lado em duas colunas.
 - Repositório traduzido para o português do Brasil: README, regras dos agentes, guias, skills, workflows, prompts, specs e documentação do Kit.
 - `init --lang pt-BR` gera todos os modelos em português (AGENTS.md, Product Brief, PRD, HLD, LLD, ADR, revisão de segurança, specs e perfil de experiência do produto), nos perfis completo e Lite. Sem a opção, os modelos continuam em inglês (`--lang en`). `feature`, `doctor` e `check` detectam o idioma do projeto e respondem nele.
 - Perfil de experiência do produto (`docs/product-experience.md`) incluído nos projetos completos do `init`, com a skill `product-experience`: design system primeiro, experiência do usuário, dados corretos, contrato entre front-end e back-end, sessão segura e verificação para sites, sistemas web, apps e SaaS.
