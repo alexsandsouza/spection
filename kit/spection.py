@@ -25,6 +25,7 @@ REQUIRED = (
 )
 DOCUMENTS = {
     "AGENTS.md": (Path(__file__).resolve().parent / "templates" / "AGENTS.md").read_text(encoding="utf-8"),
+    "docs/product-experience.md": (Path(__file__).resolve().parent / "templates" / "docs" / "product-experience.md").read_text(encoding="utf-8"),
     "docs/product-brief.md": """# Product Brief
 
 **Project:** {project}

@@ -57,7 +57,7 @@ Reuse valid evidence, classify blockers versus deferred improvements, and stop w
 
 ## Commercial readiness (3.1 candidate)
 
-Optional [SaaS controls](kit/workflows/saas.md) and [cross-agent handoff](kit/workflows/handoff.md) extend Automation First without extra dependencies. The CLI uses the canonical project agent template. Commercial pilot and cross-agent efficiency measurements remain pending; this is not a security certification.
+Optional [SaaS controls](kit/workflows/saas.md) and [cross-agent handoff](kit/workflows/handoff.md) extend Automation First without extra dependencies. The [product experience profile](kit/templates/docs/product-experience.md) is applied to every website, web system, app and SaaS interface: design system first, plain language, correct money and dates, auditable corrections and real verification. The CLI uses the canonical project agent template. Commercial pilot and cross-agent efficiency measurements remain pending; this is not a security certification.
 
 ## The seven-stage workflow
 
