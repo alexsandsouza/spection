@@ -1,20 +1,20 @@
-# Implementation Plan
+# Plano de implementação
 
-- **Feature:** FEAT-001
-- **Requirements:** RF-001
-- **Architecture references:** HLD, LLD, ADR-0001
+- **Funcionalidade:** FEAT-001
+- **Requisitos:** RF-001
+- **Referências de arquitetura:** HLD, LLD, ADR-0001
 
-## Approach
-Describe smallest incremental solution and alternatives.
+## Abordagem
+Descreva a menor solução incremental e as alternativas.
 
-## Dependencies and impacted interfaces
-List modules, APIs, schemas, migration concerns and external services.
+## Dependências e interfaces afetadas
+Liste módulos, APIs, esquemas, cuidados com migração e serviços externos.
 
-## Test strategy
-Unit, integration, contract, UI, security and performance tests as applicable.
+## Estratégia de testes
+Testes de unidade, integração, contrato, interface, segurança e desempenho, conforme aplicável.
 
 ## Rollback
-How to safely revert.
+Como reverter com segurança.
 
-## Human approval
-Reviewer, decision and date.
+## Aprovação humana
+Revisor, decisão e data.

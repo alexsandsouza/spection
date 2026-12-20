@@ -203,6 +203,62 @@ As a [role], I want [capability], so that [outcome].
 """,
 }
 
+PT_TEMPLATES = Path(__file__).resolve().parent / "templates" / "pt-BR"
+LANGUAGES = ("en", "pt-BR")
+
+
+def _read_pt(rel: str) -> str:
+    return (PT_TEMPLATES / rel).read_text(encoding="utf-8")
+
+
+DOCUMENTS_PT = {rel: _read_pt(rel) for rel in DOCUMENTS}
+FEATURE_DOCS_PT = {name: _read_pt("feature/" + name) for name in FEATURE_DOCS}
+
+MESSAGES = {
+    "en": {
+        "exists": "Target already exists; SPECTION never overwrites a project.",
+        "created": "Created:",
+        "next_lite": "Next: define the active spec.",
+        "next_full": "Next: fill docs/product-brief.md and request stakeholder approval.",
+        "not_found": "Project directory not found:",
+        "missing": "MISSING:",
+        "ok_files": "OK: required SPECTION files are present.",
+        "empty": " is empty",
+        "issue": "ISSUE:",
+        "ok_check": "OK: basic file checks completed; content, security and tests still require review.",
+        "not_ready": "Project is not initialized or required files are missing.",
+        "feature_exists": "Feature already exists; nothing overwritten.",
+        "created_feature": "Created feature:",
+        "next_feature": "Next: map RF/RNF IDs, define acceptance criteria and request review.",
+    },
+    "pt-BR": {
+        "exists": "O destino já existe; o SPECTION nunca sobrescreve um projeto.",
+        "created": "Criado:",
+        "next_lite": "Próximo passo: defina a especificação ativa.",
+        "next_full": "Próximo passo: preencha docs/product-brief.md e peça a aprovação dos interessados.",
+        "not_found": "Diretório do projeto não encontrado:",
+        "missing": "FALTANDO:",
+        "ok_files": "OK: os arquivos obrigatórios do SPECTION estão presentes.",
+        "empty": " está vazio",
+        "issue": "PROBLEMA:",
+        "ok_check": "OK: verificações básicas concluídas; conteúdo, segurança e testes ainda precisam de revisão.",
+        "not_ready": "O projeto não foi inicializado ou faltam arquivos obrigatórios.",
+        "feature_exists": "A funcionalidade já existe; nada foi sobrescrito.",
+        "created_feature": "Funcionalidade criada:",
+        "next_feature": "Próximo passo: mapeie os IDs de RF/RNF, defina os critérios de aceitação e peça revisão.",
+    },
+}
+
+
+def project_language(project: Path) -> str:
+    """Detect the language a project was created with from its AGENTS.md."""
+    try:
+        agents = (project / "AGENTS.md").read_text(encoding="utf-8")
+    except OSError:
+        return "en"
+    return "pt-BR" if agents == DOCUMENTS_PT["AGENTS.md"] or "Regras adaptativas" in agents else "en"
+
+
 def validate_name(value: str) -> str:
     if not NAME.fullmatch(value):
         raise ValueError("Use lowercase letters, digits and hyphens, starting with a letter.")
@@ -224,62 +280,81 @@ LITE_DOCUMENTS = {
 }
 
 
+LITE_DOCUMENTS_PT = {
+    "AGENTS.md": DOCUMENTS_PT["AGENTS.md"],
+    ".spection/spec.md": _read_pt("lite/.spection/spec.md"),
+    ".spection/state.md": _read_pt("lite/.spection/state.md"),
+}
+
+
 def required_files(project: Path) -> tuple[str, ...]:
     if (project / ".spection").is_dir() and not (project / "docs").exists():
         return tuple(LITE_DOCUMENTS)
     return REQUIRED
 
 
-def init(parent: Path, name: str, lite: bool = False) -> Path:
+def init(parent: Path, name: str, lite: bool = False, lang: str = "en") -> Path:
+    if lang not in LANGUAGES:
+        raise ValueError("Use --lang en or --lang pt-BR.")
+    msg = MESSAGES[lang]
     target = ensure_target(parent, name)
     if target.exists():
-        raise FileExistsError("Target already exists; SPECTION never overwrites a project.")
+        raise FileExistsError(msg["exists"])
     target.mkdir(parents=True)
-    for rel, content in (LITE_DOCUMENTS if lite else DOCUMENTS).items():
+    if lang == "pt-BR":
+        documents = LITE_DOCUMENTS_PT if lite else DOCUMENTS_PT
+    else:
+        documents = LITE_DOCUMENTS if lite else DOCUMENTS
+    for rel, content in documents.items():
         write_new(target / rel, content.replace("{project}", name))
-    print("Created:", target)
-    print("Next: define the active spec." if lite else "Next: fill docs/product-brief.md and request stakeholder approval.")
+    print(msg["created"], target)
+    print(msg["next_lite"] if lite else msg["next_full"])
     return target
 
 def doctor(project: Path) -> int:
     if not project.is_dir():
-        print("Project directory not found:", project, file=sys.stderr)
+        print(MESSAGES["en"]["not_found"], project, file=sys.stderr)
         return 1
+    msg = MESSAGES[project_language(project)]
     missing = [rel for rel in required_files(project) if not (project / rel).is_file()]
     if missing:
         for rel in missing:
-            print("MISSING:", rel)
+            print(msg["missing"], rel)
         return 1
-    print("OK: required SPECTION files are present.")
+    print(msg["ok_files"])
     return 0
 
 def check(project: Path) -> int:
     if doctor(project):
         return 1
+    msg = MESSAGES[project_language(project)]
     issues = []
     for rel in required_files(project):
         if not (project / rel).read_text(encoding="utf-8").strip():
-            issues.append(rel + " is empty")
+            issues.append(rel + msg["empty"])
     for issue in issues:
-        print("ISSUE:", issue)
+        print(msg["issue"], issue)
     if issues:
         return 1
-    print("OK: basic file checks completed; content, security and tests still require review.")
+    print(msg["ok_check"])
     return 0
 
 def feature(project: Path, slug: str) -> Path:
     validate_name(slug)
+    lang = project_language(project)
+    msg = MESSAGES[lang]
     if doctor(project):
-        raise ValueError("Project is not initialized or required files are missing.")
+        raise ValueError(msg["not_ready"])
     target = project.resolve() / "specs" / slug
     if target.exists():
-        raise FileExistsError("Feature already exists; nothing overwritten.")
+        raise FileExistsError(msg["feature_exists"])
     target.mkdir(parents=True)
-    documents = {"feature-spec.md": FEATURE_DOCS["feature-spec.md"]} if required_files(project) == tuple(LITE_DOCUMENTS) else FEATURE_DOCS
+    source = FEATURE_DOCS_PT if lang == "pt-BR" else FEATURE_DOCS
+    documents = {"feature-spec.md": source["feature-spec.md"]} if required_files(project) == tuple(LITE_DOCUMENTS) else source
     for filename, content in documents.items():
         write_new(target / filename, content.replace("{feature}", slug))
-    print("Created feature:", target)
-    print("Next: map RF/RNF IDs, define acceptance criteria and request review.")
+    print(msg["created_feature"], target)
+    print(msg["next_feature"])
     return target
 
 
@@ -315,6 +390,7 @@ def main(argv: list[str] | None = None) -> int:
     p_init = commands.add_parser("init", help="Create a new project in the current directory")
     p_init.add_argument("name")
     p_init.add_argument("--lite", action="store_true", help="Create only the adaptive minimum")
+    p_init.add_argument("--lang", choices=LANGUAGES, default="en", help="Template language: en (default) or pt-BR")
     p_feature = commands.add_parser("feature", help="Create a feature spec in a project")
     p_feature.add_argument("project", type=Path)
     p_feature.add_argument("slug")
@@ -327,7 +403,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
-            init(Path.cwd(), args.name, lite=args.lite)
+            init(Path.cwd(), args.name, lite=args.lite, lang=args.lang)
             return 0
         if args.command == "feature":
             feature(args.project, args.slug)

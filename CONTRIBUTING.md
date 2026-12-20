@@ -1,12 +1,12 @@
-# Contributing to SPECTION
+# Como contribuir com o SPECTION
 
-Thank you for contributing. Propose changes in an issue or pull request with the problem, proposed design, acceptance criteria, test evidence and documentation impact.
+Obrigado por contribuir. Proponha mudanças em uma issue ou pull request com o problema, a solução proposta, os critérios de aceitação, as evidências de teste e o impacto na documentação.
 
-- Use small focused pull requests.
-- Preserve spec IDs and traceability.
-- Never commit credentials or confidential data.
-- Include instructions to reproduce any claimed successful check.
-- Treat model-generated content as a draft requiring review.
-- Be respectful, constructive and accessible in discussions.
+- Faça pull requests pequenos e focados.
+- Preserve os IDs das specs e a rastreabilidade.
+- Nunca faça commit de credenciais ou dados confidenciais.
+- Inclua instruções para reproduzir qualquer verificação que você afirme ter passado.
+- Trate o conteúdo gerado por modelos como rascunho que precisa de revisão.
+- Seja respeitoso, construtivo e acessível nas discussões.
 
-Contributions are subject to the [MIT License](LICENSE).
+As contribuições estão sujeitas à [Licença MIT](LICENSE).

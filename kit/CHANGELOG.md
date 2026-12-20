@@ -1,15 +1,17 @@
-# SPECTION Kit Changelog
+# Registro de mudanças do SPECTION Kit
 
-## Unreleased
+## Próxima versão
 
-- Added the product experience profile (`docs/product-experience.md`) to full `init` projects and the `product-experience` skill: design system first, UX, data correctness, front/back contracts, session safety and verification for websites, web systems, apps and SaaS.
-- Product experience profile: added the visual standard guide, fixed type scale, money display rule (inline cents; superscript only for highlight amounts of 28 px or more), sign and zero colors, page structure, displayed data versus editable fields, section menus, screen fill and empty-profile rules.
-- Added `devsecops PROJECT` to scaffold GitHub Actions checks with Gitleaks and optional npm workspace audits.
+- Repositório traduzido para o português do Brasil: README, regras dos agentes, guias, skills, workflows, prompts, specs e documentação do Kit.
+- `init --lang pt-BR` gera todos os modelos em português (AGENTS.md, Product Brief, PRD, HLD, LLD, ADR, revisão de segurança, specs e perfil de experiência do produto), nos perfis completo e Lite. Sem a opção, os modelos continuam em inglês (`--lang en`). `feature`, `doctor` e `check` detectam o idioma do projeto e respondem nele.
+- Perfil de experiência do produto (`docs/product-experience.md`) incluído nos projetos completos do `init`, com a skill `product-experience`: design system primeiro, experiência do usuário, dados corretos, contrato entre front-end e back-end, sessão segura e verificação para sites, sistemas web, apps e SaaS.
+- Perfil de experiência do produto: guia de padrão visual, escala de fontes fixa, regra de exibição de dinheiro (centavos em linha; em expoente só nos destaques de 28 px ou mais), cores de sinal e de zero, estrutura da página, dado exibido versus campo editável, menus de seção, ocupação da tela e regras de perfil sem dados.
+- Novo comando `devsecops PROJETO`, que cria verificações no GitHub Actions com Gitleaks e auditoria npm opcional por workspace.
 
-## Unreleased - v0.2 foundation
+## v0.2 fundação
 
-- Added offline Python standard-library CLI: `init`, `feature`, `doctor`, `check`.
-- Created SDD templates, workflow guides and security/ethics documentation.
-- Added unit tests and GitHub Actions test workflow.
+- CLI offline em Python, só com a biblioteca padrão: `init`, `feature`, `doctor`, `check`.
+- Modelos SDD, guias de workflow e documentação de segurança e ética.
+- Testes de unidade e workflow de testes no GitHub Actions.
 
-Scope: scaffolding and basic documentation checks; not AI orchestration, automatic code generation or production deployment.
+Escopo: estrutura inicial e verificações básicas de documentação; não é orquestração de IA, geração automática de código nem implantação em produção.

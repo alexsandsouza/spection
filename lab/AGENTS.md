@@ -1,4 +1,4 @@
-# Agent Skills and operating rules
+# Agent Skills e regras de operação
 
-Use the parent SPECTION skills in `.agents/skills`: product-brief, requirements, hld, lld, adr, feature-spec, quality-gate, security-review and release.
-Workflow: review brief and PRD, map requirements, implement bounded changes, run actual tests, record evidence, request human review. Never use real student data, secrets or fabricated test results. Do not expand scope without approval. See docs and specs before editing code.
+Use as skills do SPECTION em `.agents/skills`: product-brief, requirements, hld, lld, adr, feature-spec, quality-gate, security-review e release.
+Fluxo: revise o brief e o PRD, mapeie os requisitos, implemente mudanças delimitadas, rode testes reais, registre as evidências e peça revisão humana. Nunca use dados reais de estudantes, segredos ou resultados de teste inventados. Não amplie o escopo sem aprovação. Consulte a documentação e as specs antes de editar o código.

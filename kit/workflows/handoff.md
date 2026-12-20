@@ -1,20 +1,20 @@
-# Cross-agent handoff
-Use the existing issue or .spection/state.md, not both. Update at a meaningful checkpoint or before switching agents. Keep it short; do not copy conversation history or secrets.
+# Passagem de trabalho entre agentes
+Use a issue existente ou o `.spection/state.md`, não os dois. Atualize em um ponto de controle relevante ou antes de trocar de agente. Seja breve; não copie o histórico da conversa nem segredos.
 
-## Checkpoint format
-- Active task and spec reference:
-- Branch and HEAD commit:
-- Uncommitted changes (paths only):
-- Decisions and constraints:
-- Actual checks (command, result, evidence link):
-- Blockers and remaining acceptance criteria:
-- Next smallest action:
+## Formato do ponto de controle
+- Tarefa ativa e referência da spec:
+- Branch e commit HEAD:
+- Mudanças sem commit (só os caminhos):
+- Decisões e restrições:
+- Verificações reais (comando, resultado, link da evidência):
+- Bloqueios e critérios de aceitação restantes:
+- Próxima menor ação:
 
-## Resume
-1. Read AGENTS.md and the checkpoint only.
-2. Compare branch, HEAD and git status with the checkpoint. Preserve unrelated changes; reconcile discrepancies before editing.
-3. Read the referenced spec and only affected files/skills. Reuse valid evidence; do not assume checks passed.
-4. Continue the next action, run applicable checks and update the same checkpoint.
-5. Stop at acceptance; report blockers and deployment status. Never commit secrets or deploy without approval.
+## Retomada
+1. Leia só o AGENTS.md e o ponto de controle.
+2. Compare a branch, o HEAD e o git status com o ponto de controle. Preserve mudanças sem relação; reconcilie as diferenças antes de editar.
+3. Leia a spec referenciada e só os arquivos/skills afetados. Reaproveite evidências válidas; não presuma que as verificações passaram.
+4. Siga com a próxima ação, rode as verificações aplicáveis e atualize o mesmo ponto de controle.
+5. Pare na aceitação; informe os bloqueios e a situação da implantação. Nunca faça commit de segredos nem implante sem aprovação.
 
-Codex and Claude Code use the same checkpoint. A minimal CLAUDE.md may direct Claude to AGENTS.md; avoid copying rules. No extra service, agent or API is required.
+Codex e Claude Code usam o mesmo ponto de controle. Um CLAUDE.md mínimo pode apontar o Claude para o AGENTS.md; evite copiar as regras. Nenhum serviço, agente ou API extra é necessário.

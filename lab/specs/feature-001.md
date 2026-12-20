@@ -1,7 +1,7 @@
-# FEAT-001 - Student registry
+# FEAT-001 - Cadastro de estudantes
 
-As a developer learning SPECTION, I want to register and list fictional students so I can inspect a complete engineering increment.
+Como desenvolvedor aprendendo o SPECTION, quero cadastrar e listar estudantes fictícios para examinar um incremento de engenharia completo.
 
-Acceptance: AC-001 normalized valid record; AC-002 invalid fields rejected; AC-003 duplicate rejected without overwrite; AC-004 sorted list; AC-005 SQL input treated as data.
+Aceitação: AC-001 registro válido normalizado; AC-002 campos inválidos recusados; AC-003 duplicado recusado sem sobrescrever; AC-004 lista ordenada; AC-005 entrada SQL tratada como dado.
 
-Tasks: implement Registry; add unit tests; run tests; record evidence; human release review pending.
+Tarefas: implementar o Registry; adicionar testes de unidade; rodar os testes; registrar as evidências; revisão humana da entrega pendente.

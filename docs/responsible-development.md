@@ -1,19 +1,19 @@
-# Responsible Software Engineering
+# Engenharia de software responsável
 
-## Market alignment
+## Alinhamento com o mercado
 
-Validate the problem with real stakeholders. Define measurable outcomes and constraints before selecting technology. Prioritize valuable, feasible features, accessibility, maintainability and total cost. Review results after release rather than equating shipped features with impact.
+Valide o problema com interessados reais. Defina resultados mensuráveis e restrições antes de escolher a tecnologia. Priorize funcionalidades valiosas e viáveis, acessibilidade, manutenibilidade e custo total. Avalie os resultados depois da entrega, em vez de confundir funcionalidade entregue com impacto.
 
-## Security, privacy and ethics gates
+## Portões de segurança, privacidade e ética
 
-Before implementation: identify assets, trust boundaries, misuse cases, data classification, applicable obligations and owners. Use least privilege, secrets management, input validation, dependency review and secure defaults. For AI features, address prompt injection, excessive agency, data leakage, unsafe output handling, retrieval poisoning and cost abuse.
+Antes de implementar: identifique os ativos, as fronteiras de confiança, os casos de uso indevido, a classificação dos dados, as obrigações aplicáveis e os responsáveis. Use menor privilégio, gestão de segredos, validação de entradas, revisão de dependências e padrões seguros. Em funcionalidades com IA, trate injeção de prompt, autonomia excessiva, vazamento de dados, tratamento inseguro das respostas, envenenamento da recuperação (RAG) e abuso de custo.
 
-Before release: execute applicable tests and record actual evidence; review privacy notices, retention, consent or other lawful basis where applicable, accessibility and foreseeable harms. Provide human review and recourse for consequential automated decisions. Require human approval for production changes and sensitive actions.
+Antes de entregar: execute os testes aplicáveis e registre as evidências reais; revise avisos de privacidade, retenção, consentimento ou outra base legal quando aplicável (como a LGPD), acessibilidade e danos previsíveis. Ofereça revisão humana e meios de contestação para decisões automatizadas relevantes. Exija aprovação humana para mudanças em produção e ações sensíveis.
 
-After release: monitor reliability, cost, security incidents and user outcomes; document rollback and incident handling.
+Depois de entregar: monitore confiabilidade, custo, incidentes de segurança e resultados para os usuários; documente o rollback e o tratamento de incidentes.
 
-## AI-specific design
+## Projeto específico para IA
 
-Compare deterministic approaches with model-based alternatives. Evaluate quality, latency, costs, privacy and failure behavior using representative cases. Use AI gateways, RAG, agents, vector databases or cloud services only when justified. Review [model evaluation](../kit/docs/model-evaluation.md), [AI architecture](../kit/docs/architecture.md) and [security guidance](../kit/docs/security-ethics.md).
+Compare abordagens determinísticas com alternativas baseadas em modelos. Avalie qualidade, latência, custos, privacidade e comportamento em falhas com casos representativos. Use gateways de IA, RAG, agentes, bancos vetoriais ou serviços de nuvem só quando houver justificativa. Veja a [avaliação de modelos](../kit/docs/model-evaluation.md), a [arquitetura de IA](../kit/docs/architecture.md) e as [orientações de segurança](../kit/docs/security-ethics.md).
 
-SPECTION is not a certification or legal opinion. Obtain qualified review for relevant laws, regulated domains and security requirements. A checklist cannot guarantee security or ethical outcomes.
+O SPECTION não é certificação nem parecer jurídico. Busque revisão qualificada para as leis relevantes, setores regulados e requisitos de segurança. Uma lista de verificação não garante segurança nem resultados éticos.

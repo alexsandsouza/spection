@@ -2,9 +2,9 @@
 
 ```mermaid
 flowchart LR
-  Demo[Local demo] --> Registry[Registry service]
+  Demo[Demonstração local] --> Registry[Serviço de cadastro]
   Registry --> SQLite[(SQLite)]
-  Tests[Unit tests] --> Registry
+  Tests[Testes de unidade] --> Registry
 ```
 
-Local Python process, registry service and SQLite persistence boundary. No network, web API or institution integration. Default database is in memory; optional explicit database path. Future web interface requires separate threat model and authorization design.
+Processo Python local, serviço de cadastro e limite de persistência no SQLite. Sem rede, API web ou integração com instituição. O banco padrão fica em memória; o caminho de um banco em arquivo é opcional e explícito. Uma futura interface web exige modelo de ameaças e projeto de autorização próprios.

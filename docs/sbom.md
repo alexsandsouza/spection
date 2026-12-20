@@ -1,39 +1,37 @@
-# SPECTION 3.0 — SBOM / Software Supply Chain
+# SPECTION 3.0 — SBOM / Cadeia de suprimentos de software
 
-## Policy / Diretriz
+## Diretriz
 
-Generate a machine-readable software bill of materials (SBOM) for each production release with external dependencies. Use SPDX JSON or CycloneDX JSON. Generate from the resolved dependencies and, where applicable, the actual packaged artifact or container image. Record release version, commit, scope, generator version and artifact digest where available. Do not manually enumerate dependencies with AI.
+Gere uma lista de materiais de software (SBOM) legível por máquina a cada entrega em produção que tenha dependências externas. Use SPDX JSON ou CycloneDX JSON. Gere a partir das dependências resolvidas e, quando aplicável, do artefato empacotado ou da imagem de contêiner real. Registre a versão da entrega, o commit, o escopo, a versão da ferramenta geradora e o digest do artefato quando disponível. Não liste dependências manualmente com IA.
 
-Gere um SBOM legível por máquina a cada release de produção com dependências externas. Use SPDX JSON ou CycloneDX JSON. Registre versão, commit, escopo, versão da ferramenta e digest do artefato quando disponível. Não gere inventários manualmente com IA.
-
-| Level | Requirement |
+| Nível | Exigência |
 |---|---|
-| Lite | Optional for non-production changes; reuse valid evidence if dependencies and artifact are unchanged. |
-| Standard | Generate and retain SBOM for production releases; scan vulnerabilities and review licenses. |
-| Advanced | Also inventory deployable images/artifacts and review transitive dependencies and exceptions. |
-| Critical | Also require provenance, integrity verification, documented human approval and applicable regulatory controls. |
+| Lite | Opcional para mudanças fora de produção; reaproveite evidências válidas se as dependências e o artefato não mudaram. |
+| Standard | Gere e guarde o SBOM das entregas em produção; faça varredura de vulnerabilidades e revise as licenças. |
+| Advanced | Também inventarie as imagens/artefatos implantáveis e revise as dependências transitivas e as exceções. |
+| Critical | Também exija procedência, verificação de integridade, aprovação humana documentada e os controles regulatórios aplicáveis. |
 
-## Verify → Deliver
+## Verificar → Entregar
 
-1. Generate inventory using a deterministic tool (Syft, CycloneDX ecosystem tools or equivalent).
-2. Scan using Grype, Trivy or equivalent; review licenses separately.
-3. Record findings, applicability (VEX where appropriate), mitigation, owner and expiry of exceptions.
-4. Block affected release scope for unresolved unacceptable risks or missing required evidence; do not treat every CVE as an automatic blocker.
-5. Retain the SBOM alongside release evidence and regenerate when dependencies or packaged artifacts change. Never publish confidential inventories without approval.
+1. Gere o inventário com uma ferramenta determinística (Syft, ferramentas do ecossistema CycloneDX ou equivalente).
+2. Faça a varredura com Grype, Trivy ou equivalente; revise as licenças à parte.
+3. Registre os achados, a aplicabilidade (VEX quando apropriado), a mitigação, o responsável e o vencimento das exceções.
+4. Bloqueie o escopo de entrega afetado quando houver riscos inaceitáveis não resolvidos ou faltar evidência exigida; não trate toda CVE como bloqueio automático.
+5. Guarde o SBOM junto com as evidências da entrega e gere de novo quando as dependências ou os artefatos empacotados mudarem. Nunca publique inventários confidenciais sem aprovação.
 
-An SBOM is not a vulnerability report, proof of security, or a replacement for architecture and requirements documentation. Never claim coverage or successful scans without evidence.
+O SBOM não é relatório de vulnerabilidades, prova de segurança nem substituto da documentação de arquitetura e requisitos. Nunca afirme cobertura ou varreduras bem-sucedidas sem evidência.
 
-## Automation example
+## Exemplo de automação
 
-With Syft and Grype installed at approved, pinned versions:
+Com Syft e Grype instalados em versões aprovadas e fixas:
 
 ```sh
 syft dir:. -o cyclonedx-json=sbom.cdx.json
 grype sbom:sbom.cdx.json --fail-on high
 ```
 
-For a container release, replace the directory target with the actual image digest. Directory scans can miss runtime dependencies; validate scope. The example threshold is illustrative and must follow project risk policy. Keep tool versions pinned and verify installation integrity. Store outputs in restricted CI artifacts if needed.
+Para uma entrega em contêiner, troque o diretório pelo digest real da imagem. A varredura de diretório pode deixar de fora dependências de execução; valide o escopo. O limite do exemplo é ilustrativo e deve seguir a política de risco do projeto. Mantenha as versões das ferramentas fixas e verifique a integridade da instalação. Se necessário, guarde os resultados como artefatos restritos da CI.
 
-A reusable GitHub Actions example is available at [kit/workflows/sbom.md](../kit/workflows/sbom.md).
+Um exemplo reutilizável de GitHub Actions está em [kit/workflows/sbom.md](../kit/workflows/sbom.md).
 
-References: [CycloneDX](https://cyclonedx.org/), [SPDX](https://spdx.dev/), [Syft](https://github.com/anchore/syft), [Grype](https://github.com/anchore/grype).
+Referências: [CycloneDX](https://cyclonedx.org/), [SPDX](https://spdx.dev/), [Syft](https://github.com/anchore/syft), [Grype](https://github.com/anchore/grype).

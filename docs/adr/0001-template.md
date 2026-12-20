@@ -1,21 +1,21 @@
-# ADR-0001: [Decision Title]
+# ADR-0001: [Título da decisão]
 
-- **Status:** Proposed | Accepted | Superseded
-- **Date:**
-- **Owners:**
-- **Related requirements:** RF-001, RNF-001
+- **Status:** Proposto | Aceito | Substituído
+- **Data:**
+- **Responsáveis:**
+- **Requisitos relacionados:** RF-001, RNF-001
 
-## Context
-What problem or constraint requires a decision?
+## Contexto
+Que problema ou restrição exige uma decisão?
 
-## Decision
-What was chosen and why?
+## Decisão
+O que foi escolhido e por quê?
 
-## Alternatives considered
-Trade-offs with evidence; include rejected options.
+## Alternativas consideradas
+Prós e contras com evidências; inclua as opções rejeitadas.
 
-## Consequences
-Positive, negative, operational and security effects.
+## Consequências
+Efeitos positivos, negativos, operacionais e de segurança.
 
-## Review triggers
-When should this decision be revisited?
+## Gatilhos de revisão
+Quando esta decisão deve ser revista?

@@ -1,28 +1,28 @@
 ---
 name: product-experience
-description: Apply the SPECTION product experience profile when specifying, building or reviewing websites, web systems, apps or SaaS user interfaces, user-facing flows and the contracts behind them.
+description: Aplica o perfil de experiência do produto do SPECTION ao especificar, construir ou revisar sites, sistemas web, apps ou interfaces SaaS, os fluxos usados pelas pessoas e os contratos por trás deles.
 ---
 
-# SPECTION Skill: product-experience
+# Skill SPECTION: product-experience
 
-## Goal
-Make every user-facing change consistent, accessible, correct with data and safe to integrate, using the product experience profile.
+## Objetivo
+Tornar toda mudança visível ao usuário consistente, acessível, correta com os dados e segura de integrar, usando o perfil de experiência do produto.
 
-## Inputs
-- `docs/product-experience.md` in the project, or `kit/templates/docs/product-experience.md` in SPECTION
-- The active feature spec, approved prototype and contracts file
-- Existing design tokens and shared components
-- The approved visual standard guide (type scale, colors, spacing, composition rules)
+## Entradas
+- `docs/product-experience.md` no projeto, ou `kit/templates/pt-BR/docs/product-experience.md` no SPECTION
+- A spec da funcionalidade ativa, o protótipo aprovado e o arquivo de contratos
+- Os tokens de design e os componentes compartilhados existentes
+- O guia de padrão visual aprovado (escala de fontes, cores, espaços, regras de composição)
 
-## Workflow
-1. Read `AGENTS.md`, the active spec and only the profile sections that apply to the change.
-2. List the applicable rules in the spec with their acceptance evidence; mark others NOT APPLICABLE with a reason.
-3. Reuse tokens, the shared shell and shared components; propose new tokens or components instead of hard-coding. Check font sizes, money display (inline cents; superscript only at 28 px or more), zero and sign colors, page structure and section menus against the visual standard guide.
-4. Check the contracts file: use only ready endpoints; ship the rest disabled by configuration with labeled fictitious data.
-5. Verify with actual checks (accessibility, breakpoints, both themes, tests) and report evidence, limitations and pending items.
+## Fluxo
+1. Leia o `AGENTS.md`, a spec ativa e só as seções do perfil que se aplicam à mudança.
+2. Liste na spec as regras aplicáveis, com a evidência de aceitação de cada uma; marque as demais como NÃO SE APLICA, com o motivo.
+3. Reaproveite os tokens, o shell compartilhado e os componentes compartilhados; proponha novos tokens ou componentes em vez de fixar valores no código. Confira contra o guia de padrão visual os tamanhos de fonte, a exibição de dinheiro (centavos em linha; em expoente só a partir de 28 px), as cores de zero e de sinal, a estrutura da página e os menus de seção.
+4. Confira o arquivo de contratos: use só endpoints prontos; entregue o resto desligado por configuração, com dados fictícios identificados.
+5. Verifique com checagens reais (acessibilidade, larguras de tela, os dois temas, testes) e informe evidências, limitações e pendências.
 
-## Safety & quality
-Do not fabricate test results, accessibility scores, performance numbers or approvals. Never present fictitious data or unavailable actions as real. Escalate privacy and legal questions to qualified reviewers.
+## Segurança e qualidade
+Não invente resultados de testes, notas de acessibilidade, números de desempenho nem aprovações. Nunca apresente dados fictícios ou ações indisponíveis como reais. Encaminhe questões de privacidade e jurídicas a revisores qualificados.
 
-## Deliverable
-A change whose applicable profile rules are recorded in the spec and backed by real evidence.
+## Entregável
+Uma mudança cujas regras aplicáveis do perfil estão registradas na spec e comprovadas por evidências reais.

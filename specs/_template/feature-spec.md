@@ -1,21 +1,21 @@
-# FEAT-001 - Feature Specification
+# FEAT-001 - Especificação da funcionalidade
 
-- **Status:** Draft | Reviewed | Approved | Implemented | Verified
-- **Related requirements:** RF-001
-- **Owner:**
+- **Status:** Rascunho | Revisado | Aprovado | Implementado | Verificado
+- **Requisitos relacionados:** RF-001
+- **Responsável:**
 
-## User story
-As a [persona], I want [capability], so that [outcome].
+## História de usuário
+Como [persona], quero [capacidade], para [resultado].
 
-## Scope
-Included / excluded behavior and dependencies.
+## Escopo
+Comportamentos incluídos / excluídos e dependências.
 
-## Acceptance criteria
-- **AC-001:** Given [context], When [action], Then [observable outcome].
-- **AC-002:** Given [failure], When [action], Then [safe failure behavior].
+## Critérios de aceitação
+- **AC-001:** Dado [contexto], Quando [ação], Então [resultado observável].
+- **AC-002:** Dado [falha], Quando [ação], Então [comportamento seguro em falha].
 
-## Edge cases and constraints
-Include accessibility, security, performance, data and error handling.
+## Casos-limite e restrições
+Inclua acessibilidade, segurança, desempenho, dados e tratamento de erros.
 
-## Open questions / approvals
-Record explicitly; do not infer approval.
+## Perguntas em aberto / aprovações
+Registre de forma explícita; não presuma aprovação.

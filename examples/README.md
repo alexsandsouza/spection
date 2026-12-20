@@ -1,14 +1,14 @@
-# SPECTION Examples
+# Exemplos do SPECTION
 
-These are illustrative specification exercises, not deployed applications.
+São exercícios ilustrativos de especificação, não aplicações implantadas.
 
-## 1. Booking API (conventional software)
-Read the [worked example](../docs/developer-guide.md). Start with RF-001 booking creation and RF-002 conflict prevention. Design a transaction boundary and test simultaneous requests. Record results in the traceability matrix.
+## 1. API de agendamentos (software convencional)
+Leia o [exemplo prático](../docs/developer-guide.md). Comece pelo RF-001, criação do agendamento, e pelo RF-002, prevenção de conflitos. Projete o limite da transação e teste requisições simultâneas. Registre os resultados na matriz de rastreabilidade.
 
-## 2. AI document assistant
-Specify approved sources, permissions and citations. Compare deterministic search with RAG in an ADR. Define refusal when no evidence exists, test prompt injection and unauthorized retrieval, and measure quality, p95 latency and cost. Use the [AI integration workflow](../kit/workflows/ai-integration.md) and [evaluation template](../kit/docs/model-evaluation.md).
+## 2. Assistente de documentos com IA
+Especifique as fontes aprovadas, as permissões e as citações. Compare busca determinística com RAG em um ADR. Defina a recusa quando não houver evidência, teste injeção de prompt e recuperação não autorizada, e meça qualidade, latência p95 e custo. Use o [workflow de integração com IA](../kit/workflows/ai-integration.md) e o [modelo de avaliação](../kit/docs/model-evaluation.md).
 
-## 3. Existing application
-Choose one small change, inventory current behavior, write an acceptance test and feature spec, then implement a minimal patch. Follow the [bug-fix workflow](../kit/workflows/bug-fix.md).
+## 3. Aplicação existente
+Escolha uma mudança pequena, levante o comportamento atual, escreva um teste de aceitação e a spec da funcionalidade, e então implemente uma alteração mínima. Siga o [workflow de correção de bugs](../kit/workflows/bug-fix.md).
 
-No example claims executed tests or production readiness.
+Nenhum exemplo afirma testes executados ou prontidão para produção.

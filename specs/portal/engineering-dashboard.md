@@ -1,102 +1,102 @@
-# FEAT-PORTAL-008 - Engineering Dashboard
+# FEAT-PORTAL-008 - Painel de Engenharia
 
 ## Product Brief
-Connect Builder draft artifacts to an editable engineering workspace. Audience: developers and learners. Success: import Builder ZIP, manage requirements/tasks, inspect architecture, record traceability and export a project snapshot. No backend, AI inference or autonomous release approval.
+Ligar os rascunhos de artefatos do Builder a um espaço de engenharia editável. Público: desenvolvedores e estudantes. Sucesso: importar o ZIP do Builder, gerenciar requisitos e tarefas, examinar a arquitetura, registrar a rastreabilidade e exportar um snapshot do projeto. Sem backend, inferência de IA ou aprovação autônoma de entrega.
 
-## PRD and acceptance
-| ID | Requirement | Acceptance |
+## PRD e aceitação
+| ID | Requisito | Aceitação |
 |---|---|---|
-| RF-DASH-001 | Import Builder ZIP | Recognize fixed Markdown paths; reject missing PRD or oversized archives |
-| RF-DASH-002 | Requirements | Edit text and review status; stable IDs |
-| RF-DASH-003 | Kanban | Move tasks between Todo, Doing, Done |
-| RF-DASH-004 | Architecture | Read HLD, LLD and ADR as plain text |
-| RF-DASH-005 | Traceability | Link a requirement to task and test/evidence |
-| RF-DASH-006 | Quality gates | Show evidence gaps; no automatic approval |
-| RF-DASH-007 | Evidence | Record manual evidence and distinguish unverified claims |
-| RF-DASH-008 | Export | JSON snapshot import/export with validation |
+| RF-DASH-001 | Importar o ZIP do Builder | Reconhecer os caminhos Markdown fixos; recusar arquivos sem PRD ou grandes demais |
+| RF-DASH-002 | Requisitos | Editar o texto e o status de revisão; IDs estáveis |
+| RF-DASH-003 | Kanban | Mover tarefas entre A fazer, Fazendo e Feito |
+| RF-DASH-004 | Arquitetura | Ler HLD, LLD e ADR como texto simples |
+| RF-DASH-005 | Rastreabilidade | Ligar um requisito a uma tarefa e a um teste/evidência |
+| RF-DASH-006 | Portões de qualidade | Mostrar lacunas de evidência; sem aprovação automática |
+| RF-DASH-007 | Evidências | Registrar evidências manuais e distinguir afirmações não verificadas |
+| RF-DASH-008 | Exportação | Importar/exportar snapshot JSON com validação |
 
 ## HLD
-Browser UI -> local workspace state -> ZIP adapter / JSON adapter. No external transmission or persistence. Trust boundary: imported files are untrusted, displayed as text. Limit archive size and decompressed text; never extract onto filesystem.
+Interface no navegador -> estado local do espaço de trabalho -> adaptador ZIP / adaptador JSON. Sem transmissão externa nem persistência. Fronteira de confiança: os arquivos importados não são confiáveis e são exibidos como texto. Limitar o tamanho do arquivo e do texto descompactado; nunca extrair para o sistema de arquivos.
 
 ## LLD
-Workspace: title, docs, requirements, tasks, evidence. Fixed paths and stable IDs; derive counts from state. ZIP parser recognizes Builder RF/RNF and TASK lines. JSON import validates schema and limits. Kanban statuses todo/doing/done; requirement draft/reviewed. Evidence is user-reported, not independently verified.
+Espaço de trabalho: título, documentos, requisitos, tarefas, evidências. Caminhos fixos e IDs estáveis; contagens derivadas do estado. O parser do ZIP reconhece as linhas RF/RNF e TASK do Builder. A importação de JSON valida o esquema e os limites. Status do Kanban: todo/doing/done; requisito: draft/reviewed. As evidências são informadas pela pessoa, não verificadas de forma independente.
 
 ## ADR-0001
-Reuse Next.js and JSZip; avoid backend and new dependencies. Session memory plus explicit export. A future server-backed workspace requires separate consent/security review.
+Reaproveitar Next.js e JSZip; evitar backend e dependências novas. Memória da sessão mais exportação explícita. Um futuro espaço de trabalho com servidor exige revisão própria de consentimento e segurança.
 
-## Tasks
-TASK-DASH-001 specification; TASK-DASH-002 parser and model; TASK-DASH-003 UI; TASK-DASH-004 tests; TASK-DASH-005 navigation and release verification.
+## Tarefas
+TASK-DASH-001 especificação; TASK-DASH-002 parser e modelo; TASK-DASH-003 interface; TASK-DASH-004 testes; TASK-DASH-005 navegação e verificação da entrega.
 
-## Quality and evidence
-Run node --test site/app/dashboard/model.test.mjs and portal build/typecheck. CI and browser deployment must be independently confirmed. Human release approval pending.
+## Qualidade e evidências
+Rodar `node --test site/app/dashboard/model.test.mjs` e o build/verificação de tipos do portal. A CI e a publicação no navegador precisam ser confirmadas de forma independente. Aprovação humana da entrega pendente.
 
-## Dashboard 2.0 increment
-RF-DASH-009 multiple workspaces (maximum 20); RF-DASH-010 explicit local storage opt-in and revocation; RF-DASH-011 accessible file selection plus drop; RF-DASH-012 Kanban drag and select; RF-DASH-013 Mermaid preview in sandboxed iframe with strict rendering; RF-DASH-014 responsive sidebar and language controls. ADR: retain session state by default, optional browser storage, no backend. Acceptance: import two projects, edit and switch without data loss, reload only after opt-in, revoke and clear saved state, move task by both controls, render valid Mermaid block, preserve Builder. Browser and CI verification pending.
+## Incremento do Painel 2.0
+RF-DASH-009 vários espaços de trabalho (no máximo 20); RF-DASH-010 armazenamento local com adesão explícita e revogação; RF-DASH-011 seleção acessível de arquivo e arrastar e soltar; RF-DASH-012 arrastar e selecionar no Kanban; RF-DASH-013 prévia Mermaid em iframe isolado (sandbox) com renderização estrita; RF-DASH-014 barra lateral responsiva e controles de idioma. ADR: manter o estado na sessão por padrão, armazenamento no navegador opcional, sem backend. Aceitação: importar dois projetos, editar e alternar sem perda de dados, recarregar só depois da adesão, revogar e limpar o estado salvo, mover tarefa pelos dois controles, renderizar um bloco Mermaid válido, preservar o Builder. Verificação no navegador e na CI pendente.
 
-## Dashboard 2.1 - FEAT-PORTAL-009
-
-### Product brief
-Improve practical two-project validation by eliminating ambiguous duplicate imports, adding lifecycle actions, a responsive navigation hierarchy, complete UI localization, safer export naming and usable architecture diagrams.
-
-### Requirements and acceptance
-- RF-DASH-015: each workspace gets an internal stable `proj-*` ID; migrate existing persisted 2.0 arrays without discarding projects or their task/evidence state.
-- RF-DASH-016: reject new imports with an existing ID or case-insensitive title; existing legacy duplicates remain accessible for manual rename or deletion.
-- RF-DASH-017: rename projects with uniqueness and length validation; archive/restore without deleting documents; delete only after confirmation.
-- RF-DASH-018: export JSON with a sanitized project-specific filename and metadata. Archived projects can still be exported.
-- RF-DASH-019: remove the duplicated desktop section navigation; use the workspace sidebar.
-- RF-DASH-020: localize all workspace controls and operational status messages in English, Brazilian Portuguese and Spanish. Imported content is never translated automatically.
-- RF-DASH-021: Mermaid viewer provides zoom, fit, expand/close (Esc), and an isolated preview.
-- RNF-DASH-010: respect local persistence opt-in; preserve existing storage key and privacy revocation.
-- RNF-DASH-011: never transmit imported project data or create accounts.
-- RNF-DASH-012: preserve the Builder, portal and Academic Lab.
-
-### Architecture / ADR
-Retain Next.js static export, React browser state and JSZip adapter. Project identity belongs to the client workspace wrapper; keep JSON compatible with 2.0 by allowing legacy objects without IDs. In-browser migration assigns reproducible legacy IDs according to list position. New IDs are generated client-side. Existing archived workspaces are read-only until restored. Mermaid code is validated before rendering in strict mode inside a sandboxed iframe.
-
-### Planned verification
-- Migration of two legacy projects retains distinct IDs and previously recorded tasks.
-- Importing duplicates does not overwrite existing workspaces.
-- Rename, archive, restore, delete and project-specific JSON names.
-- Import Builder ZIP, traceability, quality gaps and optional storage after upgrade.
-- Zoom, fit, expanded layout and Esc; no script execution from imported diagrams.
-- EN/PT/ES for controls and statuses.
-- Run Node model tests, TypeScript typecheck and Next.js export in GitHub Actions.
-- Manual browser regression on desktop and mobile.
-
-### Status
-Source changes published to main. Model helper exercised with representative input. CI results, deploy and end-to-end interaction confirmation pending. Human approval pending.
-
-### Verification update
-On 2026-11-10, eleven model assertions were exercised in the tool runtime and passed, covering Builder parsing, missing PRD, malformed snapshots, evidence gaps, legacy migration, duplicate IDs/names, and export filename slug. CI/Next.js build and browser regression remain pending. Static source changes are committed to main; GitHub Pages deployment state has not been independently verified.
-
-## Dashboard 2.2 - FEAT-PORTAL-010
+## Painel 2.1 - FEAT-PORTAL-009
 
 ### Product Brief
-Improve the validated Dashboard 2.1 experience for diagram exploration and day-to-day project management without modifying Builder exports, Academic Lab, or persisted workspaces.
+Melhorar a validação prática com dois projetos, eliminando importações duplicadas ambíguas e adicionando ações de ciclo de vida, uma hierarquia de navegação responsiva, tradução completa da interface, nomes de exportação mais seguros e diagramas de arquitetura utilizáveis.
 
-### PRD / Acceptance criteria
-- RF-DASH-022: Mermaid preview is centered within the available viewport at any supported viewport width.
-- RF-DASH-023: Fit-to-view calculates an actual scale from the SVG viewBox and available width and height. Zoom in/out remains possible from fitted scale.
-- RF-DASH-024: Expand uses the available screen and Escape closes; scroll takes place in the diagram viewport, not inside the rendered SVG iframe.
-- RF-DASH-025: Project actions provide localized and dismissible success, error, and information notices; a prior duplicate warning is cleared after a successful action.
-- RF-DASH-026: Switching projects clears stale notices and shows the selected project's current data.
-- RNF-DASH-013: SVG remains in a script-restricted sandbox with a restrictive Content Security Policy; never execute imported Mermaid source.
-- RNF-DASH-014: No schema or storage-key changes; existing JSON workspaces remain importable, project IDs and archiving states are preserved.
-- RNF-DASH-015: Keyboard focus is visible, zoom controls are labeled, and expanded viewer supports Escape and page scroll locking.
+### Requisitos e aceitação
+- RF-DASH-015: cada espaço de trabalho recebe um ID interno estável `proj-*`; migrar os arrays persistidos da versão 2.0 sem descartar projetos nem o estado de suas tarefas e evidências.
+- RF-DASH-016: recusar novas importações com ID existente ou título igual (sem diferenciar maiúsculas); duplicados antigos continuam acessíveis para renomear ou excluir manualmente.
+- RF-DASH-017: renomear projetos com validação de unicidade e tamanho; arquivar/restaurar sem excluir documentos; excluir só depois de confirmação.
+- RF-DASH-018: exportar JSON com nome de arquivo do projeto saneado e metadados. Projetos arquivados também podem ser exportados.
+- RF-DASH-019: remover a navegação de seções duplicada no desktop; usar a barra lateral do espaço de trabalho.
+- RF-DASH-020: traduzir todos os controles do espaço de trabalho e as mensagens de status para inglês, português do Brasil e espanhol. O conteúdo importado nunca é traduzido automaticamente.
+- RF-DASH-021: o visualizador Mermaid oferece zoom, ajuste, ampliar/fechar (Esc) e uma prévia isolada.
+- RNF-DASH-010: respeitar a adesão à persistência local; preservar a chave de armazenamento existente e a revogação de privacidade.
+- RNF-DASH-011: nunca transmitir os dados do projeto importado nem criar contas.
+- RNF-DASH-012: preservar o Builder, o portal e o Academic Lab.
+
+### Arquitetura / ADR
+Manter a exportação estática do Next.js, o estado do React no navegador e o adaptador JSZip. A identidade do projeto pertence ao invólucro do espaço de trabalho no cliente; manter o JSON compatível com a 2.0, aceitando objetos antigos sem ID. A migração no navegador atribui IDs antigos reproduzíveis pela posição na lista. IDs novos são gerados no cliente. Espaços de trabalho arquivados ficam somente leitura até serem restaurados. O código Mermaid é validado antes de renderizar em modo estrito dentro de um iframe isolado.
+
+### Verificação planejada
+- A migração de dois projetos antigos mantém IDs distintos e as tarefas já registradas.
+- Importar duplicados não sobrescreve espaços de trabalho existentes.
+- Renomear, arquivar, restaurar, excluir e nomes de JSON específicos do projeto.
+- Importação do ZIP do Builder, rastreabilidade, lacunas de qualidade e armazenamento opcional depois da atualização.
+- Zoom, ajuste, layout ampliado e Esc; nenhum script executado a partir de diagramas importados.
+- EN/PT/ES nos controles e status.
+- Rodar os testes de modelo em Node, a verificação de tipos do TypeScript e a exportação do Next.js no GitHub Actions.
+- Regressão manual no navegador, em desktop e celular.
+
+### Status
+Mudanças de código publicadas na main. Funções do modelo exercitadas com entradas representativas. Resultados da CI, publicação e confirmação da interação de ponta a ponta pendentes. Aprovação humana pendente.
+
+### Atualização da verificação
+Em 10/11/2026, onze asserções do modelo foram exercitadas no ambiente da ferramenta e passaram, cobrindo o parser do Builder, PRD ausente, snapshots malformados, lacunas de evidência, migração de dados antigos, IDs/nomes duplicados e o slug do nome de exportação. Build da CI/Next.js e regressão no navegador continuam pendentes. As mudanças estáticas estão na main; a situação da publicação no GitHub Pages não foi verificada de forma independente.
+
+## Painel 2.2 - FEAT-PORTAL-010
+
+### Product Brief
+Melhorar a experiência validada do Painel 2.1 na exploração de diagramas e na gestão diária de projetos, sem modificar as exportações do Builder, o Academic Lab ou os espaços de trabalho persistidos.
+
+### PRD / Critérios de aceitação
+- RF-DASH-022: a prévia Mermaid fica centralizada na área disponível em qualquer largura de tela suportada.
+- RF-DASH-023: o ajuste à tela calcula uma escala real a partir do viewBox do SVG e da largura e altura disponíveis. O zoom continua possível a partir da escala ajustada.
+- RF-DASH-024: ampliar usa a tela disponível e Esc fecha; a rolagem acontece na área do diagrama, não dentro do iframe do SVG renderizado.
+- RF-DASH-025: as ações de projeto mostram avisos traduzidos e fecháveis de sucesso, erro e informação; um aviso anterior de duplicado é limpo depois de uma ação bem-sucedida.
+- RF-DASH-026: trocar de projeto limpa avisos antigos e mostra os dados atuais do projeto selecionado.
+- RNF-DASH-013: o SVG continua em sandbox com scripts restritos e uma Content Security Policy restritiva; nunca executar o código Mermaid importado.
+- RNF-DASH-014: nenhuma mudança de esquema ou de chave de armazenamento; os espaços de trabalho em JSON existentes continuam importáveis, com IDs de projeto e estados de arquivamento preservados.
+- RNF-DASH-015: o foco do teclado é visível, os controles de zoom têm rótulo e o visualizador ampliado aceita Esc e trava a rolagem da página.
 
 ### HLD / LLD
-Mermaid Markdown source -> strict Mermaid renderer -> serialized SVG -> sandboxed iframe with scroll disabled. A pure sizing module parses the SVG viewBox and fits it into the observed parent viewport. Outer scroll container owns both axes. Diagram expands as a fixed-size dialog; ResizeObserver recalculates the fitted scale. UI stores an optional manual zoom override, reset by Fit. Notifications use explicit state (kind/message), are dismissible and are updated on project actions.
+Código Mermaid em Markdown -> renderizador Mermaid estrito -> SVG serializado -> iframe isolado com rolagem desativada. Um módulo puro de dimensionamento lê o viewBox do SVG e o encaixa na área observada do elemento pai. O contêiner externo de rolagem cuida dos dois eixos. O diagrama ampliado abre como diálogo de tamanho fixo; o ResizeObserver recalcula a escala ajustada. A interface guarda um zoom manual opcional, zerado pelo Ajustar. Os avisos usam estado explícito (tipo/mensagem), podem ser fechados e são atualizados nas ações de projeto.
 
 ### ADR-0022
-Keep sandboxed SVG iframe instead of injecting SVG into host DOM. One parent overflow container avoids nested scrollbars, while a fixed SVG-sized iframe and centered stage preserve diagram geometry. Avoid changing project serialization to maintain compatibility with existing users' files.
+Manter o iframe isolado com SVG em vez de injetar o SVG no DOM principal. Um único contêiner de rolagem evita barras de rolagem aninhadas, enquanto um iframe do tamanho do SVG e um palco centralizado preservam a geometria do diagrama. Não mudar a serialização dos projetos, para manter compatibilidade com os arquivos dos usuários.
 
-### Tasks and Quality Gates
-- TASK-DASH-022: Add pure diagram layout functions and unit tests.
-- TASK-DASH-023: Replace diagram viewer sizing and expand behavior.
-- TASK-DASH-024: Add localized project action notices and stale-message cleanup.
-- TASK-DASH-025: Refine responsive CSS and focus states.
-- TASK-DASH-026: Extend GitHub Actions tests and verify static site build.
-- TASK-DASH-027: Test Library Manager, Events Manager, privacy revocation, and Mermaid zoom on desktop/mobile.
+### Tarefas e portões de qualidade
+- TASK-DASH-022: adicionar funções puras de layout do diagrama e testes de unidade.
+- TASK-DASH-023: substituir o dimensionamento do visualizador e o comportamento de ampliar.
+- TASK-DASH-024: adicionar avisos traduzidos nas ações de projeto e limpeza de mensagens antigas.
+- TASK-DASH-025: refinar o CSS responsivo e os estados de foco.
+- TASK-DASH-026: ampliar os testes no GitHub Actions e verificar o build do site estático.
+- TASK-DASH-027: testar o Library Manager, o Events Manager, a revogação de privacidade e o zoom do Mermaid em desktop e celular.
 
-### Evidence
-Model checks: 11/11 passed in JavaScript evaluation. Diagram sizing checks: 4/4 passed in JavaScript evaluation. These are local tool-runtime assertions, not a claim of completed browser tests or CI. The GitHub Pages workflow now runs both test suites before build. Build/typecheck, deployment success, and visual/keyboard regression await independent confirmation.
+### Evidências
+Verificações do modelo: 11/11 passaram em avaliação JavaScript. Verificações de dimensionamento do diagrama: 4/4 passaram em avaliação JavaScript. São asserções locais no ambiente da ferramenta, não a afirmação de testes no navegador ou CI concluídos. O workflow do GitHub Pages agora roda as duas suítes de teste antes do build. Build/verificação de tipos, sucesso da publicação e regressão visual e de teclado aguardam confirmação independente.

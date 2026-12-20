@@ -1,6 +1,6 @@
 # Product Brief
 
-Problem: demonstrate end-to-end specification-driven software engineering with a small academic domain.
-Users: students, professors and developers learning SPECTION.
-Goal: implement and verify one student registry feature with explicit requirements and traceability.
-Scope: synthetic student codes and fictional names, local registry. Excludes real student data, authentication, grades, attendance and production deployment.
+Problema: demonstrar de ponta a ponta a engenharia de software orientada por especificações, com um pequeno domínio acadêmico.
+Usuários: estudantes, professores e desenvolvedores aprendendo o SPECTION.
+Objetivo: implementar e verificar uma funcionalidade de cadastro de estudantes com requisitos explícitos e rastreabilidade.
+Escopo: códigos sintéticos de estudantes e nomes fictícios, cadastro local. Exclui dados reais de estudantes, autenticação, notas, frequência e implantação em produção.

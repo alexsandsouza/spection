@@ -1,11 +1,11 @@
-# New feature: Specify → Plan → Tasks → Implement → Verify
+# Funcionalidade nova: Especificar → Planejar → Tarefas → Implementar → Verificar
 
-1. Identify requirements and owner; record affected users.
-2. Write acceptance scenarios including errors and permissions.
-3. Check architecture impact and create ADR if needed.
-4. Break scope into small, independently testable tasks.
-5. Develop in a reviewable branch with bounded agent/tool permissions.
-6. Execute applicable unit, integration, security and accessibility checks.
-7. Update traceability and request reviewer acceptance.
+1. Identifique os requisitos e o responsável; registre os usuários afetados.
+2. Escreva cenários de aceitação, incluindo erros e permissões.
+3. Verifique o impacto na arquitetura e crie um ADR se necessário.
+4. Divida o escopo em tarefas pequenas e testáveis de forma independente.
+5. Desenvolva em uma branch revisável, com permissões delimitadas para agentes e ferramentas.
+6. Execute as verificações aplicáveis de unidade, integração, segurança e acessibilidade.
+7. Atualize a rastreabilidade e peça o aceite do revisor.
 
-**Never:** treat generated code as validation, invent tests, or deploy implicitly.
+**Nunca:** trate código gerado como validação, invente testes ou implante sem autorização explícita.

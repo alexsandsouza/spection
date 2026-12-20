@@ -1,28 +1,28 @@
-# Product Requirements Document (PRD)
+# Documento de requisitos do produto (PRD)
 
-**Status:** Draft | In Review | Approved
+**Status:** Rascunho | Em revisão | Aprovado
 
-## Personas and key journeys
-Describe users, primary workflows and accessibility needs.
+## Personas e jornadas principais
+Descreva os usuários, os fluxos principais e as necessidades de acessibilidade.
 
-## Functional requirements
-| ID | Requirement | Priority | Acceptance criteria | Owner |
+## Requisitos funcionais
+| ID | Requisito | Prioridade | Critérios de aceitação | Responsável |
 |---|---|---|---|---|
-| RF-001 | [Observable behavior] | Must | Given ... When ... Then ... | [Owner] |
+| RF-001 | [Comportamento observável] | Obrigatório | Dado ... Quando ... Então ... | [Responsável] |
 
-## Nonfunctional requirements
-| ID | Quality attribute | Measurable target | Verification |
+## Requisitos não funcionais
+| ID | Atributo de qualidade | Meta mensurável | Verificação |
 |---|---|---|---|
-| RNF-001 | Performance | [Target and load] | [Test method] |
+| RNF-001 | Desempenho | [Meta e carga] | [Método de teste] |
 
-## Business rules
-Document exact rule, source, owner and exception handling.
+## Regras de negócio
+Documente a regra exata, a origem, o responsável e o tratamento de exceções.
 
-## Data and privacy
-Classification, retention, legal basis if applicable, access rules and deletion requirements.
+## Dados e privacidade
+Classificação, retenção, base legal quando aplicável (LGPD), regras de acesso e exigências de exclusão.
 
-## Dependencies and exclusions
-External providers, assumptions, out-of-scope capabilities.
+## Dependências e exclusões
+Fornecedores externos, premissas, capacidades fora do escopo.
 
-## Open questions and sign-off
-Track unresolved questions and explicit human approvals.
+## Perguntas em aberto e aprovação
+Acompanhe as perguntas pendentes e as aprovações humanas explícitas.

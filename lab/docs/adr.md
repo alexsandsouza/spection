@@ -1,7 +1,7 @@
-# ADR-0001 - Python and SQLite
+# ADR-0001 - Python e SQLite
 
-Status: proposed baseline, implemented locally; human review pending.
-Context: demonstrate requirements and evidence without external services.
-Options: browser-only storage, Python SQLite, full web stack.
-Decision: Python standard library and SQLite for deterministic local tests and a small learning surface.
-Consequences: no multi-user authentication, production hosting or concurrent web access. Reassess when adding a web API.
+Status: base proposta, implementada localmente; revisão humana pendente.
+Contexto: demonstrar requisitos e evidências sem serviços externos.
+Opções: armazenamento só no navegador, Python com SQLite, stack web completa.
+Decisão: biblioteca padrão do Python e SQLite, para testes locais determinísticos e uma superfície pequena de aprendizado.
+Consequências: sem autenticação multiusuário, hospedagem de produção nem acesso web simultâneo. Reavaliar ao adicionar uma API web.

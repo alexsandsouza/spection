@@ -36,8 +36,8 @@ const result:Record<string,string>={"AGENTS.md":"# Adaptive agent rules\nInspect
 if(mode==="advanced"||mode==="critical"){result["docs/hld.md"]=full["docs/hld.md"];result["docs/security-review.md"]=full["docs/security-review.md"];}
 if(mode==="critical"){result["docs/traceability.md"]=full["docs/traceability.md"];result["docs/security-review.md"]+="\n## Recovery and approval\nDocument rollback, rigorous tests and explicit human approval before release.";}
 return result;}
-export default function Builder(){const [lang,setLang]=useState<Lang>("en");const [step,setStep]=useState(0);const [mode,setMode]=useState<Mode>("standard");const [draft,setDraft]=useState<Draft>(empty);const [error,setError]=useState(false);const [light,setLight]=useState(false);const [selected,setSelected]=useState("docs/product-brief.md");const [exportError,setExportError]=useState(false);
-useEffect(()=>{try{const l=localStorage.getItem("spection-language");if(l==="pt"||l==="es")setLang(l);setLight(localStorage.getItem("spection-theme")==="light")}catch{}},[]);
+export default function Builder(){const [lang,setLang]=useState<Lang>("pt");const [step,setStep]=useState(0);const [mode,setMode]=useState<Mode>("standard");const [draft,setDraft]=useState<Draft>(empty);const [error,setError]=useState(false);const [light,setLight]=useState(false);const [selected,setSelected]=useState("docs/product-brief.md");const [exportError,setExportError]=useState(false);
+useEffect(()=>{try{const l=localStorage.getItem("spection-language");if(l==="pt"||l==="es"||l==="en")setLang(l);setLight(localStorage.getItem("spection-theme")==="light")}catch{}},[]);
 useEffect(()=>{document.documentElement.lang=lang==="pt"?"pt-BR":lang},[lang]);
 const t=copy[lang];const docs=documents(draft,mode);const activeGroups:Field[][]=mode==="lite"?[["name","problem"],["scope","requirements"],["feature","acceptance"]]:mode==="standard"?[["name","problem","users","goal"],["scope","requirements","quality","risks"],["feature","acceptance"]]:groups;
 const steps=activeGroups.length===3?[t.steps[0],t.steps[1],t.steps[3],t.steps[4]]:t.steps;

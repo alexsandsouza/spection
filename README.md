@@ -1,235 +1,235 @@
 <div align="center">
 
-<img src="assets/brand/spection-banner.svg" alt="SPECTION - AI-Guided Software Engineering Framework" width="100%" />
+<img src="assets/brand/spection-banner.svg" alt="SPECTION - Framework de Engenharia de Software Guiada por IA" width="100%" />
 
 # SPECTION
-### From validated ideas to verifiable software.
+### Da ideia validada ao software verificável.
 
-**An open-source, vendor-neutral framework for specification-driven, AI-assisted software engineering.**
+**Framework de código aberto e independente de fornecedor para engenharia de software orientada por especificações e apoiada por IA.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-6ee7f5?style=flat-square)](LICENSE)
-![Foundation](https://img.shields.io/badge/Release-v0.2%20foundation-8067ef?style=flat-square)
+[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-6ee7f5?style=flat-square)](LICENSE)
+![Fundação](https://img.shields.io/badge/Vers%C3%A3o-v0.2%20funda%C3%A7%C3%A3o-8067ef?style=flat-square)
 ![Python](https://img.shields.io/badge/CLI-Python%203.10%2B-3975ac?style=flat-square)
 ![Offline](https://img.shields.io/badge/Kit-offline-18334d?style=flat-square)
 
-**[🌐 Website](https://alexsandsouza.github.io/spection/)** · **[🚀 Get started](kit/README.md)** · **[📘 Documentation](docs/framework-guide.md)** · **[🇧🇷 Português](docs/README.pt-BR.md)**
+**[🌐 Site](https://alexsandsouza.github.io/spection/)** · **[🚀 Começar](kit/README.md)** · **[📘 Documentação](docs/framework-guide.md)**
 
 </div>
 
 ---
 
-> **Specify → Architect → Build → Validate → Evolve.**  
-> AI accelerates work; people remain accountable for decisions, verification and release.
+> **Especificar → Projetar → Construir → Verificar → Evoluir.**  
+> A IA acelera o trabalho; as pessoas continuam responsáveis pelas decisões, pela verificação e pela entrega.
 
-SPECTION connects **Spec-Driven Development (SDD)**, **Harness Engineering**, reusable **Agent Skills**, traceable artifacts and human-reviewed quality gates. It supports conventional software and AI-enabled applications without locking teams into a specific model, editor or programming language.
+O SPECTION une **Desenvolvimento Orientado por Especificações (SDD)**, **Harness Engineering**, **Agent Skills** reutilizáveis, artefatos rastreáveis e portões de qualidade revisados por pessoas. Atende tanto software convencional quanto aplicações com IA, sem prender a equipe a um modelo, editor ou linguagem.
 
-### Explore SPECTION
+### Navegue pelo SPECTION
 
-| Explore | Learn | Build | Trust |
+| Explorar | Aprender | Construir | Confiar |
 |:--|:--|:--|:--|
-| [Official portal](https://alexsandsouza.github.io/spection/) | [Framework concepts](docs/framework-guide.md) | [SPECTION Kit](kit/README.md) | [Responsible AI](docs/ethical-use.md) |
-| [Roadmap](docs/roadmap.md) | [Developer manual](docs/developer-guide.md) | [Practical examples](examples/README.md) | [DevSecOps profile](kit/workflows/devsecops.md) |
-| [Português](docs/README.pt-BR.md) | [Glossary](GLOSSARY.md) | [Agent Skills](.agents/skills/) | [License & attribution](COPYRIGHT.md) |
+| [Portal oficial](https://alexsandsouza.github.io/spection/) | [Conceitos do framework](docs/framework-guide.md) | [SPECTION Kit](kit/README.md) | [IA responsável](docs/ethical-use.md) |
+| [Roadmap](docs/roadmap.md) | [Manual do desenvolvedor](docs/developer-guide.md) | [Exemplos práticos](examples/README.md) | [Perfil DevSecOps](kit/workflows/devsecops.md) |
+| [Glossário](GLOSSARY.md) | [Agent Skills](.agents/skills/) | [Perfil de experiência do produto](kit/templates/pt-BR/docs/product-experience.md) | [Licença e atribuição](COPYRIGHT.md) |
 
-## Why SPECTION?
+## Por que o SPECTION?
 
-Code generation alone does not validate a product idea, clarify ambiguous requirements or prove that software works. SPECTION gives teams a repeatable route from **problem → specification → architecture → implementation → evidence**.
+Gerar código não valida uma ideia de produto, não esclarece requisitos ambíguos e não prova que o software funciona. O SPECTION dá à equipe um caminho repetível de **problema → especificação → arquitetura → implementação → evidência**.
 
-- **Specification first:** define the problem, measurable outcomes and testable acceptance criteria before coding.
-- **Human control:** require approval for consequential decisions, destructive actions and production release.
-- **Traceability:** link requirements, decisions, tasks, tests and actual evidence.
-- **No fabricated verification:** never claim a test passed without running it.
-- **Security and privacy by design:** keep secrets and sensitive information out of commits and unapproved model contexts.
-- **Vendor neutrality:** use compatible agents, languages, IDEs and deployment environments.
-- **Reviewable changes:** record meaningful design trade-offs in ADRs.
+- **Especificação primeiro:** defina o problema, os resultados mensuráveis e os critérios de aceitação testáveis antes de programar.
+- **Controle humano:** exija aprovação para decisões importantes, ações destrutivas e entrega em produção.
+- **Rastreabilidade:** ligue requisitos, decisões, tarefas, testes e evidências reais.
+- **Nenhuma verificação inventada:** nunca afirme que um teste passou sem executá-lo.
+- **Segurança e privacidade desde o projeto:** mantenha segredos e dados sensíveis fora dos commits e de contextos de modelo não aprovados.
+- **Independência de fornecedor:** use os agentes, linguagens, IDEs e ambientes de implantação que forem compatíveis.
+- **Mudanças revisáveis:** registre as escolhas de projeto relevantes em ADRs.
 
-## Adaptive execution (SPECTION 3.0 — Automation First)
+## Execução adaptativa (SPECTION 3.0 — Automation First)
 
-Automate predictable work with existing scripts and CI; use AI for reasoning and implementation. Load only relevant skills and context, reuse project state and evidence, and stop at accepted delivery criteria. Measure efficiency using available telemetry, not mandatory reports.
+Automatize o trabalho previsível com os scripts e a CI que já existem; use a IA para raciocínio e implementação. Carregue só as skills e o contexto relevantes, reaproveite o estado e as evidências do projeto e pare quando os critérios de entrega forem aceitos. Meça a eficiência com a telemetria disponível, sem relatórios obrigatórios.
 
-**Inspect → Specify → Implement → Verify → Deliver.** Start with the smallest sufficient specification (MSS): objective, scope, impact, acceptance criteria and done conditions. Select Lite, Standard, Advanced or Critical according to risk and complexity. Reuse existing documents; generate additional artifacts only when justified. See [agent rules](AGENTS.md) for levels, context selection and stop rules. The seven-stage model below remains available for academic and full-lifecycle work. This methodology update does not itself change the CLI or dashboard version.
+**Inspecionar → Especificar → Implementar → Verificar → Entregar.** Comece pela menor especificação suficiente (MSS): objetivo, escopo, impacto, critérios de aceitação e condições de conclusão. Escolha Lite, Standard, Advanced ou Critical conforme o risco e a complexidade. Reaproveite documentos existentes; crie artefatos novos só quando houver justificativa. Veja as [regras dos agentes](AGENTS.md) para os níveis, a seleção de contexto e as regras de parada. O modelo de sete etapas abaixo continua disponível para trabalhos acadêmicos e de ciclo completo. Esta atualização de metodologia não muda, por si só, a versão da CLI nem do painel.
 
-### Risk-proportional delivery
+### Entrega proporcional ao risco
 
-Reuse valid evidence, classify blockers versus deferred improvements, and stop when agreed acceptance criteria pass. Standard is the normal production-feature level; Advanced and Critical are escalation levels for higher-risk changes. GO, PILOT and NO-GO decisions are scoped to actual risk and required approvals. Backup, rollback and privacy safeguards remain mandatory where applicable. See [the operational policy](AGENTS.md#proportional-execution-and-release) and [framework guide](docs/framework-guide.md).
+Reaproveite evidências válidas, separe bloqueios de melhorias adiadas e pare quando os critérios de aceitação combinados passarem. Standard é o nível normal de funcionalidades em produção; Advanced e Critical são níveis de escalonamento para mudanças de maior risco. As decisões GO, PILOT e NO-GO se limitam ao risco real e às aprovações exigidas. Backup, rollback e proteções de privacidade continuam obrigatórios onde se aplicam. Veja a [diretriz operacional](AGENTS.md#entrega-e-salvaguardas) e o [guia do framework](docs/framework-guide.md).
 
-**Incremental release:** do not block an entire delivery solely because an independent feature is unfinished. With explicit approval, release the verified scope and safely isolate deferred features using production-disabled flags or equivalent controls. Shared blockers, real-data integrity, security, rollback and applicable obligations still gate delivery. See [incremental release and feature isolation](docs/framework-guide.md#incremental-release-and-feature-isolation).
+**Entrega incremental:** não bloqueie uma entrega inteira só porque uma funcionalidade independente não está pronta. Com aprovação explícita, entregue o escopo verificado e isole com segurança as funcionalidades adiadas, usando flags desligadas em produção ou controles equivalentes. Bloqueios compartilhados, integridade dos dados reais, segurança, rollback e obrigações aplicáveis continuam condicionando a entrega. Veja [entrega incremental e isolamento de funcionalidades](docs/framework-guide.md#entrega-incremental-e-isolamento-de-funcionalidades).
 
-## Commercial readiness (3.1 candidate)
+## Prontidão comercial (candidata 3.1)
 
-Optional [SaaS controls](kit/workflows/saas.md) and [cross-agent handoff](kit/workflows/handoff.md) extend Automation First without extra dependencies. The [product experience profile](kit/templates/docs/product-experience.md) is applied to every website, web system, app and SaaS interface: design system first, plain language, correct money and dates, auditable corrections and real verification. The CLI uses the canonical project agent template. Commercial pilot and cross-agent efficiency measurements remain pending; this is not a security certification.
+[Controles para SaaS](kit/workflows/saas.md) e [passagem de trabalho entre agentes](kit/workflows/handoff.md), ambos opcionais, ampliam o Automation First sem dependências extras. O [perfil de experiência do produto](kit/templates/pt-BR/docs/product-experience.md) vale para todo site, sistema web, app e interface SaaS: design system primeiro, guia de padrão visual, linguagem simples, dinheiro e datas corretos, correções auditáveis e verificação real. A CLI usa o modelo canônico de regras dos agentes e gera os modelos em português com `--lang pt-BR`. O piloto comercial e as medições de eficiência entre agentes continuam pendentes; isto não é uma certificação de segurança.
 
-## The seven-stage workflow
+## As sete etapas
 
 ```mermaid
 flowchart LR
-    A["01 Discover<br/>Product Brief"] --> B["02 Specify<br/>PRD + acceptance"]
-    B --> C["03 Architect<br/>HLD + LLD + ADR"]
-    C --> D["04 Plan<br/>Feature spec + tasks"]
-    D --> E["05 Build<br/>Code + tests"]
-    E --> F{"06 Verify<br/>Evidence + review"}
-    F -->|Changes required| B
-    F -->|Human approval| G["07 Release<br/>Monitor + evolve"]
-    G -.->|Feedback| A
+    A["01 Descobrir<br/>Product Brief"] --> B["02 Especificar<br/>PRD + aceitação"]
+    B --> C["03 Projetar<br/>HLD + LLD + ADR"]
+    C --> D["04 Planejar<br/>Spec da funcionalidade + tarefas"]
+    D --> E["05 Construir<br/>Código + testes"]
+    E --> F{"06 Verificar<br/>Evidências + revisão"}
+    F -->|Ajustes necessários| B
+    F -->|Aprovação humana| G["07 Entregar<br/>Monitorar + evoluir"]
+    G -.->|Retorno| A
 ```
 
-| Stage | Key question | Artifact / quality gate |
+| Etapa | Pergunta-chave | Artefato / portão de qualidade |
 |---|---|---|
-| **01 Discover** | What problem matters, and for whom? | Product Brief; problem and scope validated |
-| **02 Specify** | What must the system do? | PRD; testable RF/RNF and acceptance criteria |
-| **03 Architect** | How will we design it responsibly? | HLD, LLD, ADRs; trade-offs reviewed |
-| **04 Plan** | What should be implemented next? | Feature spec, plan and bounded tasks |
-| **05 Build** | Does implementation follow the approved spec? | Code, tests and reviewable changes |
-| **06 Verify** | What evidence demonstrates correctness? | Real test results, traceability, security review |
-| **07 Release** | Is delivery approved and reversible? | Release notes, rollback, monitoring, human approval |
+| **01 Descobrir** | Qual problema importa, e para quem? | Product Brief; problema e escopo validados |
+| **02 Especificar** | O que o sistema precisa fazer? | PRD; RF/RNF testáveis e critérios de aceitação |
+| **03 Projetar** | Como vamos projetar com responsabilidade? | HLD, LLD, ADRs; alternativas revisadas |
+| **04 Planejar** | O que implementar em seguida? | Spec da funcionalidade, plano e tarefas delimitadas |
+| **05 Construir** | A implementação segue a spec aprovada? | Código, testes e mudanças revisáveis |
+| **06 Verificar** | Que evidência demonstra que está correto? | Resultados reais de testes, rastreabilidade, revisão de segurança |
+| **07 Entregar** | A entrega está aprovada e é reversível? | Notas de versão, rollback, monitoramento, aprovação humana |
 
-The workflow is **iterative, not a mandatory waterfall**. Small changes can use lightweight documentation; higher-risk changes require deeper review.
+O fluxo é **iterativo, não uma cascata obrigatória**. Mudanças pequenas usam documentação leve; mudanças de maior risco exigem revisão mais profunda.
 
-## Quick start - offline, without API keys
+## Comece em poucos comandos (offline, sem chave de API)
 
-**Requirements:** Git and Python 3.10 or newer.
+**Requisitos:** Git e Python 3.10 ou mais recente.
 
 ```bash
 git clone https://github.com/alexsandsouza/spection.git
 cd spection
-python kit/spection.py init my-app
-python kit/spection.py doctor my-app
-python kit/spection.py feature my-app account-login
-python kit/spection.py check my-app
+python kit/spection.py init meu-app --lang pt-BR
+python kit/spection.py doctor meu-app
+python kit/spection.py feature meu-app login-da-conta
+python kit/spection.py check meu-app
 ```
 
-The CLI creates and checks **local files only**. It does **not** call AI APIs, execute your project's functional tests, or deploy software. Its checks are structural and do not replace specialist security reviews.
+A CLI cria e verifica **somente arquivos locais**. Ela **não** chama APIs de IA, não executa os testes funcionais do seu projeto e não faz implantação. As verificações são estruturais e não substituem revisões de segurança especializadas.
 
-For GitHub projects, `python kit/spection.py devsecops my-app` generates an optional workflow for Gitleaks and npm audit. [SPECTION DevSecOps](kit/workflows/devsecops.md)
+Para projetos no GitHub, `python kit/spection.py devsecops meu-app` gera um workflow opcional com Gitleaks e npm audit. [SPECTION DevSecOps](kit/workflows/devsecops.md)
 
-### Guided implementation with AI
+### Implementação guiada com IA
 
-1. Complete the [Product Brief](docs/product-brief.md) and [PRD](docs/prd.md).
-2. Record [HLD](docs/hld.md), [LLD](docs/lld.md) and [ADRs](docs/adr/0001-template.md).
-3. Copy the [feature specification template](specs/_template/feature-spec.md) into a numbered feature folder.
-4. Provide [AGENTS.md](AGENTS.md), approved specs and the relevant [Agent Skills](.agents/skills/) to your coding assistant.
-5. Request a bounded plan before implementation; review incremental changes.
-6. Run real tests, preserve evidence and obtain human approval before release.
+1. Preencha o [Product Brief](docs/product-brief.md) e o [PRD](docs/prd.md).
+2. Registre o [HLD](docs/hld.md), o [LLD](docs/lld.md) e os [ADRs](docs/adr/0001-template.md).
+3. Copie o [modelo de spec de funcionalidade](specs/_template/feature-spec.md) para uma pasta numerada da funcionalidade.
+4. Entregue ao seu assistente de código o [AGENTS.md](AGENTS.md), as specs aprovadas e as [Agent Skills](.agents/skills/) relevantes.
+5. Peça um plano delimitado antes da implementação; revise as mudanças aos poucos.
+6. Execute testes reais, guarde as evidências e obtenha aprovação humana antes da entrega.
 
-**[Kit user guide](kit/docs/user-guide.md)** · **[Workflows](kit/workflows/README.md)** · **[Architecture reference](kit/docs/architecture.md)**
+**[Guia do usuário do Kit](kit/docs/user-guide.md)** · **[Workflows](kit/workflows/README.md)** · **[Arquitetura de referência](kit/docs/architecture.md)**
 
-## The SPECTION ecosystem
+## O ecossistema SPECTION
 
 ```mermaid
 flowchart TD
-    F["SPECTION Framework<br/>Method + quality gates"]
-    K["SPECTION Kit<br/>Offline Python CLI + templates"]
-    S["Agent Skills + AGENTS.md<br/>Bounded AI guidance"]
-    D["Specs + ADRs + traceability<br/>Versioned engineering artifacts"]
-    V["Tests + human review<br/>Evidence and release decisions"]
-    P["SPECTION Studio<br/>Planned interactive learning experience"]
+    F["Framework SPECTION<br/>Método + portões de qualidade"]
+    K["SPECTION Kit<br/>CLI Python offline + modelos"]
+    S["Agent Skills + AGENTS.md<br/>Orientação delimitada para IA"]
+    D["Specs + ADRs + rastreabilidade<br/>Artefatos de engenharia versionados"]
+    V["Testes + revisão humana<br/>Evidências e decisões de entrega"]
+    P["SPECTION Studio<br/>Experiência interativa planejada"]
     F --> K
     F --> S
     F --> D
     K --> D
     S --> D
     D --> V
-    P -.->|Future integration| K
+    P -.->|Integração futura| K
 ```
 
-| Component | What exists today |
+| Componente | O que existe hoje |
 |---|---|
-| **Framework** | Methodology, lifecycle, templates and quality gates |
-| **Kit** | Local Python CLI, scaffolding, structural checks and workflows |
-| **Agent Skills** | Reusable guidance for AI coding assistants |
-| **Documentation portal** | Public website and guides |
-| **Studio** | **Planned**, not yet available as an interactive application |
+| **Framework** | Metodologia, ciclo de vida, modelos e portões de qualidade |
+| **Kit** | CLI Python local, estrutura inicial, verificações estruturais e workflows |
+| **Agent Skills** | Orientações reutilizáveis para assistentes de código com IA |
+| **Portal de documentação** | Site público e guias |
+| **Studio** | **Planejado**, ainda não disponível como aplicação interativa |
 
-## Learn by building
+## Aprenda construindo
 
-| Path | Focus | Start |
+| Trilha | Foco | Começar |
 |---|---|---|
-| **Booking API** | Requirements, transactions and concurrency | [Conventional application](examples/README.md#1-booking-api-conventional-software) |
-| **AI document assistant** | RAG, permissions and model evaluation | [AI application](examples/README.md#2-ai-document-assistant) |
-| **Existing application** | Incremental SDD adoption without a rewrite | [Brownfield workflow](examples/README.md#3-existing-application) |
+| **API de agendamentos** | Requisitos, transações e concorrência | [Aplicação convencional](examples/README.md#1-api-de-agendamentos-software-convencional) |
+| **Assistente de documentos com IA** | RAG, permissões e avaliação de modelos | [Aplicação com IA](examples/README.md#2-assistente-de-documentos-com-ia) |
+| **Aplicação existente** | Adoção gradual de SDD sem reescrever | [Workflow para sistemas existentes](examples/README.md#3-aplicação-existente) |
 
-Explore the [examples catalog](examples/README.md) and the [worked developer guide](docs/developer-guide.md).
+Explore o [catálogo de exemplos](examples/README.md) e o [guia prático do desenvolvedor](docs/developer-guide.md).
 
-## Documentation hub
+## Biblioteca de documentação
 
-| Resource | Purpose |
+| Recurso | Finalidade |
 |---|---|
-| [Framework guide](docs/framework-guide.md) | Lifecycle, roles, harness engineering and gates |
-| [Developer manual](docs/developer-guide.md) | Practical implementation and productivity |
-| [Kit](kit/README.md) | Commands, templates and local checks |
-| [Reference AI architecture](kit/docs/architecture.md) | Optional models, agents, RAG and gateways |
-| [Responsible development](docs/responsible-development.md) | Market alignment, security, ethics and privacy |
-| [Model evaluation](kit/docs/model-evaluation.md) | Quality, latency, cost and safety |
-| [Portuguese guide](docs/README.pt-BR.md) | Complete getting-started guide in PT-BR |
+| [Guia do framework](docs/framework-guide.md) | Ciclo de vida, papéis, harness engineering e portões |
+| [Manual do desenvolvedor](docs/developer-guide.md) | Implementação prática e produtividade |
+| [Kit](kit/README.md) | Comandos, modelos e verificações locais |
+| [Arquitetura de IA de referência](kit/docs/architecture.md) | Modelos, agentes, RAG e gateways opcionais |
+| [Desenvolvimento responsável](docs/responsible-development.md) | Alinhamento com o mercado, segurança, ética e privacidade |
+| [Avaliação de modelos](kit/docs/model-evaluation.md) | Qualidade, latência, custo e segurança |
+| [Perfil de experiência do produto](kit/templates/pt-BR/docs/product-experience.md) | Regras para sites, sistemas web, apps e SaaS |
 
-## Repository map
+## Estrutura do repositório
 
 ```text
 spection/
-├── .agents/skills/       # Reusable AI agent instructions
-├── .github/workflows/    # Repository automation
-├── assets/brand/         # Brand identity
-├── docs/                 # Product, architecture and governance
-├── examples/             # Learning paths
-├── kit/                  # Offline CLI, workflows and checks
-├── prompts/              # Guided prompts
-├── site/                 # Next.js documentation portal
-├── specs/_template/      # Feature specs, plans and tasks
-├── AGENTS.md             # Agent operating guidance
-└── README.md             # Project overview
+├── .agents/skills/       # Instruções reutilizáveis para agentes de IA
+├── .github/workflows/    # Automação do repositório
+├── assets/brand/         # Identidade visual
+├── docs/                 # Produto, arquitetura e governança
+├── examples/             # Trilhas de aprendizado
+├── kit/                  # CLI offline, workflows e verificações
+├── prompts/              # Prompts guiados
+├── site/                 # Portal de documentação em Next.js
+├── specs/_template/      # Specs de funcionalidade, planos e tarefas
+├── AGENTS.md             # Regras de operação dos agentes
+└── README.md             # Visão geral do projeto
 ```
 
 ## Roadmap
 
-- **Foundation (v0.2):** documentation, offline CLI, templates, examples and portal.
-- **Documentation experience:** bilingual navigation, clearer diagrams and visual onboarding.
-- **SPECTION Studio (planned):** interactive seven-stage walkthrough and a beginner portfolio project.
-- **Future integrations (proposals):** artifact export, traceability visualization and optional AI/GitHub integrations.
+- **Fundação (v0.2):** documentação, CLI offline, modelos, exemplos e portal.
+- **Experiência da documentação:** navegação em vários idiomas, diagramas mais claros e introdução visual.
+- **SPECTION Studio (planejado):** passo a passo interativo das sete etapas e um projeto de portfólio para iniciantes.
+- **Integrações futuras (propostas):** exportação de artefatos, visualização da rastreabilidade e integrações opcionais com IA e GitHub.
 
-Track proposed work in the [roadmap](docs/roadmap.md). A roadmap item is not a shipped capability.
+Acompanhe o trabalho proposto no [roadmap](docs/roadmap.md). Um item do roadmap não é uma funcionalidade entregue.
 
-## Responsible engineering
+## Engenharia responsável
 
-SPECTION prioritizes human accountability, accessibility, privacy, security, fairness, transparency and intellectual property. Review foreseeable harms, enforce least privilege and measure actual outcomes. **AI output is a draft until verified.**
+O SPECTION prioriza responsabilidade humana, acessibilidade, privacidade, segurança, equidade, transparência e propriedade intelectual. Avalie os danos previsíveis, aplique o menor privilégio e meça os resultados reais. **Resposta de IA é rascunho até ser verificada.**
 
-Read the [ethical use guide](docs/ethical-use.md), [responsible development](docs/responsible-development.md) and [security guidance](kit/docs/security-ethics.md).
+Leia o [guia de uso ético](docs/ethical-use.md), o [desenvolvimento responsável](docs/responsible-development.md) e as [orientações de segurança](kit/docs/security-ethics.md).
 
-### Scope and limitations
+### Escopo e limitações
 
-SPECTION v0.2 is a **starter framework with documentation, agent guidance and an offline CLI**. The public website is a documentation portal, **not a hosted software-building platform**. Markdown checks do not establish functional correctness, compliance or security certification. Potential productivity gains should be measured, not assumed.
+O SPECTION v0.2 é um **framework inicial com documentação, orientação para agentes e uma CLI offline**. O site público é um portal de documentação, **não uma plataforma hospedada de construção de software**. Verificações de Markdown não comprovam correção funcional, conformidade nem certificação de segurança. Ganhos de produtividade devem ser medidos, não presumidos.
 
-## Contribute
+## Contribua
 
-Contributions, examples and constructive feedback are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and submit focused changes with acceptance criteria and reproducible evidence.
+Contribuições, exemplos e críticas construtivas são bem-vindos. Leia o [CONTRIBUTING.md](CONTRIBUTING.md) e envie mudanças focadas, com critérios de aceitação e evidências reproduzíveis.
 
-## Author, license and attribution
+## Autor, licença e atribuição
 
-**Alexsand Farias de Souza** - university professor, Full Stack developer and creator of SPECTION.
+**Alexsand Farias de Souza** - professor universitário, desenvolvedor Full Stack e criador do SPECTION.
 
-[Portfolio](https://alexsandsouza.github.io/) · [GitHub](https://github.com/alexsandsouza) · [LinkedIn](https://www.linkedin.com/in/alexsandfarias)
+[Portfólio](https://alexsandsouza.github.io/) · [GitHub](https://github.com/alexsandsouza) · [LinkedIn](https://www.linkedin.com/in/alexsandfarias)
 
-Copyright © 2026 Alexsand Farias de Souza. Licensed under [MIT](LICENSE); retain copyright and permission notices when reusing the project. See [COPYRIGHT.md](COPYRIGHT.md) for attribution, AI-assisted content and third-party guidance.
+Copyright © 2026 Alexsand Farias de Souza. Licenciado sob a [MIT](LICENSE); mantenha os avisos de direitos autorais e de permissão ao reutilizar o projeto. Veja o [COPYRIGHT.md](COPYRIGHT.md) para atribuição, conteúdo produzido com apoio de IA e orientações sobre terceiros.
 
-SPECTION is an independent project informed by established software engineering practices and GitHub Spec Kit. **It is not an official GitHub product or endorsed implementation.**
+O SPECTION é um projeto independente, inspirado em práticas consolidadas de engenharia de software e no GitHub Spec Kit. **Não é um produto oficial do GitHub nem uma implementação endossada por ele.**
+
+## SPECTION Academic Lab
+
+Conheça o [Academic Lab](https://github.com/alexsandsouza/spection-academic-lab), um projeto demonstrativo com a primeira funcionalidade documentada e evidências reais de testes locais. O repositório independente está publicado; a pasta original do laboratório é mantida como base histórica. [Projeto ao vivo](https://alexsandsouza.github.io/spection/#live-project).
+
+## Painel de Engenharia 2.2
+
+[Abra o painel](https://alexsandsouza.github.io/spection/dashboard/) para importar um ZIP do Builder, gerenciar vários projetos com IDs estáveis, revisar requisitos, mover tarefas no Kanban, ver diagramas de arquitetura centralizados e com zoom, registrar evidências manuais e exportar snapshots JSON nomeados. [Especificação SDD](specs/portal/engineering-dashboard.md). Por padrão os dados ficam só na sessão; o armazenamento no navegador é opcional e pode ser revogado. Exporte o JSON antes de sair. A versão 2.2 melhora o ajuste e a ampliação dos diagramas Mermaid e troca os avisos de projeto desatualizado por avisos traduzidos que podem ser fechados.
+
+## Cadeia de suprimentos de software (SBOM)
+
+O SPECTION 3.0 exige evidência automatizada de SBOM para entregas em produção com dependências externas, proporcional ao risco. Veja a [diretriz de SBOM](docs/sbom.md) e o [exemplo de CI](kit/workflows/sbom.md).
 
 ---
 
 <div align="center">
 
-**Build deliberately. Verify with evidence. Evolve responsibly.**
+**Construa com intenção. Verifique com evidências. Evolua com responsabilidade.**
 
-[Back to top](#spection) · [Português (Brasil)](docs/README.pt-BR.md) · [Official website](https://alexsandsouza.github.io/spection/)
+[Voltar ao topo](#spection) · [Site oficial](https://alexsandsouza.github.io/spection/)
 
 </div>
-
-## SPECTION Academic Lab
-
-Follow the [Academic Lab](https://github.com/alexsandsouza/spection-academic-lab), a demonstrative project with a documented first feature and actual local test evidence. The independent repository is published; the original lab folder is retained as a historical baseline. [Live Project](https://alexsandsouza.github.io/spection/#live-project).
-
-## Engineering Dashboard 2.2
-
-[Open the dashboard](https://alexsandsouza.github.io/spection/dashboard/) to import a Builder ZIP, manage multiple projects with stable IDs, review requirements, move Kanban tasks, inspect centered and zoomable architecture diagrams, record manual evidence, and export named JSON snapshots. [SDD specification](specs/portal/engineering-dashboard.md). Session-only by default; optional browser storage with revocation. Export JSON before leaving. Version 2.2 improves the Mermaid fit/expand experience and replaces stale project warnings with localized dismissible notices.
-
-## Software supply chain (SBOM)
-
-SPECTION 3.0 requires automated SBOM evidence for production releases with external dependencies, proportional to risk. See [SBOM policy](docs/sbom.md) and [CI example](kit/workflows/sbom.md).

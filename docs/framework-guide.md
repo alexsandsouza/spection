@@ -1,56 +1,60 @@
-# SPECTION Framework Guide
+# Guia do framework SPECTION
 
-## Purpose and audience
+## Finalidade e público
 
-SPECTION helps developers, architects, students and teams build software that solves validated user problems. It combines specification-driven development, agent harnesses and evidence-based engineering. It supports both conventional applications and products integrating AI; an LLM is not a mandatory application dependency.
+O SPECTION ajuda desenvolvedores, arquitetos, estudantes e equipes a construir software que resolve problemas reais e validados dos usuários. Ele combina desenvolvimento orientado por especificações, harness de agentes e engenharia baseada em evidências. Atende tanto aplicações convencionais quanto produtos que integram IA; um LLM não é dependência obrigatória da aplicação.
 
 ## Automation First
 
-Use existing deterministic automation for tests, builds, inventories and routine status updates. Load skills and files on demand, reuse one issue/spec and valid evidence, and persist only decisions and remaining work when needed. Measure tokens, duration, cost and rework when telemetry exists; do not require extra reports. The detailed lifecycle below is a reference, not a mandatory artifact checklist. See [agent rules](../AGENTS.md).
+Use a automação determinística que já existe para testes, builds, inventários e atualizações rotineiras de status. Carregue skills e arquivos conforme a necessidade, reaproveite uma única issue/spec e as evidências válidas, e guarde só as decisões e o trabalho restante quando preciso. Meça tokens, duração, custo e retrabalho quando houver telemetria; não exija relatórios extras. O ciclo de vida detalhado abaixo é uma referência, não uma lista obrigatória de artefatos. Veja as [regras dos agentes](../AGENTS.md).
 
-## How the framework works
+## Como o framework funciona
 
-| Stage | Input | Deliverable | Gate |
+| Etapa | Entrada | Entregável | Portão |
 |---|---|---|---|
-| Discover | Business idea, interviews | Product Brief, success measures | Stakeholder validates problem and scope |
-| Specify | Reviewed brief | PRD, RF/RNF IDs, acceptance criteria | Requirements reviewed and testable |
-| Architect | Requirements | HLD, ADRs, LLD | Trade-offs and risks reviewed |
-| Plan | Approved feature | Feature spec, plan, tasks | Dependencies and verification defined |
-| Build | Bounded tasks | Code and tests | Reviewable changes; actual checks |
-| Verify | Implementation | Traceability and test evidence | Acceptance, security and human review |
-| Release | Reviewed increment | Release notes, rollback, monitoring | Explicit production approval |
-| Evolve | Feedback and incidents | Updated specs and prioritized tasks | Change impact reviewed |
+| Descobrir | Ideia de negócio, entrevistas | Product Brief, métricas de sucesso | Interessados validam o problema e o escopo |
+| Especificar | Brief revisado | PRD, IDs de RF/RNF, critérios de aceitação | Requisitos revisados e testáveis |
+| Projetar | Requisitos | HLD, ADRs, LLD | Alternativas e riscos revisados |
+| Planejar | Funcionalidade aprovada | Spec da funcionalidade, plano, tarefas | Dependências e verificação definidas |
+| Construir | Tarefas delimitadas | Código e testes | Mudanças revisáveis; verificações reais |
+| Verificar | Implementação | Rastreabilidade e evidências de teste | Aceitação, segurança e revisão humana |
+| Entregar | Incremento revisado | Notas de versão, rollback, monitoramento | Aprovação explícita para produção |
+| Evoluir | Retorno e incidentes | Specs atualizadas e tarefas priorizadas | Impacto da mudança revisado |
 
-This is iterative, not a mandatory waterfall. Revisit specifications when evidence changes. Small changes can use lightweight documents; risky changes require deeper analysis.
+O fluxo é iterativo, não uma cascata obrigatória. Revise as especificações quando as evidências mudarem. Mudanças pequenas podem usar documentos leves; mudanças arriscadas exigem análise mais profunda.
 
-## Proportional execution and release
-- Choose the lowest adequate level per change, not merely per industry or project. Lite covers low-risk prototypes and reversible fixes; Standard covers ordinary production features (including education) with functional, authorization/privacy, integration and rollback checks as applicable. Advanced remains the escalation for architecture, authentication and migrations; Critical applies to material safety, privacy, financial, regulatory or irreversible risks. A Standard project can have Advanced or Critical changes.
-- Classify each outstanding item as BLOCKER (material risk, failed acceptance criterion, binding obligation or required approval), DEFERRED (non-blocking improvement with owner/trigger), or NOT APPLICABLE (reason). Never silently waive approved requirements, legal obligations or essential safeguards. Reclassify an approved gate only with explicit responsible human approval.
-- Reuse evidence that still matches the affected scope, version, environment and risk; rerun only when changes, staleness, failure or a binding requirement invalidate it. Link to existing evidence rather than copying it.
-- Before implementation, agree on done criteria. Use one existing spec/issue/evidence record when sufficient. Avoid redundant audits, speculative artifacts, unrelated work and repeated failed operations; diagnose once, retry only with new evidence or a justified alternative. Use targeted context and checks to conserve tokens and compute.
-- For production data migrations require a recoverable independent backup, verified recovery appropriate to risk, rollback/reconciliation and essential end-to-end checks. Set RTO/RPO from actual impact and binding commitments; formal full-disaster drills or continuous RPO monitoring are not universal gates. A database-only restore is not proof of application recovery or continuous RPO.
-- Release decision: GO only when applicable blocking criteria pass and required human approval exists; PILOT only for an explicitly authorized, bounded, reversible scope with essential safeguards and no unresolved blockers for that scope; otherwise NO-GO. State evidence, remaining blockers, deferred items and next action briefly. Do not deploy or incur costs without authorization.
+## Execução e entrega proporcionais
+- Escolha o menor nível adequado por mudança, não apenas por setor ou projeto. Lite cobre protótipos de baixo risco e correções reversíveis; Standard cobre funcionalidades comuns de produção (inclusive na educação), com verificações funcionais, de autorização/privacidade, integração e rollback quando aplicáveis. Advanced continua sendo o escalonamento para arquitetura, autenticação e migrações; Critical vale para riscos relevantes de segurança, privacidade, financeiros, regulatórios ou irreversíveis. Um projeto Standard pode ter mudanças Advanced ou Critical.
+- Classifique cada pendência como BLOQUEIO (risco relevante, critério de aceitação reprovado, obrigação vinculante ou aprovação exigida), ADIADO (melhoria não bloqueante com responsável e gatilho) ou NÃO SE APLICA (com motivo). Nunca dispense em silêncio requisitos aprovados, obrigações legais ou salvaguardas essenciais. Reclassifique um portão aprovado só com aprovação humana responsável e explícita.
+- Reaproveite evidências que ainda correspondam ao escopo, versão, ambiente e risco afetados; rode de novo só quando mudanças, desatualização, falha ou um requisito vinculante as invalidarem. Aponte para a evidência existente em vez de copiá-la.
+- Antes de implementar, combine os critérios de conclusão. Use um único registro de spec/issue/evidência quando bastar. Evite auditorias redundantes, artefatos especulativos, trabalho sem relação e operações que já falharam; diagnostique uma vez e tente de novo só com nova evidência ou alternativa justificada. Use contexto e verificações direcionados para economizar tokens e processamento.
+- Em migrações de dados em produção, exija backup independente e recuperável, recuperação verificada adequada ao risco, rollback/reconciliação e verificações essenciais de ponta a ponta. Defina RTO/RPO pelo impacto real e pelos compromissos vinculantes; simulações formais de desastre completo e monitoramento contínuo de RPO não são portões universais. Restaurar só o banco de dados não prova a recuperação da aplicação nem um RPO contínuo.
+- Decisão de entrega: GO só quando os critérios bloqueantes aplicáveis passarem e houver a aprovação humana exigida; PILOT só para escopo explicitamente autorizado, delimitado e reversível, com as salvaguardas essenciais e sem bloqueios pendentes para esse escopo; caso contrário, NO-GO. Informe com brevidade as evidências, os bloqueios restantes, os itens adiados e o próximo passo. Não implante nem gere custos sem autorização.
 
-### Incremental release and feature isolation
+### Entrega incremental e isolamento de funcionalidades
 
-- Prefer incremental delivery of independently usable, verified value. When a feature is not ready or approved, assess dependencies and propose a smaller release scope instead of blocking the entire release. Obtain explicit responsible human approval for the revised scope; retain unresolved criteria for the excluded feature and record it as DEFERRED for this release only (owner and reactivation trigger). Never downgrade a blocker that affects the retained scope.
-- Isolate deferred features using production-disabled, fail-closed feature flags or equivalent separation; enforce on server/API, routes, jobs, integrations and permissions where applicable, not only in the UI. Preserve existing entitlements, data and previously delivered capabilities; do not introduce mock payments, simulated records or unofficial certificates in production. If safe isolation is not proven, retain NO-GO for the affected scope.
-- Verify the actual production configuration with disabled features, dependency compatibility, negative access tests and essential end-to-end flows; reuse valid evidence and run only affected complementary checks. Preserve applicable backup, migration, rollback, monitoring and approval safeguards. Record released scope, disabled features, evidence and reactivation conditions in the existing release record. Re-enable only after the deferred criteria, verification and required approval pass; stop after delivery criteria are met.
+- Prefira entregar aos poucos valor verificado e utilizável de forma independente. Quando uma funcionalidade não estiver pronta ou aprovada, avalie as dependências e proponha um escopo de entrega menor em vez de bloquear a entrega inteira. Obtenha aprovação humana responsável e explícita para o escopo revisado; mantenha os critérios pendentes da funcionalidade excluída e registre-a como ADIADA só para esta entrega (com responsável e gatilho de reativação). Nunca rebaixe um bloqueio que afete o escopo mantido.
+- Isole funcionalidades adiadas com feature flags desligadas em produção e seguras por padrão (fail-closed), ou separação equivalente; aplique no servidor/API, rotas, jobs, integrações e permissões quando aplicável, não só na interface. Preserve direitos contratados, dados e capacidades já entregues; não introduza pagamentos simulados, registros fictícios ou certificados não oficiais em produção. Se o isolamento seguro não estiver comprovado, mantenha NO-GO para o escopo afetado.
+- Verifique a configuração real de produção com as funcionalidades desligadas, a compatibilidade das dependências, testes de acesso negado e os fluxos essenciais de ponta a ponta; reaproveite evidências válidas e rode só as verificações complementares afetadas. Preserve as salvaguardas aplicáveis de backup, migração, rollback, monitoramento e aprovação. Registre no registro de entrega existente o escopo liberado, as funcionalidades desligadas, as evidências e as condições de reativação. Religue só depois que os critérios adiados, a verificação e a aprovação exigida passarem; pare quando os critérios de entrega forem atendidos.
 
-Example: release a verified learning portal while withholding unapproved checkout and official certificate issuance. Disable their real execution paths, preserve existing subscriptions and certificates, and verify academic access against real services. A blocker in a shared authentication or data migration path still prevents the affected release. No new mandatory artifact is required.
+Exemplo: liberar um portal de aprendizagem verificado, segurando o checkout e a emissão de certificado oficial ainda não aprovados. Desligue os caminhos reais de execução deles, preserve as assinaturas e certificados existentes e verifique o acesso acadêmico contra os serviços reais. Um bloqueio em um caminho compartilhado de autenticação ou migração de dados continua impedindo a entrega afetada. Nenhum artefato novo é obrigatório.
 
 ## Harness engineering
 
-The harness is the context and control system around the AI model: AGENTS.md, approved specs, skills, tools, permission boundaries and feedback from tests. Feedforward guidance informs the agent before implementation; feedback checks detect issues afterward. Neither automatically proves correctness. Tool permissions must be enforced outside the model, not just requested in prompts.
+O harness é o sistema de contexto e controle em volta do modelo de IA: AGENTS.md, specs aprovadas, skills, ferramentas, limites de permissão e o retorno dos testes. A orientação prévia informa o agente antes da implementação; as verificações posteriores detectam problemas depois. Nenhuma das duas prova correção automaticamente. As permissões das ferramentas precisam ser impostas fora do modelo, não apenas pedidas nos prompts.
 
-## Roles
+## Papéis
 
-The product owner validates value and scope; the developer owns implementation and evidence; architects review design trade-offs; security/privacy specialists assess material risk; a responsible human authorizes production. AI assists these roles, never substitutes for accountability.
+O dono do produto valida o valor e o escopo; quem desenvolve responde pela implementação e pelas evidências; arquitetos revisam as escolhas de projeto; especialistas em segurança e privacidade avaliam os riscos relevantes; uma pessoa responsável autoriza a produção. A IA apoia esses papéis e nunca substitui a responsabilidade.
 
-## Start
+## Experiência do produto
 
-Use [SPECTION Kit](../kit/README.md), the [developer workflow](developer-guide.md), and the [reference architecture](../kit/docs/architecture.md). See [responsible development](responsible-development.md) for safeguards.
+Em sites, sistemas web, apps e SaaS, aplique o [perfil de experiência do produto](../kit/templates/pt-BR/docs/product-experience.md): design system e guia de padrão visual primeiro, linguagem simples, dinheiro e datas corretos, correções auditáveis, contrato entre front-end e back-end, sessão segura e verificação real.
 
-## SBOM and software supply chain
+## Como começar
 
-Apply the [SBOM policy](sbom.md) during Verify and Deliver. Generate machine-readable release inventories, review vulnerability and license findings, and retain evidence proportional to risk.
+Use o [SPECTION Kit](../kit/README.md), o [fluxo do desenvolvedor](developer-guide.md) e a [arquitetura de referência](../kit/docs/architecture.md). Veja o [desenvolvimento responsável](responsible-development.md) para as salvaguardas.
+
+## SBOM e cadeia de suprimentos de software
+
+Aplique a [diretriz de SBOM](sbom.md) em Verificar e Entregar. Gere inventários legíveis por máquina para cada entrega, revise os achados de vulnerabilidades e licenças e guarde as evidências proporcionais ao risco.

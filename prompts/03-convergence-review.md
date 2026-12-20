@@ -1,3 +1,3 @@
-# Convergence review
+# Revisão de convergência
 
-Compare the implemented behavior against the approved spec and requirement IDs. Inspect the available source and actual test results, reporting three categories: verified, failing, and not verified. Identify documentation drift, propose corrective tasks, and do not declare completion without evidence and review.
+Compare o comportamento implementado com a spec aprovada e os IDs dos requisitos. Inspecione o código disponível e os resultados reais dos testes, classificando em três categorias: verificado, com falha e não verificado. Aponte divergências na documentação, proponha tarefas de correção e não declare a conclusão sem evidências e revisão.

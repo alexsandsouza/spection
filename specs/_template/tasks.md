@@ -1,11 +1,11 @@
-# Tasks and verification
+# Tarefas e verificação
 
-| ID | Task | Requirement | Acceptance criterion | Verification | Status |
+| ID | Tarefa | Requisito | Critério de aceitação | Verificação | Status |
 |---|---|---|---|---|---|
-| TASK-001 | [Implement bounded change] | RF-001 | AC-001 | TEST-001 | Todo |
+| TASK-001 | [Implementar mudança delimitada] | RF-001 | AC-001 | TEST-001 | A fazer |
 
-## Execution log
-Include command, environment, timestamp, result and evidence link.
+## Registro de execução
+Inclua comando, ambiente, data e hora, resultado e link da evidência.
 
-## Definition of Done
-Do not check off without actual evidence and human review.
+## Definição de pronto
+Não marque como concluído sem evidência real e revisão humana.

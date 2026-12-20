@@ -1,3 +1,3 @@
-# New feature
+# Funcionalidade nova
 
-Gather the approved requirement IDs and project context. Produce a numbered feature folder containing `feature-spec.md`, `plan.md` and `tasks.md`. Trace each task to acceptance criteria and define executable verification. List security, accessibility and compatibility impacts.
+Reúna os IDs dos requisitos aprovados e o contexto do projeto. Produza uma pasta numerada da funcionalidade com `feature-spec.md`, `plan.md` e `tasks.md`. Ligue cada tarefa aos critérios de aceitação e defina uma verificação executável. Liste os impactos em segurança, acessibilidade e compatibilidade.

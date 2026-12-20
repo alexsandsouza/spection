@@ -1,6 +1,6 @@
-# SPECTION Portal
+# Portal SPECTION
 
-Run `npm install` then `npm run dev` from `site/`. Run `npm run build` to export into `out/`. For GitHub Pages, set `NEXT_PUBLIC_BASE_PATH=/spection` before building. The first version links to versioned GitHub documentation; it has no backend or AI API.
+Rode `npm install` e depois `npm run dev` dentro de `site/`. Rode `npm run build` para exportar para `out/`. Para o GitHub Pages, defina `NEXT_PUBLIC_BASE_PATH=/spection` antes do build. O portal abre em português do Brasil, com inglês e espanhol no seletor de idioma, e aponta para a documentação versionada no GitHub; não tem backend nem API de IA.
 
 ## SDD
-See [portal specification](../specs/portal/feature-spec.md). Production approval and build verification remain required.
+Veja a [especificação do portal](../specs/portal/feature-spec.md). A aprovação para produção e a verificação do build continuam obrigatórias.

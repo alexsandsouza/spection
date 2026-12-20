@@ -1,12 +1,12 @@
 # Roadmap
 
-## Now: v0.1 Documentation foundation
-Product brief, PRD, HLD, LLD, ADR, feature template, skills, contribution policy and baseline Markdown validation.
+## Agora: v0.1 Fundação da documentação
+Product Brief, PRD, HLD, LLD, ADR, modelo de funcionalidade, skills, política de contribuição e validação básica de Markdown.
 
-## Next: v0.2 Tooling
-Schema-aware documentation validation, CLI bootstrap, sample project and automated traceability.
+## Em seguida: v0.2 Ferramentas
+Validação da documentação com base em esquema, inicialização pela CLI, projeto de exemplo e rastreabilidade automatizada.
 
-## Later: v1.0 Platform
-Web UI, AI-provider adapters, guided workflows, role permissions, structured approvals and integrations.
+## Depois: v1.0 Plataforma
+Interface web, adaptadores para fornecedores de IA, fluxos guiados, permissões por papel, aprovações estruturadas e integrações.
 
-Dates are intentionally omitted until priorities and capacity are agreed.
+As datas foram omitidas de propósito até que prioridades e capacidade sejam combinadas.
