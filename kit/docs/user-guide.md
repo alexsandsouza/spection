@@ -1,63 +1,63 @@
-# SPECTION Kit - Practical developer guide
+# SPECTION Kit - Guia prático do desenvolvedor
 
-## Who should use it?
+## Para quem é?
 
-Developers, students, software architects and teams building new systems or improving existing ones, with or without AI components.
+Desenvolvedores, estudantes, arquitetos de software e equipes que constroem sistemas novos ou melhoram os existentes, com ou sem componentes de IA.
 
-## Prerequisites
+## Pré-requisitos
 
-Python 3.10+, a terminal, Git and an editor or coding assistant. The CLI uses only the Python standard library.
+Python 3.10 ou mais recente, um terminal, Git e um editor ou assistente de código. A CLI usa só a biblioteca padrão do Python.
 
-## First project
+## Primeiro projeto
 
-From the SPECTION repository:
+No repositório do SPECTION:
 
 ```bash
-python kit/spection.py init sample-app
-cd sample-app
+python kit/spection.py init app-exemplo --lang pt-BR
+cd app-exemplo
 ```
 
-Read `AGENTS.md`; complete `docs/product-brief.md` and `docs/prd.md`. Do not mark anything Approved before stakeholder review.
+Leia o `AGENTS.md`; preencha o `docs/product-brief.md` e o `docs/prd.md`. Não marque nada como Aprovado antes da revisão dos interessados.
 
-Then complete `docs/hld.md`, `docs/lld.md`, and one or more `docs/adr/` decision records. Add a feature:
+Depois preencha o `docs/hld.md`, o `docs/lld.md` e um ou mais registros de decisão em `docs/adr/`. Para adicionar uma funcionalidade:
 
 ```bash
 cd ..
-python kit/spection.py feature sample-app account-login
+python kit/spection.py feature app-exemplo login-da-conta
 ```
 
-The feature has `feature-spec.md`, `plan.md`, and `tasks.md`. Link RF-### / RNF-### IDs and explicit acceptance criteria.
+A funcionalidade tem `feature-spec.md`, `plan.md` e `tasks.md`. Ligue os IDs RF-### / RNF-### e critérios de aceitação explícitos.
 
-## How to work with an AI assistant
+## Como trabalhar com um assistente de IA
 
-Provide the assistant with the local `AGENTS.md`, the approved project context and only the relevant specification and skills. Ask it to:
+Entregue ao assistente o `AGENTS.md` local, o contexto aprovado do projeto e só a especificação e as skills relevantes. Peça que ele:
 
-1. Restate requirements and flag uncertainty.
-2. Produce a plan without modifying production systems.
-3. Make a bounded implementation.
-4. Run available checks and report commands, outputs and failures.
-5. Request human review and document deviations.
+1. Reescreva os requisitos com as próprias palavras e aponte as dúvidas.
+2. Produza um plano sem alterar sistemas de produção.
+3. Faça uma implementação delimitada.
+4. Rode as verificações disponíveis e informe comandos, saídas e falhas.
+5. Peça revisão humana e documente os desvios.
 
-Never paste credentials, personal data or regulated information into a model unless an approved data-processing agreement, access controls and policy permit it.
+Nunca cole credenciais, dados pessoais ou informações reguladas em um modelo, a menos que um contrato de tratamento de dados aprovado, controles de acesso e a política da organização permitam.
 
-## Checks
+## Verificações
 
 ```bash
-python kit/spection.py doctor sample-app
-python kit/spection.py check sample-app
+python kit/spection.py doctor app-exemplo
+python kit/spection.py check app-exemplo
 python -m unittest discover -s kit/tests -v
 ```
 
-`doctor` checks structural prerequisites. `check` checks the presence of key artifacts and selected placeholder labels, **not** code correctness, OWASP compliance or successful product acceptance.
+O `doctor` verifica os pré-requisitos estruturais. O `check` verifica a presença dos artefatos principais e se eles não estão vazios, **não** a correção do código, a conformidade com a OWASP nem a aceitação do produto.
 
-## Existing applications
+## Aplicações existentes
 
-Do not overwrite your repository. Run `init` in a separate staging directory, review the files, and selectively copy the documents into the existing application, preserving established conventions. Adoption guidance for existing codebases will expand in future releases.
+Não sobrescreva o seu repositório. Rode o `init` em um diretório separado, revise os arquivos e copie seletivamente os documentos para a aplicação existente, preservando as convenções estabelecidas. As orientações de adoção para bases de código existentes vão crescer nas próximas versões.
 
-## Human approval checkpoints
+## Pontos de aprovação humana
 
-Before architecture commitment, changes to sensitive data handling, expensive infrastructure, external tool permissions, destructive database migrations and production deployment.
+Antes de se comprometer com a arquitetura, de mudar o tratamento de dados sensíveis, de contratar infraestrutura cara, de dar permissões a ferramentas externas, de rodar migrações destrutivas de banco de dados e de implantar em produção.
 
-## Example
+## Exemplo
 
-A booking application might start with RF-001 `A customer can request a booking`; FEAT-001 adds acceptance criteria, TASK-001 implements the endpoint, and TEST-001 validates expected and error paths. Do not claim success without an execution record.
+Um sistema de agendamentos pode começar com o RF-001 `O cliente pode solicitar um agendamento`; a FEAT-001 adiciona os critérios de aceitação, a TASK-001 implementa o endpoint e o TEST-001 valida os caminhos esperados e de erro. Não afirme sucesso sem um registro de execução.

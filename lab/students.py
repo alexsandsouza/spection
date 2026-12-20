@@ -1,4 +1,4 @@
-"""FEAT-001: synthetic student registry."""
+"""FEAT-001: cadastro sintético de estudantes."""
 import sqlite3
 import re
 

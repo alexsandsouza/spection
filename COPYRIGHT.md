@@ -1,27 +1,27 @@
-# Copyright, License and Attribution
+# Direitos autorais, licença e atribuição
 
 Copyright (c) 2026 Alexsand Farias de Souza.
 
-SPECTION and SPECTION Kit are distributed under the [MIT License](LICENSE). The license permits use, modification, distribution and commercial use, subject to retaining the copyright and permission notice in copies or substantial portions of the software. The software is provided as is, without warranty, as stated in LICENSE.
+O SPECTION e o SPECTION Kit são distribuídos sob a [Licença MIT](LICENSE). A licença permite uso, modificação, distribuição e uso comercial, desde que o aviso de direitos autorais e de permissão seja mantido nas cópias ou em partes substanciais do software. O software é fornecido "no estado em que se encontra", sem garantia, conforme o arquivo LICENSE.
 
-## Original work and inspiration
+## Obra original e inspiração
 
-SPECTION is an independently organized framework drawing on established software engineering practices, Spec-Driven Development and Harness Engineering. GitHub Spec Kit is a separate project and a conceptual reference; SPECTION is not an official GitHub product, fork or endorsed implementation.
+O SPECTION é um framework organizado de forma independente, baseado em práticas consolidadas de engenharia de software, Desenvolvimento Orientado por Especificações e Harness Engineering. O GitHub Spec Kit é um projeto separado e uma referência conceitual; o SPECTION não é produto oficial do GitHub, fork nem implementação endossada por ele.
 
-## Third-party material
+## Material de terceiros
 
-Respect the licenses and attribution requirements of dependencies, examples, images, documentation and code. Do not assume the MIT license of this repository relicenses third-party material. Record component name, source, license, version and required notices when incorporating third-party assets. Do not copy proprietary course slides, screenshots or protected text into the project without appropriate permission.
+Respeite as licenças e exigências de atribuição de dependências, exemplos, imagens, documentação e código. Não presuma que a licença MIT deste repositório relicencia material de terceiros. Ao incorporar recursos de terceiros, registre nome do componente, origem, licença, versão e avisos exigidos. Não copie slides de cursos proprietários, capturas de tela ou textos protegidos para o projeto sem a devida permissão.
 
-## Contributions and AI-assisted work
+## Contribuições e trabalho com apoio de IA
 
-Contributors must have the right to submit their contributions under MIT. Review AI-generated material for originality, licensing, confidential information and potential infringement before submission. Do not include secrets or personal data. Attribution does not substitute for permission where it is required.
+Quem contribui precisa ter o direito de enviar sua contribuição sob a MIT. Revise o material gerado por IA quanto à originalidade, licenciamento, informações confidenciais e possível violação de direitos antes de enviar. Não inclua segredos nem dados pessoais. A atribuição não substitui a permissão quando ela é exigida.
 
-## Name and marks
+## Nome e marcas
 
-The MIT license does not by itself establish trademark rights or grant rights to third-party names and logos. SPECTION is the project name; no trademark registration or exclusive rights are asserted here. Verify name availability before commercial branding.
+A licença MIT, por si só, não cria direitos de marca nem concede direitos sobre nomes e logotipos de terceiros. SPECTION é o nome do projeto; aqui não se afirma registro de marca nem direitos exclusivos. Verifique a disponibilidade do nome antes de usá-lo comercialmente.
 
-## Reporting concerns
+## Como relatar problemas
 
-Report suspected infringement or attribution errors through the repository's issue tracker without publishing sensitive material. Maintainers should investigate, correct notices or remove material as appropriate.
+Relate suspeitas de violação ou erros de atribuição pelo sistema de issues do repositório, sem publicar material sensível. Os mantenedores devem investigar e corrigir os avisos ou remover o material, conforme o caso.
 
-This document is project guidance; the LICENSE file controls the MIT license terms.
+Este documento é uma orientação do projeto; os termos da licença MIT são os do arquivo LICENSE, que prevalece. O texto do LICENSE é mantido em inglês, idioma oficial da licença MIT.

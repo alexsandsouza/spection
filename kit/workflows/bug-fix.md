@@ -1,10 +1,10 @@
-# Bug fix: Reproduce → Investigate → Patch → Regress
+# Correção de bug: Reproduzir → Investigar → Corrigir → Testar regressão
 
-1. Record observable failure, environment and severity, redacting private data.
-2. Create a failing regression test or reproducible procedure.
-3. Investigate root cause and evaluate impact of alternatives.
-4. Produce the smallest safe change.
-5. Run the regression and related checks; keep actual evidence.
-6. Review changes with the owner, update docs and release notes as required.
+1. Registre a falha observável, o ambiente e a gravidade, ocultando dados privados.
+2. Crie um teste de regressão que falhe ou um procedimento reproduzível.
+3. Investigue a causa raiz e avalie o impacto das alternativas.
+4. Produza a menor mudança segura.
+5. Rode o teste de regressão e as verificações relacionadas; guarde as evidências reais.
+6. Revise as mudanças com o responsável e atualize a documentação e as notas de versão quando necessário.
 
-If production data is at risk, stop the affected operation and escalate.
+Se houver risco a dados de produção, interrompa a operação afetada e escale.

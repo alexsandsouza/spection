@@ -1,29 +1,29 @@
-# High-Level Design (HLD)
+# Projeto de alto nível (HLD)
 
-**Status:** Draft | In Review | Approved
+**Status:** Rascunho | Em revisão | Aprovado
 
-## Architecture goals and quality attributes
-Performance, availability, cost, privacy, security and maintainability.
+## Objetivos da arquitetura e atributos de qualidade
+Desempenho, disponibilidade, custo, privacidade, segurança e manutenibilidade.
 
-## Context diagram
+## Diagrama de contexto
 ```mermaid
 flowchart LR
-  User[User] --> System[Proposed System]
-  System --> External[External Service]
+  User[Usuário] --> System[Sistema proposto]
+  System --> External[Serviço externo]
 ```
-Replace this illustrative diagram with actual approved boundaries.
+Troque este diagrama ilustrativo pelos limites reais aprovados.
 
-## Components and responsibilities
-| Component | Responsibility | Interface | Data owned |
+## Componentes e responsabilidades
+| Componente | Responsabilidade | Interface | Dados sob sua guarda |
 |---|---|---|---|
 
-## Data flow and trust boundaries
-Document inputs, outputs, authentication and sensitive data movement.
+## Fluxo de dados e fronteiras de confiança
+Documente entradas, saídas, autenticação e movimentação de dados sensíveis.
 
-## Infrastructure and deployment
-Topology, environments, secrets management and external dependencies.
+## Infraestrutura e implantação
+Topologia, ambientes, gestão de segredos e dependências externas.
 
-## Trade-offs, risks and decisions
-Reference ADR IDs. Never silently choose a technology without recording reasons.
+## Alternativas, riscos e decisões
+Cite os IDs dos ADRs. Nunca escolha uma tecnologia em silêncio, sem registrar os motivos.
 
-## Review and approval
+## Revisão e aprovação

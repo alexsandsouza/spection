@@ -1,28 +1,28 @@
-# Product Brief - Template
+# Product Brief - Modelo
 
-- **Project name:**
-- **Owner / sponsor:**
-- **Version / date:**
-- **Status:** Draft | In Review | Approved
+- **Nome do projeto:**
+- **Responsável / patrocinador:**
+- **Versão / data:**
+- **Status:** Rascunho | Em revisão | Aprovado
 
-## Problem statement
-What problem are we solving? For whom? What evidence supports the problem?
+## Definição do problema
+Que problema estamos resolvendo? Para quem? Que evidências sustentam o problema?
 
-## Target users and stakeholders
-Describe user groups, needs and constraints.
+## Usuários-alvo e interessados
+Descreva os grupos de usuários, suas necessidades e restrições.
 
-## Outcomes and success metrics
-Define measurable product results and their measurement methods.
+## Resultados e métricas de sucesso
+Defina resultados mensuráveis do produto e como serão medidos.
 
-## Scope
-### In scope
-### Out of scope
+## Escopo
+### Dentro do escopo
+### Fora do escopo
 
-## Constraints and assumptions
-Budget, timeline, devices, regulations, dependencies and unknowns.
+## Restrições e premissas
+Orçamento, prazo, dispositivos, regulamentações, dependências e incertezas.
 
-## Initial risks
-Probability, impact, mitigation and owner.
+## Riscos iniciais
+Probabilidade, impacto, mitigação e responsável.
 
-## Approval
-Approver, date and decision. Do not mark approved automatically.
+## Aprovação
+Aprovador, data e decisão. Não marque como aprovado automaticamente.

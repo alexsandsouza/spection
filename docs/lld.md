@@ -1,27 +1,27 @@
-# Low-Level Design (LLD)
+# Projeto de baixo nível (LLD)
 
-**Status:** Draft | In Review | Approved
+**Status:** Rascunho | Em revisão | Aprovado
 
-## Feature / component
-Link to approved PRD requirement and HLD component.
+## Funcionalidade / componente
+Link para o requisito aprovado no PRD e para o componente do HLD.
 
-## Interfaces / API contracts
-Endpoint, request, response, errors, auth, idempotency, versioning.
+## Interfaces / contratos de API
+Endpoint, requisição, resposta, erros, autenticação, idempotência, versionamento.
 
-## Data structures and schema
-Entities, constraints, migrations, retention and indexes.
+## Estruturas de dados e esquema
+Entidades, restrições, migrações, retenção e índices.
 
-## Algorithms and business logic
-Pseudocode, edge cases, concurrency and failure handling.
+## Algoritmos e regras de negócio
+Pseudocódigo, casos-limite, concorrência e tratamento de falhas.
 
-## UI / Accessibility
-States, keyboard navigation, contrast, errors and responsive behavior.
+## Interface / Acessibilidade
+Estados, navegação por teclado, contraste, erros e comportamento responsivo.
 
-## Security and reliability
-Input validation, permissions, audit logging, retry, timeout and rollback.
+## Segurança e confiabilidade
+Validação de entradas, permissões, registro de auditoria, novas tentativas, tempo limite e rollback.
 
-## Implementation sequence
-Small tasks with testable checkpoints.
+## Sequência de implementação
+Tarefas pequenas com pontos de verificação testáveis.
 
-## Design review
-Owner, date, feedback and decision.
+## Revisão do projeto
+Responsável, data, comentários e decisão.

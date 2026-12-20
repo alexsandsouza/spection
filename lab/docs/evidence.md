@@ -1,13 +1,13 @@
-# Verification evidence
+# Evidências de verificação
 
-Local execution: `python -m unittest discover -s tests -v` on 2026-11-10. Five tests passed for the initial implementation.
+Execução local: `python -m unittest discover -s tests -v` em 10/11/2026. Cinco testes passaram na implementação inicial.
 
-| Requirement | Test | Local result |
+| Requisito | Teste | Resultado local |
 |---|---|---|
-| RF-001 | test_RF001_create | PASS |
-| RF-002 | test_RF002_invalid | PASS |
-| RF-003 | test_RF003_duplicate | PASS |
-| RF-004 | test_RF004_list | PASS |
-| RNF-001 | test_RNF001_sql | PASS |
+| RF-001 | test_RF001_create | PASSOU |
+| RF-002 | test_RF002_invalid | PASSOU |
+| RF-003 | test_RF003_duplicate | PASSOU |
+| RF-004 | test_RF004_list | PASSOU |
+| RNF-001 | test_RNF001_sql | PASSOU |
 
-RNF-002 is a design constraint, not proof that arbitrary names are fictional. Human approval, CI and portal deploy remain pending.
+O RNF-002 é uma restrição de projeto, não prova de que qualquer nome seja fictício. Aprovação humana, CI e publicação no portal continuam pendentes.

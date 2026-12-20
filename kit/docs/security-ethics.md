@@ -1,38 +1,38 @@
-# Security, Privacy & Responsible AI
+# Segurança, privacidade e IA responsável
 
-SPECTION is a process aid, **not a certification or compliance guarantee**. Organizations must obtain expert legal and security review for their context.
+O SPECTION é um apoio ao processo, **não uma certificação nem garantia de conformidade**. As organizações devem obter revisão jurídica e de segurança especializada para o seu contexto.
 
-## Threats to consider
+## Ameaças a considerar
 
-- Prompt injection through user input, documents, search results and tool outputs
-- Jailbreak attempts and unsafe model behavior
-- Sensitive-information leakage via prompts, logs, embeddings, telemetry and responses
-- Excessive agent authority, unintended tool invocation and privilege escalation
-- Unsafe output consumption (SQL, shell commands, HTML, code, external URLs)
-- Model supply-chain and dependency risks
-- Poisoned retrieval content, manipulated vector indexes and misleading citations
-- Denial-of-wallet, quotas, latency spikes and service failures
+- Injeção de prompt por entradas do usuário, documentos, resultados de busca e saídas de ferramentas
+- Tentativas de jailbreak e comportamento inseguro do modelo
+- Vazamento de informações sensíveis por prompts, logs, embeddings, telemetria e respostas
+- Autoridade excessiva dos agentes, uso não pretendido de ferramentas e escalonamento de privilégios
+- Uso inseguro das respostas (SQL, comandos de shell, HTML, código, URLs externas)
+- Riscos na cadeia de suprimentos de modelos e dependências
+- Conteúdo de recuperação envenenado, índices vetoriais manipulados e citações enganosas
+- Abuso de custo (denial-of-wallet), cotas, picos de latência e falhas de serviço
 
-## Controls
+## Controles
 
-1. Least privilege for users, models, agents and integrations.
-2. Strict schema validation and output encoding at trust boundaries.
-3. Credential handling via secret managers / environment; never commit secrets.
-4. Human authorization for payments, data deletion, bulk modifications, messages and deployment.
-5. Vendor/data-transfer review; minimize data sent to model providers.
-6. Rate limits, budgets, retries, circuit breakers and incident response plans.
-7. Meaningful eval sets covering misuse, multilingual inputs, false claims and regressions.
-8. Record real evidence, model versions and uncertainties; avoid invented metrics.
+1. Menor privilégio para usuários, modelos, agentes e integrações.
+2. Validação rígida de esquema e codificação da saída nas fronteiras de confiança.
+3. Credenciais em gerenciadores de segredos / variáveis de ambiente; nunca faça commit de segredos.
+4. Autorização humana para pagamentos, exclusão de dados, alterações em massa, mensagens e implantação.
+5. Revisão de fornecedores e de transferência de dados; minimize os dados enviados aos fornecedores de modelos.
+6. Limites de requisição, orçamentos, novas tentativas, disjuntores (circuit breakers) e planos de resposta a incidentes.
+7. Conjuntos de avaliação significativos, cobrindo uso indevido, entradas em vários idiomas, afirmações falsas e regressões.
+8. Registre evidências reais, versões dos modelos e incertezas; não invente métricas.
 
-## Ethical design review
+## Revisão ética do projeto
 
-Ask: Is the system accessible? Are users informed where AI is used? Are impacts on vulnerable groups assessed? Is automation reversible? Are harms observable and contestable? Is privacy respected?
+Pergunte: o sistema é acessível? As pessoas sabem onde a IA é usada? Os impactos sobre grupos vulneráveis foram avaliados? A automação é reversível? Os danos podem ser observados e contestados? A privacidade é respeitada?
 
-## References
+## Referências
 
-- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
+- [OWASP Top 10 para aplicações com LLM](https://genai.owasp.org/llm-top-10/)
 - [OWASP Agentic AI](https://genai.owasp.org/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
-- [Brazilian LGPD official law text](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
+- [Texto oficial da LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
 
-Standards evolve. Check the official sources and applicable jurisdiction before declaring compliance.
+As normas evoluem. Consulte as fontes oficiais e a jurisdição aplicável antes de declarar conformidade.

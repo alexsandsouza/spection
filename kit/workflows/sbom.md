@@ -1,6 +1,6 @@
-# SBOM automation — GitHub Actions
+# Automação de SBOM — GitHub Actions
 
-Copy the following example into the consuming project's .github/workflows/sbom.yml. It uses the GitHub dependency graph to export SPDX JSON, not a complete runtime artifact inventory. Enable dependency graph first. For packaged artifacts and container images use Syft as described in [SBOM policy](../../docs/sbom.md).
+Copie o exemplo abaixo para o `.github/workflows/sbom.yml` do projeto que vai usá-lo. Ele usa o grafo de dependências do GitHub para exportar SPDX JSON, não um inventário completo dos artefatos de execução. Ative antes o grafo de dependências. Para artefatos empacotados e imagens de contêiner, use o Syft, como descrito na [diretriz de SBOM](../../docs/sbom.md).
 
 ```yaml
 name: SBOM
@@ -28,4 +28,4 @@ jobs:
           if-no-files-found: error
 ```
 
-The graph may reflect the default branch rather than the tagged release. Verify correspondence before accepting it as release evidence; otherwise generate directly from the tagged build. This example does not scan vulnerabilities or enforce license policy. Add an approved scanner and project-specific gates before production use. Review artifact access and retention. Validate the workflow in the consuming repository before relying on it.
+O grafo pode refletir a branch padrão, e não a versão marcada com a tag. Confira a correspondência antes de aceitá-lo como evidência da entrega; caso contrário, gere direto do build da tag. Este exemplo não faz varredura de vulnerabilidades nem aplica política de licenças. Adicione um verificador aprovado e os portões do projeto antes de usar em produção. Revise o acesso e a retenção dos artefatos. Valide o workflow no repositório que vai usá-lo antes de depender dele.

@@ -1,33 +1,33 @@
 # SPECTION — Automation First
 
-Automate predictable work; use AI for reasoning and implementation; reserve consequential decisions for humans. Use the smallest sufficient specification (MSS).
+Automatize o trabalho previsível; use a IA para raciocínio e implementação; reserve as decisões importantes para as pessoas. Use a menor especificação suficiente (MSS).
 
-## Execution
-Inspect → Specify → Implement → Verify → Deliver.
-- Inspect only relevant files, constraints and existing evidence. Load skills on demand; expand context only when justified.
-- For websites, web systems, apps and SaaS user interfaces, apply the [product experience profile](kit/templates/docs/product-experience.md) via the `product-experience` skill.
-- Define objective, scope, impact, acceptance and stop conditions in one existing issue/spec when sufficient.
-- Prefer existing scripts, templates, CLI and CI for repeatable tasks: tests, lint, builds, SBOM, scans and status updates. Do not add dependencies or agents without a demonstrated need.
-- Implement the smallest safe change. Avoid unrelated refactoring, duplicate documents and speculative features.
-- Run affected checks; expand regression coverage when shared dependencies or risk justify it. Reuse evidence only when scope, version, environment and risk still match.
-- Stop when acceptance and applicable gates pass. Diagnose failures before retrying; report actual evidence, blockers and deployment status briefly.
+## Execução
+Inspecionar → Especificar → Implementar → Verificar → Entregar.
+- Inspecione só os arquivos, restrições e evidências relevantes. Carregue skills conforme a necessidade; amplie o contexto só quando houver justificativa.
+- Em sites, sistemas web, apps e interfaces SaaS, aplique o [perfil de experiência do produto](kit/templates/pt-BR/docs/product-experience.md) por meio da skill `product-experience`.
+- Defina objetivo, escopo, impacto, aceitação e condições de parada em uma issue ou spec existente, quando bastar.
+- Prefira scripts, modelos, CLI e CI existentes para tarefas repetíveis: testes, lint, builds, SBOM, varreduras e atualizações de status. Não adicione dependências nem agentes sem necessidade comprovada.
+- Implemente a menor mudança segura. Evite refatorações sem relação com a tarefa, documentos duplicados e funcionalidades especulativas.
+- Rode as verificações afetadas; amplie a cobertura de regressão quando dependências compartilhadas ou o risco justificarem. Reaproveite evidências só quando escopo, versão, ambiente e risco ainda coincidirem.
+- Pare quando a aceitação e os portões aplicáveis passarem. Diagnostique falhas antes de tentar de novo; relate com brevidade as evidências reais, os bloqueios e a situação da implantação.
 
-## Risk levels
-- Lite: reversible local fixes; inline mini-spec, targeted checks, no mandatory new files.
-- Standard: bounded production features; concise spec, acceptance and relevant regression, authorization/privacy, integration and rollback checks as applicable.
-- Advanced: architecture, authentication, migrations or cross-system changes; impact, risks, integration tests and rollback; PRD/HLD/LLD/ADR only as needed.
-- Critical: material safety, privacy, financial, regulatory or irreversible risks; explicit approval, threat analysis, traceability, rigorous tests and recovery plan.
-Choose per change; escalate on uncertainty. Academic work may request full artifacts.
+## Níveis de risco
+- Lite: correções locais reversíveis; mini-spec na própria tarefa, verificações pontuais, nenhum arquivo novo obrigatório.
+- Standard: funcionalidades de produção delimitadas; spec concisa, aceitação e regressão relevante, verificações de autorização/privacidade, integração e rollback quando aplicáveis.
+- Advanced: arquitetura, autenticação, migrações ou mudanças entre sistemas; impacto, riscos, testes de integração e rollback; PRD/HLD/LLD/ADR só quando necessário.
+- Critical: riscos relevantes de segurança, privacidade, financeiros, regulatórios ou irreversíveis; aprovação explícita, análise de ameaças, rastreabilidade, testes rigorosos e plano de recuperação.
+Escolha por mudança; escale em caso de dúvida. Trabalhos acadêmicos podem pedir os artefatos completos.
 
-## State and efficiency
-Reuse existing issue/spec and Git history. For multi-session work optionally keep .spection/spec.md and .spection/state.md with decisions, remaining work and evidence links. No mandatory extra files. Use available telemetry for tokens, duration, cost, automation and rework; never invent metrics or require manual reports. Ask only blocking questions.
+## Estado e eficiência
+Reaproveite a issue ou spec existente e o histórico do Git. Em trabalhos de várias sessões, mantenha opcionalmente `.spection/spec.md` e `.spection/state.md` com decisões, trabalho restante e links de evidências. Nenhum arquivo extra é obrigatório. Use a telemetria disponível para tokens, duração, custo, automação e retrabalho; nunca invente métricas nem exija relatórios manuais. Pergunte só o que bloqueia.
 
-## Release and safeguards
-- Classify outstanding items BLOCKER (material risk, failed acceptance, obligation or required approval), DEFERRED (owner/trigger), or NOT APPLICABLE (reason). Never silently waive requirements or essential safeguards; reclassify approved gates only with responsible human approval.
-- GO requires applicable gates and approval; PILOT requires explicitly approved bounded reversible scope and no blockers for that scope; otherwise NO-GO.
-- Incremental releases require approval of revised scope. Isolate deferred features fail-closed across server/API, routes, jobs, integrations and permissions as applicable. Preserve entitlements, data and existing capabilities; no mock payments, simulated records or unofficial certificates in production. Verify actual production configuration, negative access and essential end-to-end flows. If isolation is unproven, retain NO-GO. Record reactivation conditions and require verification and approval before enabling.
-- Production migrations require independent recoverable backup, risk-appropriate verified recovery, rollback/reconciliation and essential end-to-end checks. Set RTO/RPO by impact and obligations; database restore alone does not prove application recovery or continuous RPO.
-- Apply [SBOM policy](docs/sbom.md) during Verify/Deliver using deterministic tools; review actual findings and retain evidence. No AI-generated inventory.
-- Protect secrets and personal data; preserve stable IDs and traceability. Never invent requirements, approvals, sources, tests or status. Respect project conventions and review requirements. Explicit approval is required for production deployment, destructive or infrastructure changes, expenses, external data sharing and high-impact decisions. Escalate legal, compliance and security decisions to qualified reviewers.
+## Entrega e salvaguardas
+- Classifique as pendências como BLOQUEIO (risco relevante, aceitação reprovada, obrigação ou aprovação exigida), ADIADO (com responsável e gatilho) ou NÃO SE APLICA (com motivo). Nunca dispense em silêncio requisitos ou salvaguardas essenciais; reclassifique portões aprovados só com aprovação humana responsável.
+- GO exige os portões aplicáveis e aprovação; PILOT exige escopo delimitado, reversível e explicitamente aprovado, sem bloqueios para esse escopo; caso contrário, NO-GO.
+- Entregas incrementais exigem aprovação do escopo revisado. Isole funcionalidades adiadas de forma segura por padrão (fail-closed) no servidor/API, rotas, jobs, integrações e permissões, conforme aplicável. Preserve direitos contratados, dados e capacidades existentes; nada de pagamentos simulados, registros fictícios ou certificados não oficiais em produção. Verifique a configuração real de produção, o acesso negado e os fluxos essenciais de ponta a ponta. Se o isolamento não estiver comprovado, mantenha NO-GO. Registre as condições de reativação e exija verificação e aprovação antes de ligar.
+- Migrações em produção exigem backup independente e recuperável, recuperação verificada adequada ao risco, rollback/reconciliação e verificações essenciais de ponta a ponta. Defina RTO/RPO pelo impacto e pelas obrigações; restaurar só o banco não prova a recuperação da aplicação nem um RPO contínuo.
+- Aplique a [diretriz de SBOM](docs/sbom.md) em Verificar/Entregar usando ferramentas determinísticas; revise os achados reais e guarde as evidências. Nada de inventário gerado por IA.
+- Proteja segredos e dados pessoais; preserve IDs estáveis e rastreabilidade. Nunca invente requisitos, aprovações, fontes, testes ou status. Respeite as convenções do projeto e as exigências de revisão. É obrigatória aprovação explícita para implantação em produção, mudanças destrutivas ou de infraestrutura, despesas, compartilhamento externo de dados e decisões de alto impacto. Encaminhe decisões jurídicas, de conformidade e de segurança a revisores qualificados.
 
-Detailed reference: [framework guide](docs/framework-guide.md). Load only relevant sections.
+Referência detalhada: [guia do framework](docs/framework-guide.md). Carregue só as seções relevantes.

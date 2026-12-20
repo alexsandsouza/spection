@@ -1,37 +1,40 @@
-# FEAT-PORTAL-001 - Documentation portal
+# FEAT-PORTAL-001 - Portal de documentação
 
-Status: Draft, implementation started; human acceptance pending.
+Status: Rascunho, implementação iniciada; aceite humano pendente.
 
-## Product brief
-Developers need a clear entry point to SPECTION documentation and the kit. MVP: static portal, no accounts or AI execution.
+## Product Brief
+Os desenvolvedores precisam de uma porta de entrada clara para a documentação do SPECTION e para o Kit. MVP: portal estático, sem contas nem execução de IA.
 
-## Requirements
-- RF-PORTAL-001: navigate to verified repository guides.
-- RF-PORTAL-002: filter guides by keyword.
-- RF-PORTAL-003: copy quickstart commands and toggle theme.
-- RNF-PORTAL-001: responsive layout, keyboard access, no secrets or tracking.
+## Requisitos
+- RF-PORTAL-001: navegar até guias verificados do repositório.
+- RF-PORTAL-002: filtrar os guias por palavra-chave.
+- RF-PORTAL-003: copiar os comandos de início rápido e alternar o tema.
+- RNF-PORTAL-001: layout responsivo, acesso por teclado, sem segredos nem rastreamento.
 
 ## HLD / LLD
-Next.js App Router, static export, client-side search over a local guide catalog, CSS theme tokens, repository links. No API, database or model calls.
+Next.js App Router, exportação estática, busca no navegador sobre um catálogo local de guias, tokens de tema em CSS, links para o repositório. Sem API, banco de dados ou chamadas de modelo.
 
 ## ADR
-Choose static Next.js + TypeScript to support future expansion; trade-off: dependency/build maintenance versus plain HTML. Use GitHub Pages for MVP; dynamic features require another hosting model.
+Escolher Next.js estático + TypeScript para permitir expansão futura; contrapartida: manutenção de dependências e build em vez de HTML puro. Usar GitHub Pages no MVP; funcionalidades dinâmicas exigem outro modelo de hospedagem.
 
-## Plan and tasks
-1. Build landing and catalog.
-2. Verify build, keyboard navigation, search, links and mobile layout.
-3. Review dependency security and deploy only after verification.
+## Plano e tarefas
+1. Construir a página inicial e o catálogo.
+2. Verificar build, navegação por teclado, busca, links e layout no celular.
+3. Revisar a segurança das dependências e publicar só depois da verificação.
 
-## Evidence
-Implementation files created; build and browser acceptance pending. No claim of deployed site.
+## Evidências
+Arquivos de implementação criados; build e aceite no navegador pendentes. Não se afirma site publicado.
 
-## Redesign 2.0
-RF-PORTAL-004: responsive sticky navigation, localized interface and persistent theme/language.
-RF-PORTAL-005: interactive workflow with stage details and links to manuals.
-RF-PORTAL-006: author, responsible AI, examples and roadmap sections.
-AC: keyboard-selectable stages; mobile layout without horizontal overflow; language preferences persist; links resolve under /spection; reduced motion respected.
-ADR: retain CSS and React instead of adding a UI framework to minimize dependencies and preserve static export.
-Verification plan: build, typecheck, inspect mobile/desktop, test navigation and controls. Results pending.
+## Redesenho 2.0
+RF-PORTAL-004: navegação fixa e responsiva, interface traduzida e tema/idioma persistentes.
+RF-PORTAL-005: fluxo interativo com detalhes de cada etapa e links para os manuais.
+RF-PORTAL-006: seções de autor, IA responsável, exemplos e roadmap.
+AC: etapas selecionáveis pelo teclado; layout no celular sem rolagem lateral; preferência de idioma persistente; links funcionando em /spection; movimento reduzido respeitado.
+ADR: manter CSS e React em vez de adicionar um framework de interface, para minimizar dependências e preservar a exportação estática.
+Plano de verificação: build, verificação de tipos, inspeção em celular e desktop, teste de navegação e controles. Resultados pendentes.
 
-## Visual refinement
-Added a responsive onboarding section, expanded CLI quickstart, value proposition cards, interactive release-readiness self-assessment, grouped footer, and refined documentation layout. Preserve consent controls and existing author links. Acceptance: no horizontal overflow at narrow widths, keyboard-accessible controls, actual copy feedback, checklist updates without network transmission, and valid static-export links. Build and browser checks pending for this revision.
+## Refinamento visual
+Foram adicionados uma seção responsiva de boas-vindas, um início rápido da CLI ampliado, cartões de proposta de valor, uma autoavaliação interativa de prontidão da entrega, um rodapé agrupado e um layout de documentação refinado. Preservar os controles de consentimento e os links do autor. Aceitação: sem rolagem lateral em telas estreitas, controles acessíveis pelo teclado, retorno real ao copiar, lista atualizada sem transmissão pela rede e links válidos na exportação estática. Build e verificações no navegador pendentes para esta revisão.
+
+## Idioma padrão
+RF-PORTAL-008: o portal abre em português do Brasil por padrão; inglês e espanhol continuam disponíveis no seletor de idioma, e a escolha salva pela pessoa é respeitada.

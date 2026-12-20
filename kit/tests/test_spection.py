@@ -47,6 +47,34 @@ class KitTests(unittest.TestCase):
             (project / ".spection" / "state.md").unlink()
             self.assertEqual(spection.doctor(project), 1)
 
+    def test_portuguese_templates(self):
+        pt = MODULE.parent / "templates" / "pt-BR"
+        for lite in (False, True):
+            with tempfile.TemporaryDirectory() as tmp:
+                project = spection.init(Path(tmp), "app-exemplo", lite=lite, lang="pt-BR")
+                self.assertEqual((project / "AGENTS.md").read_text(encoding="utf-8"),
+                                 (pt / "AGENTS.md").read_text(encoding="utf-8"))
+                self.assertEqual(spection.project_language(project), "pt-BR")
+                self.assertEqual(spection.check(project), 0)
+                target = spection.feature(project, "login-da-conta")
+                self.assertIn("Critérios de aceitação", (target / "feature-spec.md").read_text(encoding="utf-8"))
+                if not lite:
+                    self.assertIn("Projeto:** app-exemplo", (project / "docs" / "product-brief.md").read_text(encoding="utf-8"))
+                    self.assertTrue((project / "docs" / "product-experience.md").read_text(encoding="utf-8").startswith("# Perfil de experiência"))
+
+    def test_portuguese_cli_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            import os
+            cwd = os.getcwd()
+            try:
+                os.chdir(tmp)
+                self.assertEqual(spection.main(["init", "app-cli", "--lang", "pt-BR"]), 0)
+            finally:
+                os.chdir(cwd)
+            self.assertEqual(spection.project_language(Path(tmp) / "app-cli"), "pt-BR")
+            with self.assertRaises(ValueError):
+                spection.init(Path(tmp), "outro-app", lang="es")
+
     def test_reject_unsafe_names(self):
         for name in ("../bad", "/absolute", "bad/path", "Bad", "bad..name", "-bad"):
             with self.subTest(name=name), self.assertRaises(ValueError):

@@ -1,9 +1,9 @@
-# Traceability Matrix
+# Matriz de rastreabilidade
 
-Every feature should link requirements, implementation tasks and verified evidence.
+Toda funcionalidade deve ligar requisitos, tarefas de implementação e evidências verificadas.
 
-| Requirement | Feature | Task | Test | Evidence | Status |
+| Requisito | Funcionalidade | Tarefa | Teste | Evidência | Status |
 |---|---|---|---|---|---|
-| RF-001 | FEAT-001 | TASK-001 | TEST-001 | [CI run / report URL] | Not verified |
+| RF-001 | FEAT-001 | TASK-001 | TEST-001 | [execução da CI / URL do relatório] | Não verificado |
 
-Do not mark `Verified` unless the referenced test was executed and reviewed.
+Não marque `Verificado` a menos que o teste citado tenha sido executado e revisado.

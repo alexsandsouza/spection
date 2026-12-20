@@ -1,20 +1,20 @@
-# FEAT-PORTAL-007 - Interactive Project Builder
+# FEAT-PORTAL-007 - Criador de projetos interativo
 
-Status: implemented draft; verification pending.
+Status: rascunho implementado; verificação pendente.
 
-## Scope
-Offline browser wizard for project discovery, requirements, architecture, feature planning and ZIP export. No AI inference, accounts, persistence of project contents or backend.
+## Escopo
+Assistente offline no navegador para descoberta do projeto, requisitos, arquitetura, planejamento de funcionalidades e exportação em ZIP. Sem inferência de IA, contas, persistência do conteúdo do projeto nem backend.
 
-## Acceptance
-- Required inputs gate progression; previous steps remain editable.
-- Preview 12 Markdown files with draft status, requirement IDs and explicit unresolved mappings.
-- ZIP export contains only fixed safe paths and user-entered text.
-- EN/PT/ES interface; generated documents use English headings and preserve user input.
-- Existing consent preferences respected; no project data transmitted.
-- Static export compatible with /spection.
+## Aceitação
+- Campos obrigatórios condicionam o avanço; as etapas anteriores continuam editáveis.
+- Prévia de 12 arquivos Markdown com status de rascunho, IDs de requisitos e mapeamentos pendentes explícitos.
+- A exportação ZIP contém só caminhos fixos e seguros e o texto digitado pela pessoa.
+- Interface em PT/EN/ES; os documentos gerados usam títulos em inglês e preservam o texto digitado.
+- Preferências de consentimento existentes respeitadas; nenhum dado do projeto é transmitido.
+- Compatível com a exportação estática em /spection.
 
 ## ADR
-Use local React state and JSZip, avoiding server APIs. Generated documentation is a scaffold, not validated software or automatic AI design.
+Usar estado local do React e JSZip, sem APIs de servidor. A documentação gerada é uma estrutura inicial, não software validado nem projeto automático por IA.
 
-## Verification
-Build/typecheck, browser wizard navigation, ZIP contents, mobile and keyboard checks required. No successful execution claimed.
+## Verificação
+Build/verificação de tipos, navegação no assistente pelo navegador, conteúdo do ZIP, verificações em celular e por teclado. Nenhuma execução bem-sucedida é afirmada.

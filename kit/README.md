@@ -1,66 +1,68 @@
 # SPECTION Kit
 
-**Open, vendor-neutral toolkit for responsible AI-guided software delivery.**
+**Kit aberto e independente de fornecedor para entregar software guiado por IA com responsabilidade.**
 
-SPECTION Kit is the practical, executable companion to the SPECTION framework. It is an original implementation, not a fork or replacement of GitHub Spec Kit.
+O SPECTION Kit é o complemento prático e executável do framework SPECTION. É uma implementação original, não um fork nem um substituto do GitHub Spec Kit.
 
-## What is included
+## O que vem incluído
 
-- A minimal Python standard-library CLI (`kit/spection.py`)
-- Reusable product, architecture and feature templates
-- Guided workflow descriptions for new projects, features, fixes and releases
-- Optional [DevSecOps profile](workflows/devsecops.md) with Gitleaks and npm audit
-- Policy templates for security, ethical review and AI evaluation
-- Repository checks and local unit tests
-- Documentation in English and Portuguese
+- Uma CLI mínima em Python, só com a biblioteca padrão (`kit/spection.py`)
+- Modelos reutilizáveis de produto, arquitetura e funcionalidade, em português (`--lang pt-BR`) e inglês
+- Descrições de fluxos guiados para projetos novos, funcionalidades, correções e entregas
+- [Perfil DevSecOps](workflows/devsecops.md) opcional, com Gitleaks e npm audit
+- Modelos de política para segurança, revisão ética e avaliação de IA
+- O [perfil de experiência do produto](templates/pt-BR/docs/product-experience.md) para sites, sistemas web, apps e SaaS
+- Verificações do repositório e testes de unidade locais
 
-## Quickstart
+## Início rápido
 
-Requirements: Python 3.10 or newer. No API keys or paid services required.
+Requisitos: Python 3.10 ou mais recente. Não precisa de chave de API nem de serviço pago.
 
-Clone this repository and run:
+Clone este repositório e execute:
 
 ```bash
-python kit/spection.py init my-project
-python kit/spection.py doctor my-project
-python kit/spection.py feature my-project user-registration
-python kit/spection.py check my-project
+python kit/spection.py init meu-projeto --lang pt-BR
+python kit/spection.py doctor meu-projeto
+python kit/spection.py feature meu-projeto cadastro-de-usuario
+python kit/spection.py check meu-projeto
 ```
 
-Commands create files locally; no AI API is called and nothing is deployed. The CLI refuses to overwrite existing files and rejects unsafe path names. Review generated templates before giving them to an AI agent.
+Os comandos criam arquivos locais; nenhuma API de IA é chamada e nada é implantado. A CLI se recusa a sobrescrever arquivos existentes e rejeita nomes de caminho inseguros. Revise os modelos gerados antes de entregá-los a um agente de IA.
 
-Run `python kit/spection.py devsecops my-project` to generate the GitHub security workflow. Review it before committing. See the [DevSecOps profile](workflows/devsecops.md) for npm workspaces and additional checks.
+**Idioma:** `--lang pt-BR` gera todos os modelos em português (AGENTS.md, Product Brief, PRD, HLD, LLD, ADR, revisão de segurança, specs e perfil de experiência do produto). Sem a opção, os modelos saem em inglês (`--lang en`). Os comandos `feature`, `doctor` e `check` detectam o idioma do projeto sozinhos.
 
-## Workflow
+Rode `python kit/spection.py devsecops meu-projeto` para gerar o workflow de segurança do GitHub. Revise-o antes do commit. Veja o [perfil DevSecOps](workflows/devsecops.md) para workspaces npm e verificações adicionais.
 
-1. **Discover:** define problem, users, outcomes and exclusions.
-2. **Specify:** record RF/RNF requirements and testable acceptance criteria.
-3. **Architect:** draft HLD and LLD with ADRs for trade-offs.
-4. **Plan:** split feature work into traceable, small tasks.
-5. **Build:** develop with an AI agent constrained by AGENTS.md.
-6. **Verify:** execute tests, review security and record evidence.
-7. **Release:** obtain human approval, document rollback and monitor.
+## Fluxo
 
-In production-facing workflows, human review is mandatory.
+1. **Descobrir:** defina o problema, os usuários, os resultados e as exclusões.
+2. **Especificar:** registre os requisitos RF/RNF e critérios de aceitação testáveis.
+3. **Projetar:** rascunhe o HLD e o LLD, com ADRs para as escolhas.
+4. **Planejar:** divida a funcionalidade em tarefas pequenas e rastreáveis.
+5. **Construir:** desenvolva com um agente de IA limitado pelo AGENTS.md.
+6. **Verificar:** execute os testes, revise a segurança e registre as evidências.
+7. **Entregar:** obtenha aprovação humana, documente o rollback e monitore.
 
-## Important distinctions
+Em fluxos que chegam à produção, a revisão humana é obrigatória.
 
-- **SPECTION Framework:** methodology and documentation (root `docs/`, `.agents/skills/`).
-- **SPECTION Kit:** bootstrap and validation tooling plus repeatable workflows (`kit/`).
-- **GitHub Spec Kit:** separate upstream project. SPECTION does not claim compatibility with Spec Kit commands or extensions.
+## Diferenças importantes
 
-## Documentation
+- **Framework SPECTION:** metodologia e documentação (`docs/` e `.agents/skills/` na raiz).
+- **SPECTION Kit:** ferramentas de inicialização e validação, mais fluxos repetíveis (`kit/`).
+- **GitHub Spec Kit:** projeto independente. O SPECTION não afirma compatibilidade com os comandos ou extensões do Spec Kit.
 
-- [User guide](docs/user-guide.md)
-- [Architecture diagram](docs/architecture.md)
-- [Security, privacy and ethics](docs/security-ethics.md)
-- [Workflow catalog](workflows/README.md)
-- [Glossary](../GLOSSARY.md)
+## Documentação
 
-## Scope
+- [Guia do usuário](docs/user-guide.md)
+- [Diagrama de arquitetura](docs/architecture.md)
+- [Segurança, privacidade e ética](docs/security-ethics.md)
+- [Catálogo de workflows](workflows/README.md)
+- [Glossário](../GLOSSARY.md)
 
-Version 0.2 foundation is an offline CLI and templates. It is **not** a web application, an AI model, a guaranteed compliance audit or a substitute for secure software review.
+## Escopo
 
-## Lightweight mode
+A versão 0.2 (fundação) é uma CLI offline com modelos. **Não** é uma aplicação web, um modelo de IA, uma auditoria de conformidade garantida nem um substituto da revisão segura de software.
 
-Run `python kit/spection.py init my-app --lite` from the repository root to generate only AGENTS.md, .spection/spec.md and .spection/state.md. The doctor/check commands support both profiles. The feature command creates a single feature spec in Lite projects. The existing full scaffold remains the default for compatibility. Structural checks are not functional tests.
+## Modo leve
+
+Rode `python kit/spection.py init meu-app --lite --lang pt-BR` na raiz do repositório para gerar só o AGENTS.md, o `.spection/spec.md` e o `.spection/state.md`. Os comandos `doctor` e `check` aceitam os dois perfis. Em projetos Lite, o comando `feature` cria uma única spec de funcionalidade. A estrutura completa continua sendo o padrão, por compatibilidade. Verificações estruturais não são testes funcionais.

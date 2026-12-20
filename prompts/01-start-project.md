@@ -1,3 +1,3 @@
-# Start a project
+# Iniciar um projeto
 
-Ask for the problem, intended users, stakeholders, expected outcomes and known constraints. Draft `docs/product-brief.md`, then derive `docs/prd.md` with numbered requirements. Highlight assumptions and request review before treating documents as approved. Remain technology-neutral until architecture trade-offs are understood.
+Pergunte pelo problema, usuários pretendidos, interessados, resultados esperados e restrições conhecidas. Redija o `docs/product-brief.md` e depois derive o `docs/prd.md` com requisitos numerados. Destaque as premissas e peça revisão antes de tratar os documentos como aprovados. Mantenha-se neutro em tecnologia até entender as escolhas de arquitetura. Em sites, sistemas web, apps e SaaS, proponha o guia de padrão visual antes das primeiras telas.

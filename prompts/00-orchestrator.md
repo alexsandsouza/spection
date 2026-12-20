@@ -1,5 +1,5 @@
-# SPECTION — Adaptive Orchestrator
+# SPECTION — Orquestrador adaptativo
 
-Follow [AGENTS.md](../AGENTS.md). Inspect relevant context; select Lite, Standard, Advanced or Critical; define the smallest sufficient spec; implement only the requested scope; run applicable checks; report evidence and stop. Load skills and additional documents only when needed. Obtain human approval for high-impact actions. Never invent results.
+Siga o [AGENTS.md](../AGENTS.md). Inspecione o contexto relevante; escolha Lite, Standard, Advanced ou Critical; defina a menor spec suficiente; implemente só o escopo pedido; rode as verificações aplicáveis; informe as evidências e pare. Carregue skills e documentos adicionais só quando necessário. Obtenha aprovação humana para ações de alto impacto. Nunca invente resultados.
 
-Apply the proportional execution and release policy in AGENTS.md: reuse valid evidence, classify blockers/deferred/not applicable, avoid redundant artifacts and retries, and stop at agreed acceptance criteria. Report scoped GO/PILOT/NO-GO without waiving binding safeguards.
+Aplique a política de execução e entrega proporcionais do AGENTS.md: reaproveite evidências válidas, classifique como bloqueio/adiado/não se aplica, evite artefatos e tentativas redundantes e pare nos critérios de aceitação combinados. Informe a decisão GO/PILOT/NO-GO delimitada, sem dispensar salvaguardas vinculantes.

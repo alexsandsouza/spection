@@ -1,21 +1,21 @@
 # SPECTION DevSecOps
 
-Use this optional profile on GitHub repositories that need repeatable supply-chain checks. Pick additional checks according to the risk of the change and retain evidence of the checks actually executed.
+Use este perfil opcional em repositórios do GitHub que precisam de verificações repetíveis da cadeia de suprimentos. Escolha as verificações adicionais conforme o risco da mudança e guarde as evidências das verificações realmente executadas.
 
 ```bash
-python kit/spection.py devsecops /path/to/project
-python kit/spection.py devsecops /path/to/project --npm-dir . --npm-dir apps/web
+python kit/spection.py devsecops /caminho/do/projeto
+python kit/spection.py devsecops /caminho/do/projeto --npm-dir . --npm-dir apps/web
 ```
 
-Choose one command. The Kit creates `.github/workflows/devsecops.yml` locally and preserves an existing workflow. A root `package-lock.json` enables npm audit by default. Repeated `--npm-dir` options select explicit directories. Each directory needs a lockfile within the project. Review the generated workflow before committing it.
+Escolha um dos comandos. O Kit cria `.github/workflows/devsecops.yml` localmente e preserva um workflow já existente. Um `package-lock.json` na raiz ativa o npm audit por padrão. Opções `--npm-dir` repetidas escolhem diretórios específicos. Cada diretório precisa de um lockfile dentro do projeto. Revise o workflow gerado antes do commit.
 
-| When | Control | Evidence |
+| Quando | Controle | Evidência |
 | --- | --- | --- |
-| PR, push and manual CI | Gitleaks scans the source and available commit range. npm audit checks runtime dependencies in selected workspaces. | Redacted findings and CI status. High and critical npm advisories fail the job. |
-| Security review | Semgrep for static checks and Trivy for dependencies and candidate images. | Reviewed, scoped findings with disposition and ownership. |
-| Image delivery | Syft for SBOM and Cosign for signing and verifying the digest with an approved identity. | SBOM, digest, signature and verified signer. |
-| Homologation | Passive OWASP ZAP analysis of authorized local or isolated test traffic using synthetic data. | Findings from the exercised flows. |
+| PR, push e CI manual | O Gitleaks varre o código e o intervalo de commits disponível. O npm audit verifica as dependências de execução nos workspaces escolhidos. | Achados com valores ocultos e status da CI. Alertas npm altos e críticos reprovam o job. |
+| Revisão de segurança | Semgrep para verificação estática e Trivy para dependências e imagens candidatas. | Achados revisados e delimitados, com decisão e responsável. |
+| Entrega de imagem | Syft para o SBOM e Cosign para assinar e verificar o digest com uma identidade aprovada. | SBOM, digest, assinatura e assinante verificado. |
+| Homologação | Análise passiva do OWASP ZAP sobre tráfego de teste autorizado, local ou isolado, com dados sintéticos. | Achados dos fluxos exercitados. |
 
-The Kit generates the Gitleaks and npm workflow. Run or configure the additional tools separately when the project needs them. Use read-only CI permissions for checks. Grant package-publishing and deployment credentials only to the jobs that need them.
+O Kit gera o workflow do Gitleaks e do npm. Rode ou configure as ferramentas adicionais à parte quando o projeto precisar. Use permissões só de leitura na CI para as verificações. Dê credenciais de publicação de pacotes e de implantação apenas aos jobs que precisam delas.
 
-If a real secret is found, revoke or rotate it first. Record the affected path, commit, scope and mitigation. Keep values out of logs, reports and issues.
+Se um segredo real for encontrado, revogue ou troque-o primeiro. Registre o caminho afetado, o commit, o escopo e a mitigação. Mantenha os valores fora de logs, relatórios e issues.

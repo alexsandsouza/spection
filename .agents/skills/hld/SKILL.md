@@ -1,27 +1,27 @@
 ---
 name: hld
-description: Create a high-level system architecture describing context, components, interfaces, trust boundaries, deployment assumptions, quality trade-offs and candidate decisions. Provide Mermaid diagrams when helpful.
+description: Cria a arquitetura de alto nível do sistema: contexto, componentes, interfaces, fronteiras de confiança, premissas de implantação, alternativas de qualidade e decisões candidatas. Usa diagramas Mermaid quando ajudam.
 ---
 
-# SPECTION Skill: hld
+# Skill SPECTION: hld
 
-## Goal
-Create a high-level system architecture describing context, components, interfaces, trust boundaries, deployment assumptions, quality trade-offs and candidate decisions. Provide Mermaid diagrams when helpful.
+## Objetivo
+Cria a arquitetura de alto nível do sistema: contexto, componentes, interfaces, fronteiras de confiança, premissas de implantação, alternativas de qualidade e decisões candidatas. Usa diagramas Mermaid quando ajudam.
 
-## Inputs
-- Current approved project context and related requirement IDs
-- Existing specifications, relevant ADRs and project conventions
-- Human feedback and constraints
+## Entradas
+- Contexto aprovado atual do projeto e IDs dos requisitos relacionados
+- Especificações existentes, ADRs relevantes e convenções do projeto
+- Retorno e restrições das pessoas responsáveis
 
-## Workflow
-1. Read `AGENTS.md` and applicable documentation.
-2. Identify missing facts, risks and unresolved dependencies.
-3. Draft or review `docs/hld.md`, preserving stable requirement IDs.
-4. Connect deliverables to acceptance criteria and verification methods.
-5. State assumptions, pending decisions and next human approval checkpoint.
+## Fluxo
+1. Leia o `AGENTS.md` e a documentação aplicável.
+2. Identifique fatos faltantes, riscos e dependências não resolvidas.
+3. Redija ou revise `docs/hld.md`, preservando os IDs estáveis dos requisitos.
+4. Ligue os entregáveis aos critérios de aceitação e aos métodos de verificação.
+5. Informe as premissas, as decisões pendentes e o próximo ponto de aprovação humana.
 
-## Safety & quality
-Do not fabricate business requirements, approvals, test output, source citations or deployment status. Never disclose secrets. Separate verified evidence from proposals.
+## Segurança e qualidade
+Não invente requisitos de negócio, aprovações, resultados de testes, citações de fontes nem status de implantação. Nunca revele segredos. Separe evidências verificadas de propostas.
 
-## Deliverable
-Updated, reviewable documents with open questions and traceability.
+## Entregável
+Documentos atualizados e revisáveis, com perguntas em aberto e rastreabilidade.

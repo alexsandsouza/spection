@@ -1,27 +1,27 @@
 ---
 name: adr
-description: Record one architecture decision at a time: context, proposed decision, considered alternatives, consequences, and explicit review status. Do not silently accept decisions.
+description: Registra uma decisão de arquitetura por vez: contexto, decisão proposta, alternativas consideradas, consequências e status explícito de revisão. Não aceita decisões em silêncio.
 ---
 
-# SPECTION Skill: adr
+# Skill SPECTION: adr
 
-## Goal
-Record one architecture decision at a time: context, proposed decision, considered alternatives, consequences, and explicit review status. Do not silently accept decisions.
+## Objetivo
+Registra uma decisão de arquitetura por vez: contexto, decisão proposta, alternativas consideradas, consequências e status explícito de revisão. Não aceita decisões em silêncio.
 
-## Inputs
-- Current approved project context and related requirement IDs
-- Existing specifications, relevant ADRs and project conventions
-- Human feedback and constraints
+## Entradas
+- Contexto aprovado atual do projeto e IDs dos requisitos relacionados
+- Especificações existentes, ADRs relevantes e convenções do projeto
+- Retorno e restrições das pessoas responsáveis
 
-## Workflow
-1. Read `AGENTS.md` and applicable documentation.
-2. Identify missing facts, risks and unresolved dependencies.
-3. Draft or review `docs/adr/0001-template.md`, preserving stable requirement IDs.
-4. Connect deliverables to acceptance criteria and verification methods.
-5. State assumptions, pending decisions and next human approval checkpoint.
+## Fluxo
+1. Leia o `AGENTS.md` e a documentação aplicável.
+2. Identifique fatos faltantes, riscos e dependências não resolvidas.
+3. Redija ou revise `docs/adr/0001-template.md`, preservando os IDs estáveis dos requisitos.
+4. Ligue os entregáveis aos critérios de aceitação e aos métodos de verificação.
+5. Informe as premissas, as decisões pendentes e o próximo ponto de aprovação humana.
 
-## Safety & quality
-Do not fabricate business requirements, approvals, test output, source citations or deployment status. Never disclose secrets. Separate verified evidence from proposals.
+## Segurança e qualidade
+Não invente requisitos de negócio, aprovações, resultados de testes, citações de fontes nem status de implantação. Nunca revele segredos. Separe evidências verificadas de propostas.
 
-## Deliverable
-Updated, reviewable documents with open questions and traceability.
+## Entregável
+Documentos atualizados e revisáveis, com perguntas em aberto e rastreabilidade.

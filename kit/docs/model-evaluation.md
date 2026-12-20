@@ -1,26 +1,26 @@
-# Model & Agent Evaluation Plan
+# Plano de avaliação de modelos e agentes
 
-## Evaluation profile
+## Perfil da avaliação
 
-- User journey and business outcome:
-- Model / version / provider:
-- Prompt / tool configuration:
-- Data classification / approval:
-- Test dataset provenance:
-- Date / execution environment:
+- Jornada do usuário e resultado de negócio:
+- Modelo / versão / fornecedor:
+- Configuração de prompt / ferramentas:
+- Classificação dos dados / aprovação:
+- Origem do conjunto de testes:
+- Data / ambiente de execução:
 
-## Metrics
+## Métricas
 
-| Dimension | Example measurement | Acceptance threshold | Actual evidence |
+| Dimensão | Exemplo de medição | Limite de aceitação | Evidência real |
 |---|---|---|---|
-| Task quality | Task success rate on representative cases | Set before test | Pending |
-| Safety | Allowed/disallowed behavior and prompt-injection tests | Set before test | Pending |
-| Privacy | Sensitive data exposure cases | Set before test | Pending |
-| Reliability | Repeated-run variance and tool failures | Set before test | Pending |
-| Latency | p50 / p95 end-to-end response | Set before test | Pending |
-| Cost | Cost per successful transaction | Set before test | Pending |
-| Human experience | Satisfaction, accessibility and overrides | Set before test | Pending |
+| Qualidade da tarefa | Taxa de sucesso em casos representativos | Definir antes do teste | Pendente |
+| Segurança | Comportamentos permitidos/proibidos e testes de injeção de prompt | Definir antes do teste | Pendente |
+| Privacidade | Casos de exposição de dados sensíveis | Definir antes do teste | Pendente |
+| Confiabilidade | Variação entre execuções repetidas e falhas de ferramentas | Definir antes do teste | Pendente |
+| Latência | Resposta de ponta a ponta p50 / p95 | Definir antes do teste | Pendente |
+| Custo | Custo por transação bem-sucedida | Definir antes do teste | Pendente |
+| Experiência humana | Satisfação, acessibilidade e intervenções manuais | Definir antes do teste | Pendente |
 
-## Evaluation rules
+## Regras da avaliação
 
-Use representative, legally obtained datasets. Keep holdout examples. Test actual tool boundaries, not only text quality. Track failures and regressions. Do not say 'passed' unless there is a verifiable run identifier.
+Use conjuntos de dados representativos e obtidos legalmente. Guarde exemplos separados para validação. Teste os limites reais das ferramentas, não só a qualidade do texto. Acompanhe falhas e regressões. Não diga "passou" sem um identificador de execução verificável.
