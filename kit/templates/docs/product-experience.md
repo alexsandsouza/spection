@@ -12,6 +12,14 @@ Apply this profile to every change that touches a user interface, a user-facing 
 | Alignment: equal-column grids, fixed-column lists, same-width buttons for the same action, touch targets of at least 44 px. | Screenshots at 375, 1366 and 1920 px, no horizontal scroll |
 | One shared shell (header, grouped navigation with icons) and shared components for indicators, selectors, fields, dialogs and empty states. | Components reused, not copied |
 | New screens start from an approved visual prototype stored with the spec. | Prototype export linked in the spec |
+| A visual standard guide (one page) is approved before the first screens and stored with the specs: type scale, brand and interface colors, semantic colors, spacing and radii, composition rules. Every new screen is checked against it. | Guide export linked in the design-system document; review notes per screen |
+| Fixed type scale, used everywhere. Reference values: page title 22, card title 19, label 12 uppercase, body 15, helper text 14, displayed data 16, list amount 16, card amount 24, highlight amount 34–40, button 15 with height 44 (px). Projects may change the values once, in the design-system document, never per screen. | Design-system document lists the scale; no ad-hoc font sizes in feature code |
+| Money display: cents inline ("R$ 1.380,00") by default; raised (superscript) cents only for highlight amounts of 28 px or more. The decimal separator stays on the baseline with the integer part. Tabular numbers in all amounts. | Single shared money component; screenshots of list, card and highlight |
+| Sign and color follow the value: zero is neutral gray with no sign; positive or income in green with "+"; negative or expense in red with "−"; results (balance, forecast) take the color of their sign. | Unit tests for zero, positive and negative; screenshots |
+| Page structure is always: standard header → action bar (selectors and filters left, primary action right) → indicator strip when relevant → content in an equal-column grid. | Screenshots of each screen against the guide |
+| Displayed data versus editable field: displayed data has a 12 px uppercase label above a 16 px value; editable fields use the shared field component (label on the border, height 52). Never mix both styles in one card. | Review of each form and profile screen |
+| Section menus: 20 px icon, 15 px text, 46 px item height, and only the current item highlighted. | Screenshot of hover and current state |
+| Fill the screen sensibly: short sections side by side in two columns; no wide, nearly empty card. Content keeps a maximum width (reference 1240 px). | Screenshots at 1366 and 1920 px |
 
 ## 2. User experience
 | Rule | Minimum evidence |
@@ -23,6 +31,7 @@ Apply this profile to every change that touches a user interface, a user-facing 
 | At most one floating element, and it never covers content. | Screenshots at all breakpoints |
 | Indicators, cards and chart segments that look clickable open the matching filtered list. | End-to-end test per link |
 | Confirm only high-impact actions (delete, reverse, changes that recalculate history); reversible actions offer Undo. Never announce an action that is not available. | Tests of confirmation and undo paths |
+| Missing data always has a way forward: never show "Not provided" without a way to fill it in; hide actions that do not exist yet instead of showing disabled placeholders. Avatars use the person's name initials; without a name, a person icon (never letters from the e-mail). | Copy and screenshot review of empty profile states |
 | Standard SaaS areas when applicable: My account (profile, security, preferences, notifications, organizations and people, plan, privacy and data), schedule/reminders and change history. | Spec states which areas apply |
 
 ## 3. Data correctness
