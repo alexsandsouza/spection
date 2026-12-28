@@ -5,6 +5,11 @@ node_modules/
 dist/
 build/
 coverage/
+.next/
+site/out/
+next-env.d.ts
+*.tsbuildinfo
+.ruff_cache/
 __pycache__/
 *.pyc
 .DS_Store

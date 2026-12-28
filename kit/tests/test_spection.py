@@ -27,6 +27,10 @@ class KitTests(unittest.TestCase):
                 self.assertEqual((project / "AGENTS.md").read_text(encoding="utf-8"),
                                  template.read_text(encoding="utf-8"))
 
+    def test_templates_have_no_escaped_code_fences(self):
+        source = Path(spection.__file__).read_text(encoding="utf-8")
+        self.assertNotIn(chr(92) + "`", source)
+
     def test_feature_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as tmp:
             project = spection.init(Path(tmp), "example-app")

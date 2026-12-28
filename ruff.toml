@@ -1,0 +1,6 @@
+# Erros prováveis e escapes inválidos. Regras de estilo ficam de fora para não reescrever o código existente.
+target-version = "py310"
+line-length = 160
+
+[lint]
+select = ["B", "E4", "E7", "E9", "F", "W"]

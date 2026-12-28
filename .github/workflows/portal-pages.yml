@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - name: Install
         working-directory: site
-        run: npm install
+        run: npm ci
       - name: Dashboard model tests
         working-directory: site
         run: node --test app/dashboard/model.test.mjs app/dashboard/diagram-layout.test.mjs

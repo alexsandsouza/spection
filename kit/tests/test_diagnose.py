@@ -76,7 +76,9 @@ class DiagnoseTests(unittest.TestCase):
         self.write("README.md", "# App\n")
         self.commit()
         self.write("privado/chave.txt", SECRET)
-        state = lambda: {p.relative_to(self.project).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in self.project.rglob("*") if p.is_file()}
+        def state():
+            return {p.relative_to(self.project).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in self.project.rglob("*") if p.is_file()}
+
         before = state()
         result = diag.diagnose(self.project)
         self.assertEqual(before, state())
@@ -91,6 +93,12 @@ class DiagnoseTests(unittest.TestCase):
         self.write("README.md", "Como restaurar o backup.\n")
         self.write("ruff.toml", "")
         self.assertEqual(ids(diag.diagnose(self.project)), set())
+
+    def test_unsafe_html_needs_real_use(self):
+        self.write("src/a.tsx", "// evite dangerouslySetInnerHTML\n")
+        self.assertNotIn("DIAG-SEG-PADROES", ids(diag.diagnose(self.project)))
+        self.write("src/a.tsx", "<div dangerouslySetInnerHTML={{ __html: x }} />\n")
+        self.assertIn("DIAG-SEG-PADROES", ids(diag.diagnose(self.project)))
 
     def test_rules(self):
         self.write("firestore.rules", "allow read, write: if true;\n")

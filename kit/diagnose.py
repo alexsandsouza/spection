@@ -30,7 +30,7 @@ SECRETS = (
     ("endereço de banco com senha", re.compile(r"\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis)://[^\s:/@'\"<>${}]+:[^\s@'\"<>${}]{4,}@(?!localhost|127\.0\.0\.1|db\b|postgres\b)")),
 )
 UNSAFE = (
-    ("HTML inserido sem tratamento", re.compile(r"dangerouslySetInnerHTML|\.innerHTML\s*=|\bv-html=")),
+    ("HTML inserido sem tratamento", re.compile(r"dangerouslySetInnerHTML\s*[=:]|\.innerHTML\s*=|\bv-html=")),
     ("execução dinâmica de código", re.compile(r"(?<![\w.])eval\s*\(|new Function\s*\(")),
     ("verificação de TLS desligada", re.compile(r"verify\s*=\s*False|rejectUnauthorized\s*:\s*false")),
 )
@@ -163,7 +163,7 @@ def load_terms(path: Path | None) -> list[str]:
     if path is None:
         return []
     lines = path.read_text(encoding="utf-8-sig").splitlines()
-    return sorted({plain(" ".join(l.split())) for l in lines if len(l.strip()) >= 4 and not l.startswith("#")})
+    return sorted({plain(" ".join(line.split())) for line in lines if len(line.strip()) >= 4 and not line.startswith("#")})
 
 
 def diagnose(project: Path, terms: list[str] | None = None, history: bool = True) -> dict:
@@ -202,8 +202,8 @@ def diagnose(project: Path, terms: list[str] | None = None, history: bool = True
             hits = {label: files for (k, label), files in found.items() if k == kind}
             title = f"{word} {where}"
             if hits:
-                personal = [l for l in hits if l.startswith("termo ")]
-                labels = sorted(l for l in hits if l not in personal) + ([f"{len(personal)} de {len(terms)} termos da lista"] if personal else [])
+                personal = [x for x in hits if x.startswith("termo ")]
+                labels = sorted(x for x in hits if x not in personal) + ([f"{len(personal)} de {len(terms)} termos da lista"] if personal else [])
                 action = "Troque a credencial agora e depois remova-a." if kind == "segredo" else "Confirme se a divulgação é autorizada e retire o que não for."
                 if where != "no código atual":
                     action += " Limpar o histórico reescreve o repositório: exige backup e aprovação."
@@ -233,7 +233,7 @@ def diagnose(project: Path, terms: list[str] | None = None, history: bool = True
                     unsafe.setdefault(label, set()).add(rel)
     if unsafe:
         add("DIAG-SEG-PADROES", "media", "Segurança", "Trechos que pedem revisão de segurança",
-            "; ".join(f"{l}: {places(f, 3)}" for l, f in sorted(unsafe.items())), "Revise cada trecho; pode ser uso legítimo.")
+            "; ".join(f"{label}: {places(where, 3)}" for label, where in sorted(unsafe.items())), "Revise cada trecho; pode ser uso legítimo.")
 
     # Testes, CI e dependências
     if code and not tests:
@@ -287,7 +287,9 @@ def compare(current: dict, previous: dict) -> dict:
 
 
 def to_markdown(result: dict, change: dict | None = None) -> str:
-    cell = lambda s: str(s).replace("|", "\\|").replace("\n", " ")
+    def cell(value) -> str:
+        return str(value).replace("|", "\\|").replace("\n", " ")
+
     f, m = result["achados"], result["medidas"]
     count = {s: sum(x["gravidade"] == s for x in f) for s in SEVERITIES}
     out = [f"# Diagnóstico: {result['projeto']}", "",
