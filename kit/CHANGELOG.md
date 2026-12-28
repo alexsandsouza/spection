@@ -2,6 +2,7 @@
 
 ## Próxima versão
 
+- Novo comando `diagnose PROJETO --output PASTA`: diagnóstico somente leitura, com achados, evidências, itens não verificados, plano e comparação com o anterior. Procura segredos e dados pessoais também no histórico do Git, sem mostrar os valores. Acompanha a skill `diagnostic` e o workflow de diagnóstico.
 - Perfil de experiência do produto: telas de configuração mostram uma seção por vez, com endereço próprio e lista de seções no celular; ações sensíveis em diálogo próprio; largura de leitura para formulários. Substitui a regra de seções lado a lado em duas colunas.
 - Repositório traduzido para o português do Brasil: README, regras dos agentes, guias, skills, workflows, prompts, specs e documentação do Kit.
 - `init --lang pt-BR` gera todos os modelos em português (AGENTS.md, Product Brief, PRD, HLD, LLD, ADR, revisão de segurança, specs e perfil de experiência do produto), nos perfis completo e Lite. Sem a opção, os modelos continuam em inglês (`--lang en`). `feature`, `doctor` e `check` detectam o idioma do projeto e respondem nele.
