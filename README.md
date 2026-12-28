@@ -102,6 +102,8 @@ A CLI cria e verifica **somente arquivos locais**. Ela **não** chama APIs de IA
 
 Para projetos no GitHub, `python kit/spection.py devsecops meu-app` gera um workflow opcional com Gitleaks e npm audit. [SPECTION DevSecOps](kit/workflows/devsecops.md)
 
+Para avaliar um projeto existente sem alterá-lo, use `python kit/spection.py diagnose meu-app --output relatorios/diag-01`. [Diagnóstico](kit/workflows/diagnostic.md)
+
 ### Implementação guiada com IA
 
 1. Preencha o [Product Brief](docs/product-brief.md) e o [PRD](docs/prd.md).

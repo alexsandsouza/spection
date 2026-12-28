@@ -384,6 +384,15 @@ def devsecops(project: Path, npm_dirs: list[str] | None = None) -> Path:
     return output
 
 
+def load_diagnose():
+    """Load the sibling module by path, so it also works when this file is imported by path."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("spection_diagnose", Path(__file__).resolve().parent / "diagnose.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="SPECTION Kit: safe offline SDD scaffolding")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -397,6 +406,13 @@ def main(argv: list[str] | None = None) -> int:
     p_devsecops = commands.add_parser("devsecops", help="Generate the optional GitHub security workflow")
     p_devsecops.add_argument("project", type=Path)
     p_devsecops.add_argument("--npm-dir", action="append", help="Audit a directory with a package-lock.json; repeat for multiple directories")
+    p_diagnose = commands.add_parser("diagnose", help="Read-only diagnosis of an existing project (report in Portuguese)")
+    p_diagnose.add_argument("project", type=Path)
+    p_diagnose.add_argument("--output", type=Path, required=True, help="Folder for diagnostico.md and diagnostico.json")
+    p_diagnose.add_argument("--terms", type=Path, help="Text file with one private name or term per line to search for")
+    p_diagnose.add_argument("--baseline", type=Path, help="Previous diagnostico.json to compare with")
+    p_diagnose.add_argument("--no-history", action="store_true", help="Skip the search in the Git history")
+    p_diagnose.add_argument("--fail-on", choices=("alta", "media", "baixa"), help="Exit with code 2 from this severity up")
     for command in ("doctor", "check"):
         p = commands.add_parser(command, help="Inspect project documentation")
         p.add_argument("project", type=Path)
@@ -411,6 +427,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "devsecops":
             devsecops(args.project, args.npm_dir)
             return 0
+        if args.command == "diagnose":
+            return load_diagnose().run(args.project, args.output, args.terms, args.baseline, not args.no_history, args.fail_on)
         if args.command == "doctor":
             return doctor(args.project)
         if args.command == "check":

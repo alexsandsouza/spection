@@ -12,6 +12,7 @@ O SPECTION Kit é o complemento prático e executável do framework SPECTION. É
 - [Perfil DevSecOps](workflows/devsecops.md) opcional, com Gitleaks e npm audit
 - Modelos de política para segurança, revisão ética e avaliação de IA
 - O [perfil de experiência do produto](templates/pt-BR/docs/product-experience.md) para sites, sistemas web, apps e SaaS
+- [Diagnóstico](workflows/diagnostic.md) somente leitura de projetos existentes
 - Verificações do repositório e testes de unidade locais
 
 ## Início rápido
@@ -32,6 +33,8 @@ Os comandos criam arquivos locais; nenhuma API de IA é chamada e nada é implan
 **Idioma:** `--lang pt-BR` gera todos os modelos em português (AGENTS.md, Product Brief, PRD, HLD, LLD, ADR, revisão de segurança, specs e perfil de experiência do produto). Sem a opção, os modelos saem em inglês (`--lang en`). Os comandos `feature`, `doctor` e `check` detectam o idioma do projeto sozinhos.
 
 Rode `python kit/spection.py devsecops meu-projeto` para gerar o workflow de segurança do GitHub. Revise-o antes do commit. Veja o [perfil DevSecOps](workflows/devsecops.md) para workspaces npm e verificações adicionais.
+
+Rode `python kit/spection.py diagnose meu-projeto --output relatorios/diag-01` para avaliar um projeto existente sem alterá-lo. Veja o [workflow de diagnóstico](workflows/diagnostic.md).
 
 ## Fluxo
 
