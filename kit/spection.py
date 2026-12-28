@@ -69,11 +69,11 @@ DOCUMENTS = {
 [Users, external systems, trust boundaries]
 
 ## Architecture diagram
-\`\`\`mermaid
+```mermaid
 flowchart LR
   User --> Application
   Application --> Storage
-\`\`\`
+```
 
 ## Quality trade-offs and ADR references
 [Alternatives and decisions to review]

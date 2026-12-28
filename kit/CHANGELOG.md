@@ -2,6 +2,9 @@
 
 ## Próxima versão
 
+- Correção: o bloco Mermaid do HLD em inglês, criado pelo `init`, saía com barras invertidas e não virava diagrama. O aviso `SyntaxWarning` do Python também deixou de aparecer.
+- `diagnose`: menos falsos positivos na busca por HTML sem tratamento.
+- Repositório: lint de Python com Ruff no CI e `package-lock.json` no portal, instalado com `npm ci`.
 - Novo comando `diagnose PROJETO --output PASTA`: diagnóstico somente leitura, com achados, evidências, itens não verificados, plano e comparação com o anterior. Procura segredos e dados pessoais também no histórico do Git, sem mostrar os valores. Acompanha a skill `diagnostic` e o workflow de diagnóstico.
 - Perfil de experiência do produto: telas de configuração mostram uma seção por vez, com endereço próprio e lista de seções no celular; ações sensíveis em diálogo próprio; largura de leitura para formulários. Substitui a regra de seções lado a lado em duas colunas.
 - Repositório traduzido para o português do Brasil: README, regras dos agentes, guias, skills, workflows, prompts, specs e documentação do Kit.
