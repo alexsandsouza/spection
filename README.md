@@ -8,11 +8,11 @@
 **Framework de código aberto e independente de fornecedor para engenharia de software orientada por especificações e apoiada por IA.**
 
 [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-6ee7f5?style=flat-square)](LICENSE)
-![Fundação](https://img.shields.io/badge/Vers%C3%A3o-v0.2%20funda%C3%A7%C3%A3o-8067ef?style=flat-square)
+![Metodologia](https://img.shields.io/badge/Metodologia-Automation%20First-8067ef?style=flat-square)
 ![Python](https://img.shields.io/badge/CLI-Python%203.10%2B-3975ac?style=flat-square)
 ![Offline](https://img.shields.io/badge/Kit-offline-18334d?style=flat-square)
 
-**[🌐 Site](https://alexsandsouza.github.io/spection/)** · **[🚀 Começar](kit/README.md)** · **[📘 Documentação](docs/framework-guide.md)**
+**[🌐 Site](https://alexsandsouza.github.io/spection/)** · **[Prompt Studio](https://alexsandsouza.github.io/spection/protocols/)** · **[🚀 Começar](kit/README.md)** · **[📘 Documentação](docs/framework-guide.md)**
 
 </div>
 
@@ -135,7 +135,7 @@ flowchart TD
     S["Agent Skills + AGENTS.md<br/>Orientação delimitada para IA"]
     D["Specs + ADRs + rastreabilidade<br/>Artefatos de engenharia versionados"]
     V["Testes + revisão humana<br/>Evidências e decisões de entrega"]
-    P["SPECTION Studio<br/>Experiência interativa planejada"]
+    P["Prompt Studio<br/>30 protocolos e Quality Gates"]
     F --> K
     F --> S
     F --> D
@@ -151,7 +151,7 @@ flowchart TD
 | **Kit** | CLI Python local, estrutura inicial, verificações estruturais e workflows |
 | **Agent Skills** | Orientações reutilizáveis para assistentes de código com IA |
 | **Portal de documentação** | Site público e guias |
-| **Studio** | **Planejado**, ainda não disponível como aplicação interativa |
+| **Prompt Studio** | Catálogo trilíngue, filtros, cópia/exportação e registro manual de Quality Gates |
 
 ## Aprenda construindo
 
@@ -196,8 +196,8 @@ spection/
 
 - **Fundação (v0.2):** documentação, CLI offline, modelos, exemplos e portal.
 - **Experiência da documentação:** navegação em vários idiomas, diagramas mais claros e introdução visual.
-- **SPECTION Studio (planejado):** passo a passo interativo das sete etapas e um projeto de portfólio para iniciantes.
-- **Integrações futuras (propostas):** exportação de artefatos, visualização da rastreabilidade e integrações opcionais com IA e GitHub.
+- **Prompt Studio:** catálogo interativo de 30 protocolos, integrado ao Builder e ao painel; próximo passo: validação empírica e integração opcional de evidências.
+- **Integrações futuras (propostas):** conexões opcionais com agentes de IA e GitHub, sujeitas a arquitetura, segurança e aprovação.
 
 Acompanhe o trabalho proposto no [roadmap](docs/roadmap.md). Um item do roadmap não é uma funcionalidade entregue.
 
@@ -209,7 +209,7 @@ Leia o [guia de uso ético](docs/ethical-use.md), o [desenvolvimento responsáve
 
 ### Escopo e limitações
 
-O SPECTION v0.2 é um **framework inicial com documentação, orientação para agentes e uma CLI offline**. O site público é um portal de documentação, **não uma plataforma hospedada de construção de software**. Verificações de Markdown não comprovam correção funcional, conformidade nem certificação de segurança. Ganhos de produtividade devem ser medidos, não presumidos.
+O SPECTION é um **framework com documentação, orientação para agentes, CLI offline, Project Builder, painel de engenharia e Prompt Studio**. O site público oferece ferramentas de especificação e gestão local, **não uma plataforma hospedada de execução de código ou agentes**. Verificações de Markdown não comprovam correção funcional, conformidade nem certificação de segurança. Ganhos de produtividade devem ser medidos, não presumidos.
 
 ## Contribua
 
