@@ -1,0 +1,9 @@
+export type Lang="en"|"pt"|"es";
+export type Localized=Record<Lang,string>;
+export type Protocol={id:string;phase:string;code:string;title:Localized;task:Localized;output:string;inputs:string;mode:string};
+export type Rules={role:string;context:string;inputs:string;task:string;rules:string;plan:string;execute:string;output:string;finish:string};
+export type Gate={status:string;evidence:string};
+export const phases:Record<string,Localized>;
+export function filterProtocols(catalog:Protocol[],lang:Lang,phase:string,query:string):Protocol[];
+export function renderPrompt(p:Protocol,r:Rules,lang:Lang,context:string):string;
+export function gateSummary(gates:Gate[]):{evidenced:number;blocked:number;pending:number};

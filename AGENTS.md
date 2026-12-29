@@ -31,3 +31,6 @@ Reaproveite a issue ou spec existente e o histórico do Git. Em trabalhos de vá
 - Proteja segredos e dados pessoais; preserve IDs estáveis e rastreabilidade. Nunca invente requisitos, aprovações, fontes, testes ou status. Respeite as convenções do projeto e as exigências de revisão. É obrigatória aprovação explícita para implantação em produção, mudanças destrutivas ou de infraestrutura, despesas, compartilhamento externo de dados e decisões de alto impacto. Encaminhe decisões jurídicas, de conformidade e de segurança a revisores qualificados.
 
 Referência detalhada: [guia do framework](docs/framework-guide.md). Carregue só as seções relevantes.
+
+
+Protocolo opcional: consulte o [AI Development Protocol](docs/development-protocol.md) e selecione apenas o necessário. Use as regras existentes e a MSS acima; nenhuma aprovação é inferida da geração de um prompt ou checklist.

@@ -1,0 +1,14 @@
+.protocol-shell nav{display:flex;flex-wrap:wrap;width:auto}
+.protocol-intro{padding:40px 0 22px}.protocol-intro h1{font-size:clamp(36px,6vw,54px);margin:12px 0}.protocol-intro p{max-width:76ch}
+.protocol-grid{display:grid;grid-template-columns:minmax(220px,310px) minmax(0,1fr);gap:20px;align-items:start}
+.protocol-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.protocol-panel label{margin:12px 0 6px;font-weight:600;font-size:14px}
+.protocol-panel input,.protocol-panel select,.protocol-panel textarea{width:100%;max-width:none;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+.protocol-panel textarea{resize:vertical}.protocol-panel textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.protocol-results{display:grid;gap:6px;max-height:620px;overflow:auto;padding:3px}.protocol-results button{text-align:left;display:grid;gap:4px;min-height:48px}.protocol-results button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.protocol-detail h2{margin:12px 0}.protocol-detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:14px}.protocol-detail dd{margin:0;overflow-wrap:anywhere;color:var(--muted)}
+.protocol-detail pre{background:var(--bg);border:1px solid var(--line);padding:16px;border-radius:10px;font-size:13px;overflow-wrap:anywhere;max-height:500px;white-space:pre-wrap}
+.protocol-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.protocol-actions button,.protocol-gates>button{min-height:44px}.protocol-status{min-height:20px;margin:0;font-size:13px}
+.protocol-gates{padding:36px 0 52px}.gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.gate-grid p{font-size:14px}.gate-grid small{display:block;margin-top:8px}
+@media(max-width:800px){.protocol-grid{grid-template-columns:1fr}.protocol-results{max-height:300px}.gate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gate-grid{grid-template-columns:1fr}.protocol-panel{padding:15px}.protocol-detail dl{grid-template-columns:1fr}.protocol-shell header{position:static}.protocol-shell nav{gap:8px}}

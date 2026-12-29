@@ -1,0 +1,542 @@
+[
+  {
+    "id": "01",
+    "phase": "product",
+    "code": "PRD",
+    "title": {
+      "en": "Product requirements",
+      "pt": "Requisitos do produto",
+      "es": "Requisitos del producto"
+    },
+    "task": {
+      "en": "Define problem, value, users, journeys, stories, features, functional/non-functional requirements, screens, roles, data, integrations, UI states, MVP/exclusions and measurable acceptance.",
+      "pt": "Defina problema, valor, usuários, jornadas, histórias, funcionalidades, RF/RNF, telas, papéis, dados, integrações, estados, MVP/exclusões e aceitação mensurável.",
+      "es": "Define problema, valor, usuarios, recorridos, historias, funciones, RF/RNF, pantallas, roles, datos, integraciones, estados, MVP/exclusiones y aceptación medible."
+    },
+    "output": "docs/prd.md",
+    "inputs": "docs/product-brief.md",
+    "mode": "plan"
+  },
+  {
+    "id": "02",
+    "phase": "design",
+    "code": "DESIGN",
+    "title": {
+      "en": "Design system and UX",
+      "pt": "Design system e UX",
+      "es": "Sistema de diseño y UX"
+    },
+    "task": {
+      "en": "Define visual principles, tokens, typography, spacing, layouts, navigation, forms, component states, animation, responsive behavior and accessibility; reuse patterns.",
+      "pt": "Defina princípios visuais, tokens, tipografia, espaçamento, layouts, navegação, formulários, estados, animações, responsividade e acessibilidade; reutilize padrões.",
+      "es": "Define principios visuales, tokens, tipografía, espacios, diseños, navegación, formularios, estados, animaciones, adaptación y accesibilidad; reutiliza patrones."
+    },
+    "output": "docs/product-experience.md",
+    "inputs": "docs/prd.md",
+    "mode": "plan"
+  },
+  {
+    "id": "03",
+    "phase": "design",
+    "code": "ARCH",
+    "title": {
+      "en": "Architecture",
+      "pt": "Arquitetura",
+      "es": "Arquitectura"
+    },
+    "task": {
+      "en": "Choose simplest reliable stack; explain context, HLD/LLD, boundaries, data flow, folders, auth, API, services, AI if needed, environment, failures, testing, deployment and ADR trade-offs.",
+      "pt": "Escolha stack simples e confiável; detalhe contexto, HLD/LLD, limites, fluxo, pastas, auth, API, serviços, IA se necessária, ambiente, falhas, testes, deploy e ADRs.",
+      "es": "Elige una plataforma simple y fiable; detalla contexto, HLD/LLD, límites, flujo, carpetas, auth, API, servicios, IA si procede, entorno, fallos, pruebas, despliegue y ADR."
+    },
+    "output": "docs/hld.md + docs/lld.md",
+    "inputs": "docs/prd.md + docs/product-experience.md",
+    "mode": "plan"
+  },
+  {
+    "id": "04",
+    "phase": "design",
+    "code": "DATA",
+    "title": {
+      "en": "Database",
+      "pt": "Banco de dados",
+      "es": "Base de datos"
+    },
+    "task": {
+      "en": "Specify technology, entities, types, PK/FK, ER diagram, constraints, query-driven indexes, ownership, RLS if applicable, sensitive data, migrations, seeds, backups and restoration.",
+      "pt": "Especifique tecnologia, entidades, tipos, PK/FK, diagrama ER, restrições, índices por consultas, propriedade, RLS se aplicável, dados sensíveis, migrações, seeds, backup e recuperação.",
+      "es": "Especifica tecnología, entidades, tipos, PK/FK, diagrama ER, restricciones, índices por consulta, propiedad, RLS si aplica, datos sensibles, migraciones, semillas, copias y recuperación."
+    },
+    "output": "docs/lld.md",
+    "inputs": "docs/prd.md + docs/hld.md",
+    "mode": "plan"
+  },
+  {
+    "id": "05",
+    "phase": "design",
+    "code": "API",
+    "title": {
+      "en": "API contracts",
+      "pt": "Contratos de API",
+      "es": "Contratos API"
+    },
+    "task": {
+      "en": "Define endpoints, methods, authorization, request/response schemas, validation, errors, pagination, integrations, verified webhooks, rate limits, environment variables and privacy/failure behavior.",
+      "pt": "Defina endpoints, métodos, autorização, schemas, validação, erros, paginação, integrações, webhooks verificados, limites, variáveis de ambiente e privacidade/falhas.",
+      "es": "Define endpoints, métodos, autorización, esquemas, validación, errores, paginación, integraciones, webhooks verificados, límites, variables y privacidad/fallos."
+    },
+    "output": "docs/lld.md",
+    "inputs": "docs/prd.md + docs/hld.md",
+    "mode": "plan"
+  },
+  {
+    "id": "06",
+    "phase": "governance",
+    "code": "AGENTS",
+    "title": {
+      "en": "Agent rules",
+      "pt": "Regras de agentes",
+      "es": "Reglas de agentes"
+    },
+    "task": {
+      "en": "Define conventions, reuse, folder ownership, type safety, dependency rules, secrets, server permissions, tests, documentation and Git discipline. Preserve existing rules.",
+      "pt": "Defina convenções, reúso, propriedade de pastas, tipos, dependências, segredos, permissões no servidor, testes, docs e disciplina Git. Preserve regras existentes.",
+      "es": "Define convenciones, reutilización, propiedad de carpetas, tipos, dependencias, secretos, permisos de servidor, pruebas, documentación y disciplina Git. Conserva reglas existentes."
+    },
+    "output": "AGENTS.md",
+    "inputs": "docs/prd.md + docs/hld.md + docs/lld.md",
+    "mode": "plan"
+  },
+  {
+    "id": "07",
+    "phase": "governance",
+    "code": "PLAN",
+    "title": {
+      "en": "Implementation plan",
+      "pt": "Plano de implementação",
+      "es": "Plan de implementación"
+    },
+    "task": {
+      "en": "Order small phases with goals, tasks, impacted files, prerequisites, DB/API changes, tests and completion criteria. Recommend the first task.",
+      "pt": "Ordene fases pequenas com objetivo, tarefas, arquivos, pré-requisitos, mudanças DB/API, testes e conclusão. Recomende a primeira tarefa.",
+      "es": "Ordena fases pequeñas con objetivos, tareas, archivos, prerrequisitos, cambios DB/API, pruebas y cierre. Recomienda la primera tarea."
+    },
+    "output": "specs/<feature>/plan.md",
+    "inputs": "AGENTS.md + feature spec",
+    "mode": "plan"
+  },
+  {
+    "id": "08",
+    "phase": "build",
+    "code": "SETUP",
+    "title": {
+      "en": "Project setup",
+      "pt": "Fundação do projeto",
+      "es": "Base del proyecto"
+    },
+    "task": {
+      "en": "Inspect then initialize approved stack, folders, env example, routes, design tokens and shared utilities, dev scripts, lint, formatting, types and Git hygiene. Verify runnable baseline; no features yet.",
+      "pt": "Inspecione e inicialize stack aprovada, pastas, env de exemplo, rotas, tokens, utilitários, scripts, lint, formatação, tipos e Git. Verifique execução; sem funcionalidades ainda.",
+      "es": "Inspecciona e inicializa plataforma aprobada, carpetas, entorno de ejemplo, rutas, tokens, utilidades, scripts, lint, formato, tipos y Git. Verifica ejecución; sin funciones todavía."
+    },
+    "output": "README.md + code/test evidence",
+    "inputs": "AGENTS.md + approved architecture",
+    "mode": "execute"
+  },
+  {
+    "id": "09",
+    "phase": "build",
+    "code": "FEATURE",
+    "title": {
+      "en": "Feature development",
+      "pt": "Desenvolvimento de funcionalidade",
+      "es": "Desarrollo de funcionalidad"
+    },
+    "task": {
+      "en": "Implement only approved task; reuse components, validate inputs, enforce server ownership, handle loading/empty/success/error, update contracts/migrations if necessary and run regression tests.",
+      "pt": "Implemente só a tarefa aprovada; reúse componentes, valide entradas, aplique propriedade no servidor, trate estados, ajuste contratos/migrações se necessário e teste regressão.",
+      "es": "Implementa solo la tarea aprobada; reutiliza componentes, valida entradas, exige propiedad en servidor, maneja estados, ajusta contratos/migraciones y prueba regresiones."
+    },
+    "output": "specs/<feature>/tasks.md + evidence",
+    "inputs": "AGENTS.md + approved feature spec",
+    "mode": "execute"
+  },
+  {
+    "id": "10",
+    "phase": "build",
+    "code": "BACKEND",
+    "title": {
+      "en": "Database and backend",
+      "pt": "Banco e backend",
+      "es": "Base de datos y backend"
+    },
+    "task": {
+      "en": "Configure credentials safely, implement approved schema/migrations, models, services, transactions, validation, authorization, indexes and test seeds; verify real critical paths.",
+      "pt": "Configure credenciais com segurança, implemente schema/migrações aprovados, modelos, serviços, transações, validação, autorização, índices e seeds de teste; verifique fluxos críticos.",
+      "es": "Configura credenciales seguras, implementa esquema/migraciones aprobados, modelos, servicios, transacciones, validación, autorización, índices y datos de prueba; verifica flujos críticos."
+    },
+    "output": "Migration and API evidence",
+    "inputs": "docs/lld.md + docs/hld.md",
+    "mode": "execute"
+  },
+  {
+    "id": "11",
+    "phase": "build",
+    "code": "AUTH",
+    "title": {
+      "en": "Authentication and authorization",
+      "pt": "Autenticação e autorização",
+      "es": "Autenticación y autorización"
+    },
+    "task": {
+      "en": "Implement required signup/login/logout, secure session expiry, password/token handling, protected resources, roles and ownership; test denial, forbidden and expiry paths.",
+      "pt": "Implemente cadastro/login/logout necessários, sessão segura e expiração, senhas/tokens, proteção de recursos, papéis e propriedade; teste negação, proibição e expiração.",
+      "es": "Implementa registro/login/logout necesarios, sesión segura y caducidad, contraseñas/tokens, recursos protegidos, roles y propiedad; prueba denegación y caducidad."
+    },
+    "output": "docs/security-review.md + evidence",
+    "inputs": "docs/prd.md + docs/hld.md + docs/lld.md",
+    "mode": "execute"
+  },
+  {
+    "id": "12",
+    "phase": "build",
+    "code": "MCP",
+    "title": {
+      "en": "MCP connection",
+      "pt": "Conexão MCP",
+      "es": "Conexión MCP"
+    },
+    "task": {
+      "en": "Identify required tools/resources, exact purpose, permission scopes and env names; request approvals, configure minimally, verify safe tool calls and document revocation/manual steps.",
+      "pt": "Identifique ferramentas/recursos necessários, propósito, escopos e nomes de variáveis; peça aprovações, configure o mínimo, verifique chamadas seguras e documente revogação/passos manuais.",
+      "es": "Identifica herramientas/recursos, propósito, permisos y nombres de variables; pide aprobación, configura lo mínimo, verifica llamadas seguras y documenta revocación/pasos manuales."
+    },
+    "output": "ADR + connection evidence",
+    "inputs": "AGENTS.md + approved architecture",
+    "mode": "execute"
+  },
+  {
+    "id": "13",
+    "phase": "build",
+    "code": "INTEGRATION",
+    "title": {
+      "en": "External service",
+      "pt": "Integração externa",
+      "es": "Servicio externo"
+    },
+    "task": {
+      "en": "Verify provider docs; implement required operations, secure config, schema validation, timeouts, rate limits, safe retries/idempotency, webhook verification and redacted logs. Test success/failure.",
+      "pt": "Verifique docs do provedor; implemente operações, config segura, validação, timeouts, limites, retries seguros/idempotência, verificação de webhook e logs sem segredos. Teste sucesso/falha.",
+      "es": "Verifica documentación del proveedor; implementa operaciones, configuración segura, validación, tiempos límite, cuotas, reintentos seguros/idempotencia, verificación webhook y logs sin secretos. Prueba éxito/fallo."
+    },
+    "output": "docs/lld.md + integration evidence",
+    "inputs": "Approved API contract + AGENTS.md",
+    "mode": "execute"
+  },
+  {
+    "id": "14",
+    "phase": "quality",
+    "code": "QA",
+    "title": {
+      "en": "Testing and QA",
+      "pt": "Testes e QA",
+      "es": "Pruebas y QA"
+    },
+    "task": {
+      "en": "Exercise critical journeys, edge/invalid cases, permissions, integration/DB failures, UI states and layouts using unit, integration and E2E tests; report real results and severity.",
+      "pt": "Exercite jornadas críticas, casos extremos/inválidos, permissões, falhas de integração/DB, estados e layouts com testes unitários, integração e E2E; relate resultados reais e severidade.",
+      "es": "Ejercita recorridos críticos, casos límite/inválidos, permisos, fallos de integración/DB, estados y diseños con pruebas unitarias, integración y E2E; informa resultados reales y gravedad."
+    },
+    "output": "docs/traceability.md + test evidence",
+    "inputs": "Acceptance criteria + implementation",
+    "mode": "execute"
+  },
+  {
+    "id": "15",
+    "phase": "quality",
+    "code": "DEBUG",
+    "title": {
+      "en": "Root cause debugging",
+      "pt": "Depuração e causa raiz",
+      "es": "Depuración y causa raíz"
+    },
+    "task": {
+      "en": "Reproduce or trace incident, inspect logs/code/data/dependencies, establish causal evidence, implement smallest fix and run regression. State missing evidence; no random patching.",
+      "pt": "Reproduza ou rastreie incidente, inspecione logs/código/dados/dependências, comprove causa, aplique correção mínima e teste regressão. Declare evidências faltantes; sem patches aleatórios.",
+      "es": "Reproduce o rastrea incidente, inspecciona logs/código/datos/dependencias, prueba causa, aplica corrección mínima y regresión. Indica evidencia faltante; sin parches aleatorios."
+    },
+    "output": "Issue/spec + regression evidence",
+    "inputs": "Problem/log + AGENTS.md",
+    "mode": "execute"
+  },
+  {
+    "id": "16",
+    "phase": "quality",
+    "code": "SECURITY",
+    "title": {
+      "en": "Security and hardening",
+      "pt": "Segurança e hardening",
+      "es": "Seguridad y endurecimiento"
+    },
+    "task": {
+      "en": "Audit auth, secrets, trust boundaries, injection/XSS/CSRF, uploads, abuse, data disclosure, dependencies and logs; prioritize exploitable findings, minimal approved fixes and regression.",
+      "pt": "Audite auth, segredos, limites de confiança, injeção/XSS/CSRF, uploads, abuso, exposição, dependências e logs; priorize falhas exploráveis, correções mínimas aprovadas e regressão.",
+      "es": "Audita auth, secretos, límites de confianza, inyección/XSS/CSRF, cargas, abuso, exposición, dependencias y logs; prioriza fallos explotables, correcciones mínimas aprobadas y regresión."
+    },
+    "output": "docs/security-review.md + evidence",
+    "inputs": "Approved design + code",
+    "mode": "execute"
+  },
+  {
+    "id": "17",
+    "phase": "quality",
+    "code": "REVIEW",
+    "title": {
+      "en": "Code review and refactor",
+      "pt": "Revisão e refatoração",
+      "es": "Revisión y refactorización"
+    },
+    "task": {
+      "en": "Compare implementation with specs; identify defects, architectural violations, duplication, complexity, dependency and performance concerns. Fix demonstrably safe issues without behavior rewrites.",
+      "pt": "Compare implementação com specs; identifique defeitos, violações, duplicação, complexidade, dependências e desempenho. Corrija o comprovadamente seguro sem reescrever comportamento.",
+      "es": "Compara implementación con especificaciones; identifica defectos, violaciones, duplicación, complejidad, dependencias y rendimiento. Corrige lo seguro sin reescribir comportamiento."
+    },
+    "output": "Review + regression evidence",
+    "inputs": "AGENTS.md + approved specs",
+    "mode": "execute"
+  },
+  {
+    "id": "18",
+    "phase": "release",
+    "code": "DEPLOY",
+    "title": {
+      "en": "Production deployment",
+      "pt": "Implantação em produção",
+      "es": "Despliegue en producción"
+    },
+    "task": {
+      "en": "Verify build, hosting, secrets, database/migrations, backups, rollback, domain/HTTPS, CORS, health checks and integrations. Deploy only with explicit approval; verify actual release URL/status.",
+      "pt": "Verifique build, hospedagem, segredos, DB/migrações, backups, rollback, domínio/HTTPS, CORS, health checks e integrações. Implante só com aprovação explícita; verifique URL/status real.",
+      "es": "Verifica compilación, alojamiento, secretos, DB/migraciones, copias, reversión, dominio/HTTPS, CORS, health checks e integraciones. Despliega solo con aprobación; verifica URL/estado real."
+    },
+    "output": "Release evidence + rollback",
+    "inputs": "Approved release scope + architecture",
+    "mode": "execute"
+  },
+  {
+    "id": "19",
+    "phase": "operate",
+    "code": "MONITOR",
+    "title": {
+      "en": "Monitoring and maintenance",
+      "pt": "Monitoramento e manutenção",
+      "es": "Monitoreo y mantenimiento"
+    },
+    "task": {
+      "en": "Define actionable errors/logs, uptime, latency, DB/jobs/integration health, resource use, business events, alerts and recovery checks. Redact sensitive data and avoid noise.",
+      "pt": "Defina erros/logs acionáveis, uptime, latência, saúde DB/jobs/integrações, recursos, eventos, alertas e recuperação. Proteja dados sensíveis e evite ruído.",
+      "es": "Define errores/logs accionables, disponibilidad, latencia, salud DB/jobs/integraciones, recursos, eventos, alertas y recuperación. Protege datos sensibles y evita ruido."
+    },
+    "output": "Runbook + monitoring evidence",
+    "inputs": "Architecture + real deployment",
+    "mode": "execute"
+  },
+  {
+    "id": "20",
+    "phase": "release",
+    "code": "AUDIT",
+    "title": {
+      "en": "Final production audit",
+      "pt": "Auditoria final de produção",
+      "es": "Auditoría final de producción"
+    },
+    "task": {
+      "en": "Verify requirements, UX, correctness, auth, DB/API, security, accessibility, performance, tests, deployment, monitoring/backups. Report blockers and GO/PILOT/NO-GO; never infer approval from code.",
+      "pt": "Verifique requisitos, UX, correção, auth, DB/API, segurança, acessibilidade, desempenho, testes, deploy, monitoramento/backups. Relate bloqueios e GO/PILOT/NO-GO; não infira aprovação pelo código.",
+      "es": "Verifica requisitos, UX, corrección, auth, DB/API, seguridad, accesibilidad, rendimiento, pruebas, despliegue, monitoreo/copias. Informa bloqueos y GO/PILOT/NO-GO; no infieras aprobación por código."
+    },
+    "output": "Release readiness decision",
+    "inputs": "Actual evidence + human approval",
+    "mode": "execute"
+  },
+  {
+    "id": "21",
+    "phase": "product",
+    "code": "DISCOVERY",
+    "title": {
+      "en": "Business discovery",
+      "pt": "Descoberta de negócio",
+      "es": "Descubrimiento de negocio"
+    },
+    "task": {
+      "en": "Validate real user problem, segment, pain, alternatives, evidence, hypotheses and smallest experiment; identify disconfirming signals and approval.",
+      "pt": "Valide problema real, segmento, dores, alternativas, evidências, hipóteses e menor experimento; identifique sinais de refutação e aprovação.",
+      "es": "Valida problema real, segmento, dificultades, alternativas, evidencia, hipótesis y experimento mínimo; identifica señales de refutación y aprobación."
+    },
+    "output": "docs/product-brief.md",
+    "inputs": "Idea + available evidence",
+    "mode": "plan"
+  },
+  {
+    "id": "22",
+    "phase": "product",
+    "code": "BMC",
+    "title": {
+      "en": "Business model",
+      "pt": "Modelo de negócio",
+      "es": "Modelo de negocio"
+    },
+    "task": {
+      "en": "Map nine canvas blocks, cost/revenue assumptions, channels, partners, value, key risks and viability experiments; distinguish estimates from evidence.",
+      "pt": "Mapeie nove blocos do canvas, premissas de custos/receitas, canais, parceiros, valor, riscos e testes de viabilidade; diferencie estimativas e evidências.",
+      "es": "Mapea nueve bloques del canvas, supuestos de costes/ingresos, canales, socios, valor, riesgos y experimentos; distingue estimaciones de evidencia."
+    },
+    "output": "Product brief or BMC section",
+    "inputs": "Validated problem",
+    "mode": "plan"
+  },
+  {
+    "id": "23",
+    "phase": "governance",
+    "code": "VALIDATE",
+    "title": {
+      "en": "Specification validation",
+      "pt": "Validação de especificações",
+      "es": "Validación de especificaciones"
+    },
+    "task": {
+      "en": "Find ambiguous, contradictory, untestable or orphan requirements and inconsistent contracts; propose exact corrections with decision owner and re-review.",
+      "pt": "Encontre requisitos ambíguos, contraditórios, não testáveis ou órfãos e contratos incoerentes; proponha correções exatas com responsável e revisão.",
+      "es": "Encuentra requisitos ambiguos, contradictorios, no verificables o huérfanos y contratos incoherentes; propone correcciones con responsable y revisión."
+    },
+    "output": "Spec review + decision log",
+    "inputs": "Draft specifications",
+    "mode": "plan"
+  },
+  {
+    "id": "24",
+    "phase": "governance",
+    "code": "TASKS",
+    "title": {
+      "en": "Task management",
+      "pt": "Gestão de tarefas",
+      "es": "Gestión de tareas"
+    },
+    "task": {
+      "en": "Break approved scope into independently verifiable tasks with IDs, dependencies, owner, acceptance and test evidence; prioritize blockers and stop criteria.",
+      "pt": "Divida escopo aprovado em tarefas verificáveis independentes com IDs, dependências, responsável, aceitação e evidência de teste; priorize bloqueios e conclusão.",
+      "es": "Divide alcance aprobado en tareas verificables independientes con IDs, dependencias, responsable, aceptación y evidencia; prioriza bloqueos y cierre."
+    },
+    "output": "specs/<feature>/tasks.md",
+    "inputs": "Approved plan",
+    "mode": "plan"
+  },
+  {
+    "id": "25",
+    "phase": "governance",
+    "code": "CHANGE",
+    "title": {
+      "en": "Change management",
+      "pt": "Gestão de mudanças",
+      "es": "Gestión de cambios"
+    },
+    "task": {
+      "en": "Record scope change, rationale, affected IDs/contracts, data/security/cost impact, alternatives and rollback; request approval before changing baseline and update traceability.",
+      "pt": "Registre mudança, razão, IDs/contratos afetados, impacto em dados/segurança/custo, alternativas e rollback; peça aprovação antes de alterar baseline e atualize rastreabilidade.",
+      "es": "Registra cambio, motivo, IDs/contratos afectados, impacto en datos/seguridad/coste, alternativas y reversión; pide aprobación antes de cambiar base y actualiza trazabilidad."
+    },
+    "output": "ADR or existing issue/spec",
+    "inputs": "Approved baseline + change request",
+    "mode": "plan"
+  },
+  {
+    "id": "26",
+    "phase": "quality",
+    "code": "TRACE",
+    "title": {
+      "en": "Traceability",
+      "pt": "Rastreabilidade",
+      "es": "Trazabilidad"
+    },
+    "task": {
+      "en": "Map stable requirements to acceptance criteria, feature/task, implementation, tests and actual evidence; identify missing or stale links and mark status honestly.",
+      "pt": "Mapeie requisitos estáveis a aceitação, feature/tarefa, implementação, testes e evidências reais; identifique vínculos faltantes ou obsoletos e marque status honesto.",
+      "es": "Mapea requisitos estables a aceptación, función/tarea, implementación, pruebas y evidencia real; identifica vínculos faltantes u obsoletos y estado honesto."
+    },
+    "output": "docs/traceability.md",
+    "inputs": "Requirement IDs + tests",
+    "mode": "plan"
+  },
+  {
+    "id": "27",
+    "phase": "governance",
+    "code": "AGENT-HUB",
+    "title": {
+      "en": "Multi-agent coordination",
+      "pt": "Orquestração multiagente",
+      "es": "Coordinación multiagente"
+    },
+    "task": {
+      "en": "Assign bounded tasks, separate ownership/worktrees, shared approved specs, handoff evidence and review; avoid concurrent edits and secret sharing. Human resolves conflicts.",
+      "pt": "Distribua tarefas delimitadas, separe propriedade/worktrees, specs compartilhadas, handoff com evidências e revisão; evite edição concorrente e compartilhamento de segredos. Pessoas resolvem conflitos.",
+      "es": "Asigna tareas delimitadas, separa propiedad/worktrees, especificaciones compartidas, traspaso con evidencia y revisión; evita edición simultánea y compartir secretos. Personas resuelven conflictos."
+    },
+    "output": "Handoff record + task ownership",
+    "inputs": "AGENTS.md + approved tasks",
+    "mode": "plan"
+  },
+  {
+    "id": "28",
+    "phase": "quality",
+    "code": "PERF",
+    "title": {
+      "en": "Performance engineering",
+      "pt": "Engenharia de desempenho",
+      "es": "Ingeniería de rendimiento"
+    },
+    "task": {
+      "en": "Set workload/SLO from real usage, baseline latency/throughput/resources, authorized load tests in safe environments, bottleneck profiling and regression; avoid speculative tuning.",
+      "pt": "Defina carga/SLO por uso real, baseline de latência/vazão/recursos, testes de carga autorizados em ambiente seguro, perfil de gargalos e regressão; evite otimização especulativa.",
+      "es": "Define carga/SLO según uso real, base de latencia/rendimiento/recursos, pruebas de carga autorizadas en entorno seguro, perfil de cuellos y regresión; evita optimización especulativa."
+    },
+    "output": "Performance evidence + limits",
+    "inputs": "RNF and authorized test environment",
+    "mode": "execute"
+  },
+  {
+    "id": "29",
+    "phase": "operate",
+    "code": "HANDOVER",
+    "title": {
+      "en": "Documentation and handover",
+      "pt": "Documentação e transferência",
+      "es": "Documentación y entrega"
+    },
+    "task": {
+      "en": "Document setup, configuration names, operator/user flows, architecture decisions, recovery, known limitations, support and handoff ownership; verify instructions independently.",
+      "pt": "Documente setup, nomes de configuração, fluxos de operação/usuário, decisões, recuperação, limitações, suporte e responsáveis; verifique instruções de forma independente.",
+      "es": "Documenta instalación, nombres de configuración, flujos de operación/usuario, decisiones, recuperación, límites, soporte y responsables; verifica instrucciones de forma independiente."
+    },
+    "output": "README.md + runbook",
+    "inputs": "Implemented product + release evidence",
+    "mode": "plan"
+  },
+  {
+    "id": "30",
+    "phase": "operate",
+    "code": "EVOLVE",
+    "title": {
+      "en": "Continuous evolution",
+      "pt": "Evolução contínua",
+      "es": "Evolución continua"
+    },
+    "task": {
+      "en": "Use actual feedback/incidents/metrics to prioritize improvements, update specs and risk, measure outcomes and regressions; approve scope and define next experiment.",
+      "pt": "Use feedback/incidentes/métricas reais para priorizar melhorias, atualizar specs e risco, medir resultados e regressões; aprove escopo e defina próximo experimento.",
+      "es": "Usa feedback/incidentes/métricas reales para priorizar mejoras, actualizar especificaciones y riesgo, medir resultados y regresiones; aprueba alcance y define siguiente experimento."
+    },
+    "output": "docs/roadmap.md + approved issue",
+    "inputs": "Observed feedback + current specs",
+    "mode": "plan"
+  }
+]

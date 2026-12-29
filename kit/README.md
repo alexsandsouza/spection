@@ -36,6 +36,18 @@ Rode `python kit/spection.py devsecops meu-projeto` para gerar o workflow de seg
 
 Rode `python kit/spection.py diagnose meu-projeto --output relatorios/diag-01` para avaliar um projeto existente sem alterá-lo. Veja o [workflow de diagnóstico](workflows/diagnostic.md).
 
+## AI Development Protocol (opcional)
+
+Liste os 30 protocolos e gere instruções localmente:
+
+```bash
+python kit/spection.py protocol --lang pt-BR
+python kit/spection.py protocol 01 --lang pt-BR
+python kit/spection.py protocol AUTH --lang en
+```
+
+Também aceita `--lang es` e `--context-file contexto.md`. Não inclua segredos no contexto. O comando apenas imprime Markdown e não chama serviços, cria arquivos ou executa ações. Redirecione a saída para um novo arquivo se desejar. Confira o [guia](../docs/development-protocol.md) ou abra o [Prompt Studio](https://alexsandsouza.github.io/spection/protocols/).
+
 ## Fluxo
 
 1. **Descobrir:** defina o problema, os usuários, os resultados e as exclusões.
@@ -69,3 +81,4 @@ A versão 0.2 (fundação) é uma CLI offline com modelos. **Não** é uma aplic
 ## Modo leve
 
 Rode `python kit/spection.py init meu-app --lite --lang pt-BR` na raiz do repositório para gerar só o AGENTS.md, o `.spection/spec.md` e o `.spection/state.md`. Os comandos `doctor` e `check` aceitam os dois perfis. Em projetos Lite, o comando `feature` cria uma única spec de funcionalidade. A estrutura completa continua sendo o padrão, por compatibilidade. Verificações estruturais não são testes funcionais.
+

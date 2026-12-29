@@ -8,6 +8,10 @@ O SPECTION ajuda desenvolvedores, arquitetos, estudantes e equipes a construir s
 
 Use a automação determinística que já existe para testes, builds, inventários e atualizações rotineiras de status. Carregue skills e arquivos conforme a necessidade, reaproveite uma única issue/spec e as evidências válidas, e guarde só as decisões e o trabalho restante quando preciso. Meça tokens, duração, custo e retrabalho quando houver telemetria; não exija relatórios extras. O ciclo de vida detalhado abaixo é uma referência, não uma lista obrigatória de artefatos. Veja as [regras dos agentes](../AGENTS.md).
 
+## AI Development Protocol
+
+Use o [catálogo de 30 protocolos](development-protocol.md) no Portal ou CLI para orientar tarefas de todo o ciclo de vida. Os protocolos são opcionais e respeitam a execução adaptativa: a mesma regra de MSS, evidências reais e aprovação humana permanece. Use o registro de Quality Gates como apoio de revisão, nunca como autorização automática.
+
 ## Como o framework funciona
 
 | Etapa | Entrada | Entregável | Portão |
@@ -58,3 +62,4 @@ Use o [SPECTION Kit](../kit/README.md), o [fluxo do desenvolvedor](developer-gui
 ## SBOM e cadeia de suprimentos de software
 
 Aplique a [diretriz de SBOM](sbom.md) em Verificar e Entregar. Gere inventários legíveis por máquina para cada entrega, revise os achados de vulnerabilidades e licenças e guarde as evidências proporcionais ao risco.
+

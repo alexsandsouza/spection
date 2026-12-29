@@ -59,6 +59,17 @@ Reaproveite evidências válidas, separe bloqueios de melhorias adiadas e pare q
 
 [Controles para SaaS](kit/workflows/saas.md) e [passagem de trabalho entre agentes](kit/workflows/handoff.md), ambos opcionais, ampliam o Automation First sem dependências extras. O [perfil de experiência do produto](kit/templates/pt-BR/docs/product-experience.md) vale para todo site, sistema web, app e interface SaaS: design system primeiro, guia de padrão visual, linguagem simples, dinheiro e datas corretos, correções auditáveis e verificação real. A CLI usa o modelo canônico de regras dos agentes e gera os modelos em português com `--lang pt-BR`. O piloto comercial e as medições de eficiência entre agentes continuam pendentes; isto não é uma certificação de segurança.
 
+## AI Development Protocol — Prompt Studio
+
+**30 protocolos de engenharia em português, inglês e espanhol**, integrados ao SPECTION sem substituir a menor especificação suficiente (MSS). O catálogo cobre descoberta, design, arquitetura, governança, implementação, qualidade, entrega e evolução. Escolha somente os protocolos aplicáveis ao risco da mudança.
+
+- [**Abrir Prompt Studio**](https://alexsandsouza.github.io/spection/protocols/): procure por fase ou tarefa, contextualize e copie/baixe instruções de desenvolvimento.
+- [Guia dos protocolos](docs/development-protocol.md): mapeamento de artefatos, perfis Lite/Professional/Enterprise, seis Quality Gates e coordenação entre agentes.
+- [Catálogo fonte](kit/protocols/catalog.json): IDs estáveis, entradas e entregáveis.
+- CLI offline: `python kit/spection.py protocol --lang pt-BR` e `python kit/spection.py protocol 01 --lang pt-BR`.
+
+O registro de portões é manual e exige evidências e revisão humana; não é uma auditoria independente nem aprovação de produção. O Studio não executa agentes nem transmite o contexto do projeto.
+
 ## As sete etapas
 
 ```mermaid
@@ -235,3 +246,4 @@ O SPECTION 3.0 exige evidência automatizada de SBOM para entregas em produção
 [Voltar ao topo](#spection) · [Site oficial](https://alexsandsouza.github.io/spection/)
 
 </div>
+

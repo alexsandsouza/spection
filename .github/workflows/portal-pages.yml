@@ -2,7 +2,7 @@ name: SPECTION Portal
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/portal-pages.yml']
+    paths: ['site/**', 'kit/protocols/**', '.github/workflows/portal-pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
         run: npm ci
       - name: Dashboard model tests
         working-directory: site
-        run: node --test app/dashboard/model.test.mjs app/dashboard/diagram-layout.test.mjs
+        run: node --test app/dashboard/model.test.mjs app/dashboard/diagram-layout.test.mjs app/protocols/model.test.mjs
       - name: Build
         working-directory: site
         env:
@@ -39,6 +39,7 @@ jobs:
           test -s out/index.html
           test -s out/builder/index.html
           test -s out/dashboard/index.html
+          test -s out/protocols/index.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -10,3 +10,7 @@ Validação da documentação com base em esquema, inicialização pela CLI, pro
 Interface web, adaptadores para fornecedores de IA, fluxos guiados, permissões por papel, aprovações estruturadas e integrações.
 
 As datas foram omitidas de propósito até que prioridades e capacidade sejam combinadas.
+
+## Evolução do Automation First — AI Development Protocol
+
+Catálogo de 30 protocolos, CLI offline, Prompt Studio trilíngue e registro manual de Quality Gates. Próximas evoluções: validação empírica com projetos reais, métricas de eficiência e integração opcional de evidências com o painel. Execução automatizada de agentes e aprovações persistentes dependem de uma arquitetura e revisão próprias.

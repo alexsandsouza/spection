@@ -393,6 +393,29 @@ def load_diagnose():
     return module
 
 
+def protocol_command(protocol_id: str | None, lang: str, context: str = "") -> int:
+    """List or print a reusable protocol without modifying the project."""
+    directory = Path(__file__).resolve().parent / "protocols"
+    catalog = json.loads((directory / "catalog.json").read_text(encoding="utf-8"))
+    rules = json.loads((directory / "rules.json").read_text(encoding="utf-8"))[lang]
+    if protocol_id is None:
+        for item in catalog:
+            print(f'{item["id"]} · {item["code"]} · {item["title"][lang]}')
+        return 0
+    item = next((p for p in catalog if p["id"] == protocol_id or p["code"] == protocol_id.upper()), None)
+    if item is None:
+        raise ValueError("Unknown protocol; list available IDs with the protocol command.")
+    sections = [
+        f'# SPECTION {item["id"]} · {item["title"][lang]}',
+        rules["role"], "## " + rules["context"], context.strip() or "[PROJECT / TASK / PROBLEM]",
+        "## " + rules["inputs"], item["inputs"] + "; AGENTS.md (if present).",
+        "## " + rules["task"], item["task"][lang], "## Rules / Regras / Reglas",
+        rules["rules"], rules[item["mode"]], "## " + rules["output"], item["output"], rules["finish"],
+    ]
+    print("\n\n".join(sections))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="SPECTION Kit: safe offline SDD scaffolding")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -413,11 +436,18 @@ def main(argv: list[str] | None = None) -> int:
     p_diagnose.add_argument("--baseline", type=Path, help="Previous diagnostico.json to compare with")
     p_diagnose.add_argument("--no-history", action="store_true", help="Skip the search in the Git history")
     p_diagnose.add_argument("--fail-on", choices=("alta", "media", "baixa"), help="Exit with code 2 from this severity up")
+    p_protocol = commands.add_parser("protocol", help="List or print an offline engineering protocol")
+    p_protocol.add_argument("id", nargs="?", help="Protocol ID (01–30) or code")
+    p_protocol.add_argument("--lang", choices=("en", "pt", "es", "pt-BR"), default="en")
+    p_protocol.add_argument("--context-file", type=Path, help="Optional local context file; never include secrets")
     for command in ("doctor", "check"):
         p = commands.add_parser(command, help="Inspect project documentation")
         p.add_argument("project", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == "protocol":
+            context = args.context_file.read_text(encoding="utf-8") if args.context_file else ""
+            return protocol_command(args.id, "pt" if args.lang == "pt-BR" else args.lang, context)
         if args.command == "init":
             init(Path.cwd(), args.name, lite=args.lite, lang=args.lang)
             return 0
@@ -440,3 +470,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
