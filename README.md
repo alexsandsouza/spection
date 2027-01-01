@@ -43,7 +43,7 @@ Gerar código não valida uma ideia de produto, não esclarece requisitos ambíg
 - **Independência de fornecedor:** use os agentes, linguagens, IDEs e ambientes de implantação que forem compatíveis.
 - **Mudanças revisáveis:** registre as escolhas de projeto relevantes em ADRs.
 
-## Execução adaptativa (SPECTION 3.0 — Automation First)
+## Execução adaptativa (SPECTION 3.0 - Automation First)
 
 Automatize o trabalho previsível com os scripts e a CI que já existem; use a IA para raciocínio e implementação. Carregue só as skills e o contexto relevantes, reaproveite o estado e as evidências do projeto e pare quando os critérios de entrega forem aceitos. Meça a eficiência com a telemetria disponível, sem relatórios obrigatórios.
 
